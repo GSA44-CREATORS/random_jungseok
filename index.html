@@ -37,6 +37,17 @@ h1{font-size:clamp(40px,6vw,84px);font-weight:700;letter-spacing:-.045em;line-he
  #pick{align-self:start;flex-direction:column;flex-wrap:nowrap;margin:0;max-width:min(29.7vw,551px)}#sel,#go,#res{flex:none;width:100%}#wk,#go,#res{height:clamp(60px,8vh,80px);font-size:clamp(19px,1.5vw,24px)}#wk{border-radius:40px;padding:0 28px}#list{top:calc(100% + 8px)}
  #map{grid-column:2;grid-row:1/3;height:100dvh;overflow-y:auto;scrollbar-width:none;padding:clamp(28px,6vh,64px) 2px}#map h2{margin-bottom:1.8vh}#map div+h2{padding-top:3.4vh;margin-top:3.6vh}#map div{gap:clamp(6px,1.1vh,12px) 1.4vh;margin-bottom:2.2vh}#map h3{margin-bottom:1.1vh}#map div:last-child{margin:0}}
 
+#tools{position:fixed;right:0;bottom:0;left:0;display:flex;justify-content:flex-end;gap:6px;padding:8px calc(var(--x) - 12px) max(10px,env(safe-area-inset-bottom));background:#fff}
+#tools button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%}
+@media(hover:hover){#tools button:hover{background:#eee}}
+dialog{border:1px solid #000;border-radius:28px;padding:10px;background:#fff;color:#000;width:min(440px,calc(100vw - 40px))}dialog::backdrop{background:rgb(0 0 0/.45)}
+#how button{display:block;width:100%;padding:18px 20px;border-radius:19px;text-align:left;font-size:20px;font-weight:600;line-height:1.35}#how button+button{margin-top:2px}
+#how small{display:block;color:#777;font-size:15px;font-weight:500;margin-top:3px}#how button:disabled{color:#aaa;cursor:default}#how button:focus-visible{outline-offset:-3px}
+@media(hover:hover){#how button:not(:disabled):hover{background:#eee}}
+#dlg{padding:26px 24px 22px}#dlg h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}#dlg p{color:#666;margin:0 0 22px}#dlg div{display:flex;gap:10px}#dlg div button{flex:1;height:54px;border:1px solid #000;border-radius:27px;font-weight:600}#dy{background:#000;color:#fff}
+#home{padding-bottom:96px!important}
+@media(min-width:1000px) and (orientation:landscape){#home{padding-bottom:0!important}#tools{left:auto;width:calc(min(50vw,84vh) + var(--x))}#map{height:calc(100dvh - 66px)!important}}
+
 #play{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 header{display:grid;grid-template-columns:1fr auto 1fr;justify-items:start;align-items:center;padding:0 var(--x);height:clamp(56px,8vh,80px);font-size:clamp(16px,1.2vw,21px)}
 header button{min-height:44px}header span{color:#666}.tl{justify-self:end;display:flex;gap:clamp(12px,1.4vw,26px);white-space:nowrap}
@@ -61,12 +72,14 @@ footer button{height:clamp(56px,7vh,68px);flex:1;max-width:300px;border:1px soli
  #play.on #q{padding-right:48px;overflow-y:auto}#play.on #sol{border-top:0;border-left:1px solid #000;overflow-y:auto;padding:16px var(--x) 32px 48px}}
 </style></head><body>
 <main id="login" hidden><h1>수학 시험 연습</h1><form id="lf"><input id="pw" aria-label="입장코드" placeholder="입장코드" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required><button>입장</button><p id="msg" role="alert"></p></form></main>
-<main id="home" hidden><h1>수학 시험 연습</h1><div id="pick"><div id="sel"><button id="wk" aria-haspopup="listbox" aria-expanded="false" aria-controls="list"><span id="wn"></span><svg width="14" height="9" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><div id="list" role="listbox" aria-label="주차" hidden></div></div><button id="go">랜덤으로 풀기</button><button id="res" hidden>이어서 풀기</button></div><section id="map" aria-label="문제 목록"></section></main>
+<main id="home" hidden><h1>수학 시험 연습</h1><div id="pick"><div id="sel"><button id="wk" aria-haspopup="listbox" aria-expanded="false" aria-controls="list"><span id="wn"></span><svg width="14" height="9" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><div id="list" role="listbox" aria-label="주차" hidden></div></div><button id="go">랜덤으로 풀기</button><button id="res" hidden>이어서 풀기</button></div><section id="map" aria-label="문제 목록"></section><div id="tools"><button id="tsave" aria-label="풀이 기록 내보내기" title="내보내기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.500 4H16l4 4v10.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500z"/><path d="M8 4v5h7V4M7.500 20v-6.500h9V20"/></svg></button><button id="tload" aria-label="풀이 기록 불러오기" title="불러오기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.500V4M7.500 8.500L12 4l4.500 4.500M4 15v3.500A1.500 1.500 0 0 0 5.500 20h13a1.500 1.500 0 0 0 1.500-1.500V15"/></svg></button><button id="tdel" aria-label="풀이 기록 모두 삭제" title="모두 삭제"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.500h16M9 6.500V4h6v2.500M6 6.500l1 13.500h10l1-13.500M10 10.500v5.500M14 10.500v5.500"/></svg></button><input id="tfile" type="file" accept=".json,application/json" hidden></div></main>
 <main id="play" hidden>
  <header><button id="back"></button><span id="no"></span><div class="tl"><button id="zm" aria-label="글자 작게">가−</button><button id="zp" aria-label="글자 크게">가+</button></div></header>
  <div id="view"><div id="q"></div><section id="sol" hidden><div id="aw"><h2>답</h2><div id="a"></div></div><h2>해설</h2><img id="s" alt=""></section></div>
  <footer><button id="prev">이전 문제</button><button id="show">답 보기</button><button id="next">다음 문제</button><button id="no0" hidden>틀림</button><button id="ok1" hidden>맞음</button></footer>
 </main>
+<dialog id="how" aria-label="푸는 방식"></dialog>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><div><button id="dn">취소</button><button id="dy"></button></div></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script>
@@ -133,12 +146,12 @@ function pull(last){const n=WEEKS[w].name,all=pool(WEEKS[w]);let r=S[n];
  if(r.i>=r.l.length){r.l=shuffle(all);r.i=0;if(r.l[0]===last)r.l.push(r.l.shift())}
  return r.l[r.i++]}
 
-/* 지금 푸는 중인 것. S.cur={week, mode:'r'랜덤|'n'번호순, l:지나온 문제 또는 번호순 목록, i} */
+/* 지금 푸는 중인 것. S.cur={week, mode:'r'랜덤|'n'번호순|'e'시험 유형|'w'틀린 문제, l:지나온 문제(r) 또는 정해진 목록, i} */
 let open=false,base=20;
 const now=()=>S.cur.l[S.cur.i],alive=()=>!!S.cur&&WEEKS.some(x=>x.name===S.cur.week)&&!!P[S.cur.l?.[S.cur.i]];
-const last=()=>S.cur.mode==='n'&&S.cur.i>=S.cur.l.length-1;
+const last=()=>S.cur.mode!=='r'&&S.cur.i>=S.cur.l.length-1;
 function draw(){const d=P[now()],f=d.q.find(l=>l[0]==='!')?.slice(1);open=false;
- $('back').textContent=WEEKS[w].name;$('no').textContent=`${BK[d.ch]} ${no(d.id)}`;
+ $('back').textContent=WEEKS[w].name;$('no').textContent=`${BK[d.ch]} ${no(d.id)}`+(/[ew]/.test(S.cur.mode)?` (${S.cur.i+1}/${S.cur.l.length})`:'');
  $('q').innerHTML=`<div class="txt">${body(d.q)}</div>`+(f?`<div class="fig ${f==='blocks'?'w':''}">${FIG[f]}</div>`:'');$('q').dataset.f=f||'';
  $('a').innerHTML='';$('s').removeAttribute('src');sync();$('view').scrollTop=0;save()}
 const PIC={};const pic=id=>PIC[id]||=openFile(`s/${id}.enc?v=2`).then(b=>URL.createObjectURL(new Blob([b],{type:'image/webp'}))).catch(e=>{delete PIC[id];throw e});
@@ -155,10 +168,11 @@ function go(k){const c=S.cur;
  draw()}
 let sy=0;
 function enter(push){w=WEEKS.findIndex(x=>x.name===S.cur.week);S.week=S.cur.week;sy=scrollY;if(push)history.pushState({p:1},'');show('play');draw()}
-function start(id){const week=WEEKS[w].name;
- if(id){const l=pool(WEEKS[w]);S.cur={week,mode:'n',l,i:l.indexOf(id)}}else S.cur={week,mode:'r',l:[pull(null)],i:0};
+function start(id,list,mode){const week=WEEKS[w].name;
+ if(list)S.cur={week,mode,l:list,i:0};
+ else if(id){const l=pool(WEEKS[w]);S.cur={week,mode:'n',l,i:l.indexOf(id)}}else S.cur={week,mode:'r',l:[pull(null)],i:0};
  enter(true)}
-function mark(v){S.rec[now()]=v;if(last()){save();history.back()}else go(1)}
+function mark(v){S.rec[now()]=v;if(last()){S.cur=null;save();history.back()}else go(1)}
 const zoom=d=>{S.zoom=Math.min(2,Math.max(.5,+(S.zoom+d).toFixed(1)));save();fit()};
 function home(){show('home');week();map();scrollTo(0,sy)}
 /* 브라우저 뒤로가기는 처음 화면으로, 앞으로가기는 풀던 문제로 */
@@ -182,7 +196,39 @@ $('sel').onkeydown=e=>{if($('list').hidden){if(e.key==='ArrowDown'){e.preventDef
  if(e.key==='Escape')return drop(false,true);const l=[...$('list').children],k={ArrowDown:1,ArrowUp:-1}[e.key];if(k){e.preventDefault();l[Math.min(l.length-1,Math.max(0,l.indexOf(document.activeElement)+k))].focus()}};
 addEventListener('pointerdown',e=>{if(!$('list').hidden&&!$('sel').contains(e.target))drop(false)});
 $('sel').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('sel').contains(e.relatedTarget))drop(false)});
-$('go').onclick=()=>start();$('map').onclick=e=>{const b=e.target.closest('button');if(b)start(b.dataset.id)};
+/* 푸는 방식 고르기 */
+const wrong=()=>pool(WEEKS[w]).filter(x=>S.rec[x]===0);
+$('go').onclick=()=>{const n=wrong().length;
+ $('how').innerHTML=`<button data-h="r">랜덤하게 풀기<small>문제 수 지정 x</small></button><button data-h="e">시험 유형으로 풀기<small>단원별 1문제로 총 ${WEEKS[w].ch.length}문제</small></button><button data-h="w" ${n?'':'disabled'}>틀린 문제 중 랜덤으로 풀기</button>`;$('how').showModal()};
+$('how').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target===$('how'))$('how').close();return}
+ $('how').close();const h=b.dataset.h;
+ if(h==='r')start();
+ else if(h==='e')start(null,shuffle(WEEKS[w].ch.map(c=>shuffle(DATA.filter(d=>d.ch===c).map(d=>d.id))[0])),'e');
+ else start(null,shuffle(wrong()),'w')};
+
+/* 알림창. yes가 없으면 확인만 */
+function box(title,text,label,yes){$('dt').textContent=title;$('dp').textContent=text;$('dy').textContent=label||'확인';$('dn').hidden=!yes;$('dy').onclick=()=>{$('dlg').close();yes?.()};$('dlg').showModal()}
+$('dn').onclick=()=>$('dlg').close();
+
+/* 기록 내보내기, 불러오기, 삭제. 입장 열쇠(KK)는 따로 저장돼 있어 건드리지 않음 */
+const APP='random_jungseok';
+$('tsave').onclick=()=>{const t=new Date(),z=n=>String(n).padStart(2,'0');
+ const u=URL.createObjectURL(new Blob([JSON.stringify({app:APP,version:1,saved:t.toISOString(),data:S},null,1)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=u;a.download=`수학시험연습_${t.getFullYear()}${z(t.getMonth()+1)}${z(t.getDate())}_${z(t.getHours())}${z(t.getMinutes())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);
+ if(/KAKAOTALK/i.test(navigator.userAgent))box('카카오톡에서는 저장이 안 될 수 있음','파일이 안 생기면 삼성 인터넷이나 크롬에서 사용')};
+function clean(o){if(o?.app!==APP||!o.data||typeof o.data!=='object'||!o.data.rec||typeof o.data.rec!=='object')return null;
+ const d=o.data,ids=l=>Array.isArray(l)?l.filter(x=>typeof x==='string'&&P[x]):[],n={rec:{},zoom:Math.min(2,Math.max(.5,+d.zoom||1))};
+ for(const k in d.rec)if(P[k]&&(d.rec[k]===0||d.rec[k]===1))n.rec[k]=d.rec[k];
+ for(const {name} of WEEKS){const q=d[name];if(q?.v===2&&Array.isArray(q.l)){const l=ids(q.l);n[name]={v:2,l,i:Math.min(l.length,Math.max(0,q.i|0))}}if(d.week===name)n.week=name}
+ const c=d.cur,l=ids(c?.l);if(c&&l.length&&l.length===c.l.length&&/^[rnew]$/.test(c.mode)&&WEEKS.some(x=>x.name===c.week)&&Number.isInteger(c.i)&&c.i>=0&&c.i<l.length)n.cur={week:c.week,mode:c.mode,l,i:c.i};
+ return n}
+const put=n=>{S=n;w=Math.max(0,WEEKS.findIndex(x=>x.name===S.week));save();week();map()};
+$('tload').onclick=()=>$('tfile').click();
+$('tfile').onchange=async()=>{const f=$('tfile').files[0];$('tfile').value='';if(!f)return;let n=null;try{n=clean(JSON.parse(await f.text()))}catch{}
+ if(!n)return box('불러올 수 없는 파일','여기서 내보낸 json 파일만 가능');
+ box('현재 데이터에 덮어쓰기','지금 기기의 풀이 기록이 파일 내용으로 바뀌고 되돌릴 수 없음','덮어쓰기',()=>put(n))};
+$('tdel').onclick=()=>box('데이터 모두 삭제','맞음, 틀림 기록과 이어서 풀기가 모두 지워지고 되돌릴 수 없음','삭제',()=>put({rec:{},zoom:1}));
+$('map').onclick=e=>{const b=e.target.closest('button');if(b)start(b.dataset.id)};
 $('no0').onclick=()=>mark(0);$('ok1').onclick=()=>mark(1);$('zm').onclick=()=>zoom(-.1);$('zp').onclick=()=>zoom(.1);
 $('back').onclick=()=>history.back();$('res').onclick=()=>enter(true);$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('show').onclick=toggle;
 addEventListener('keydown',e=>{if($('play').hidden||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;

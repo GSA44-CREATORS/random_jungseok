@@ -57,7 +57,7 @@ footer button{height:clamp(56px,7vh,68px);flex:1;max-width:300px;border:1px soli
  #play.on #view{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden}
  #play.on #q{padding-right:48px;overflow-y:auto}#play.on #sol{border-top:0;border-left:1px solid #000;overflow-y:auto;padding:16px var(--x) 32px 48px}}
 </style></head><body>
-<main id="login" hidden><h1>수학 시험 연습</h1><form id="lf"><input id="uid" aria-label="아이디" placeholder="PyNest 아이디" autocomplete="username" autocapitalize="off" spellcheck="false" required><input id="pw" type="password" aria-label="비밀번호" placeholder="비밀번호" autocomplete="current-password" required><button>로그인</button><p id="msg" role="alert"></p></form></main>
+<main id="login" hidden><h1>수학 시험 연습</h1><form id="lf"><input id="uid" aria-label="아이디" placeholder="아이디" autocomplete="username" autocapitalize="off" spellcheck="false" required><input id="pw" type="password" aria-label="비밀번호" placeholder="비밀번호" autocomplete="current-password" required><button>로그인</button><p id="msg" role="alert"></p></form></main>
 <main id="home" hidden><h1>수학 시험 연습</h1><div id="pick"><div id="sel"><button id="wk" aria-haspopup="listbox" aria-expanded="false" aria-controls="list"><span id="wn"></span><svg width="14" height="9" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><div id="list" role="listbox" aria-label="주차" hidden></div></div><button id="go">랜덤으로 풀기</button></div><section id="map" aria-label="문제 목록"></section><p id="key">검은 원은 맞은 문제, 빗금은 틀린 문제</p><button id="out">로그아웃</button></main>
 <main id="play" hidden>
  <header><button id="back"></button><span id="no"></span><div class="tl"><button id="prev">이전</button><button id="zm" aria-label="글자 작게">가−</button><button id="zp" aria-label="글자 크게">가+</button></div></header>
@@ -66,30 +66,28 @@ footer button{height:clamp(56px,7vh,68px);flex:1;max-width:300px;border:1px soli
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),KEY='math-exam-2';
-const sb=supabase.createClient('https://zzvmssovcmaovraebssk.supabase.co','sb_publishable_OD5J8kRqcpV_ehz_xXaSmA_abKZSzFt');
 const show=id=>{for(const x of['login','home','play'])$(x).hidden=x!==id};
 const msg=t=>{$('msg').textContent=t};
 
-/* 문제와 해설은 암호화된 파일. 여는 열쇠는 DB의 me_key(관리자만 읽음) */
+/* 문제와 해설은 암호화된 파일. 아이디·비밀번호가 맞으면 DB 함수 me_open이 열쇠를 줌 */
 let key;
 async function openFile(f){const r=await fetch(f);if(!r.ok)throw Error(f);const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))}
-async function enter(){
- const {data,error}=await sb.from('me_key').select('k').maybeSingle();
- if(error)throw error;
- if(!data){await sb.auth.signOut({scope:'local'});show('login');msg('이 계정으로는 볼 수 없음');return}
- key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(data.k),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
- main(JSON.parse(new TextDecoder().decode(await openFile('problems.enc'))))}
+async function ask(id,pw){const r=await fetch('https://zzvmssovcmaovraebssk.supabase.co/rest/v1/rpc/me_open',{method:'POST',headers:{apikey:'sb_publishable_OD5J8kRqcpV_ehz_xXaSmA_abKZSzFt','Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_pw:pw})});
+ const d=await r.json();if(!r.ok)throw Error(d?.message==='locked'?'locked':'net');return d}
+let mem=null;const KK=KEY+'-key',getK=()=>{try{return localStorage.getItem(KK)||mem}catch{return mem}},setK=k=>{mem=k;try{k?localStorage.setItem(KK,k):localStorage.removeItem(KK)}catch{}};
+async function enter(){key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(getK()),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+ let b;try{b=await openFile('problems.enc')}catch(e){if(e.name==='OperationError'){setK(null);show('login');return}throw e}
+ main(JSON.parse(new TextDecoder().decode(b)))}
 const fail=()=>{show('login');msg('불러오지 못함. 인터넷 연결을 확인하고 새로고침')};
 $('lf').onsubmit=async e=>{e.preventDefault();const b=$('lf').querySelector('button');b.disabled=true;msg('');
- try{const {error}=await sb.auth.signInWithPassword({email:$('uid').value.trim().toLowerCase()+'@pyclass.site',password:$('pw').value});
-  if(error)msg(error.status===400?'아이디나 비밀번호가 맞지 않음':'로그인하지 못함. 잠시 뒤 다시 시도');else{$('pw').value='';await enter()}}catch{fail()}
+ try{const k=await ask($('uid').value,$('pw').value);if(k){setK(k);$('pw').value='';await enter()}else msg('아이디나 비밀번호가 맞지 않음')}
+ catch(x){x.message==='locked'?msg('너무 많이 틀림. 10분 뒤 다시 시도'):fail()}
  b.disabled=false};
-$('out').onclick=async()=>{await sb.auth.signOut({scope:'local'}).catch(()=>{});try{localStorage.removeItem(KEY)}catch{}location.reload()};
-sb.auth.getSession().then(({data})=>data.session?enter():show('login')).catch(fail);
+$('out').onclick=()=>{setK(null);location.reload()};
+getK()?enter().catch(fail):show('login');
 
 function main({weeks:WEEKS,names:CH,dim:DIM,text}){
 const DATA=text.trim().split(/\n(?=#\d)/).map(b=>{const [h,...ls]=b.split('\n'),id=h.slice(1).split(' ')[0],e=ls.indexOf('=');return{id,ch:+id.split('-')[0],q:ls.slice(0,e),a:ls.slice(e+1).filter(Boolean)}});
@@ -114,16 +112,7 @@ blocks:`<svg viewBox="0 0 470 150" role="img" aria-label="블록 A, B, C, D의 �
 circle:`<svg viewBox="0 10 230 210" role="img" aria-label="지름 AB인 원 위의 점 P와 지름 위의 점 Q"><circle cx="115" cy="115" r="90" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M25 115H205"/><path class="f" d="M72 115l-12-5v10zM37 161l-10-8 9-5z"/><circle class="f" cx="92" cy="115" r="4" fill="currentColor"/><circle cx="55" cy="182" r="4" fill="currentColor"/>${tx(14,120,'A')}${tx(217,120,'B')}${tx(92,104,'Q')}${tx(43,197,'P')}</svg>`};
 
 let w=Math.max(0,WEEKS.findIndex(x=>x.name===S.week));
-S.rec||={};S.wait||=[];
-/* 기록: 기기에 먼저 남기고 DB와 맞춤. wait는 아직 못 올린 번호 */
-let syncing=false;
-async function syncRec(){if(syncing)return;syncing=true;
- try{const up=[...S.wait],sent=up.map(p=>S.rec[p]);
-  if(up.length){const {error}=await sb.from('me_rec').upsert(up.map((p,i)=>({pid:p,ok:!!sent[i],updated_at:new Date().toISOString()})),{onConflict:'user_id,pid'});if(error)throw error;
-   S.wait=S.wait.filter(p=>{const i=up.indexOf(p);return i<0||S.rec[p]!==sent[i]})}
-  const {data,error}=await sb.from('me_rec').select('pid,ok');if(error)throw error;
-  const n=Object.fromEntries(data.map(d=>[d.pid,d.ok?1:0]));for(const p of S.wait)n[p]=S.rec[p];S.rec=n;save();if(!$('home').hidden)map()}
- catch{}finally{syncing=false}}
+S.rec||={};
 S.zoom||=1;
 const week=()=>{$('wn').textContent=WEEKS[w].name;$('list').innerHTML=WEEKS.map((x,i)=>`<button role="option" data-i="${i}" aria-selected="${i===w}">${x.name}</button>`).join('')};
 const drop=(on,back)=>{$('list').hidden=!on;$('wk').setAttribute('aria-expanded',on);if(on)$('list').children[w].focus({preventScroll:true});else if(back)$('wk').focus()};
@@ -149,7 +138,7 @@ function start(id){const n=WEEKS[w].name;let r=S[n];
  if(!r||!r.l?.every(x=>P[x]))r=S[n]=id?{...deal(),i:-1}:deal();else if(r.i<r.l.length-1||id)r.i+=id?0:1;else r=S[n]=deal(r.l[r.i]);
  if(id){r.l=[...r.l.slice(0,r.i+1),id,...r.l.slice(r.i+1).filter(x=>x!==id)];r.i++}
  $('home').hidden=true;$('play').hidden=false;draw()}
-function mark(v){const p=run().l[run().i];S.rec[p]=v;if(!S.wait.includes(p))S.wait.push(p);go(1);syncRec()}
+function mark(v){S.rec[run().l[run().i]]=v;go(1)}
 const zoom=d=>{S.zoom=Math.min(2,Math.max(.5,+(S.zoom+d).toFixed(1)));save();fit()};
 function home(){$('play').hidden=true;$('home').hidden=false;map()}
 
@@ -176,8 +165,7 @@ $('no0').onclick=()=>mark(0);$('ok1').onclick=()=>mark(1);$('zm').onclick=()=>zo
 $('back').onclick=home;$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('show').onclick=toggle;
 addEventListener('keydown',e=>{if($('play').hidden||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.code==='Space'&&!e.target.closest?.('button')){e.preventDefault();toggle()}});
-show('home');syncRec();
-addEventListener('visibilitychange',()=>{if(!document.hidden)syncRec()});addEventListener('online',syncRec);
+show('home');
 }
 }
 </script></body></html>

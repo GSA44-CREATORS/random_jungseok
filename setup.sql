@@ -1,23 +1,33 @@
 -- 수학 시험 연습 DB 설정 (PyNest Supabase 프로젝트에 별도 테이블로 만듦. 적용 완료)
-create table if not exists public.me_rec (
-  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
-  pid text not null check (char_length(pid) between 1 and 20),
-  ok boolean not null,
-  updated_at timestamptz not null default now(),
-  primary key (user_id, pid)
-);
-alter table public.me_rec enable row level security;
-revoke all on public.me_rec from anon, authenticated;
-grant select, insert, update, delete on public.me_rec to authenticated;
-drop policy if exists me_rec_own on public.me_rec;
-create policy me_rec_own on public.me_rec for all to authenticated
-  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+-- 비밀번호와 열쇠 값은 이 파일에 적지 않음
+create extension if not exists pgcrypto with schema extensions;
 
--- 문제·해설 파일을 여는 열쇠. 관리자만 읽음. 값은 이 파일에 적지 않음
 create table if not exists public.me_key (id int primary key default 1 check (id = 1), k text not null);
+create table if not exists public.me_login (id int primary key default 1 check (id = 1), uid text not null, pw_hash text not null);
+create table if not exists public.me_fails (at timestamptz not null default now());
 alter table public.me_key enable row level security;
-revoke all on public.me_key from anon, authenticated;
-grant select on public.me_key to authenticated;
-drop policy if exists me_key_admin on public.me_key;
-create policy me_key_admin on public.me_key for select to authenticated using ((select public.is_admin()));
+alter table public.me_login enable row level security;
+alter table public.me_fails enable row level security;
+revoke all on public.me_key, public.me_login, public.me_fails from anon, authenticated;
+
+-- 맞으면 열쇠, 틀리면 null. 최근 10분 동안 30번 넘게 틀리면 잠금
+create or replace function public.me_open(p_id text, p_pw text) returns text
+language plpgsql security definer set search_path = public, extensions as $$
+declare a me_login;
+begin
+  delete from me_fails where at < now() - interval '1 day';
+  if (select count(*) from me_fails where at > now() - interval '10 minutes') >= 30 then raise exception 'locked'; end if;
+  select * into a from me_login where id = 1;
+  if a.uid = lower(trim(coalesce(p_id, ''))) and a.pw_hash = crypt(coalesce(p_pw, ''), a.pw_hash) then
+    return (select k from me_key where id = 1);
+  end if;
+  insert into me_fails default values;
+  return null;
+end $$;
+revoke all on function public.me_open(text, text) from public;
+grant execute on function public.me_open(text, text) to anon, authenticated;
+
 insert into public.me_key (id, k) values (1, encode(extensions.gen_random_bytes(32), 'base64')) on conflict (id) do nothing;
+-- 아이디·비밀번호 바꾸기 (SQL Editor에서 직접)
+-- insert into public.me_login values (1, '아이디', extensions.crypt('비밀번호', extensions.gen_salt('bf', 10)))
+--   on conflict (id) do update set uid = excluded.uid, pw_hash = excluded.pw_hash;

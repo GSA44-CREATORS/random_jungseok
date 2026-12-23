@@ -1,0 +1,4 @@
+plain/
+*.webp
+problems.json
+__pycache__/

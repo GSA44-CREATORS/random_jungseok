@@ -30,7 +30,6 @@ h1{font-size:clamp(40px,6vw,84px);font-weight:700;letter-spacing:-.045em;line-he
 #map h2{font-size:17px;font-weight:600;margin:0 0 12px}#map div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
 #map button{flex:none;width:44px;height:44px;border:1px solid #000;border-radius:50%;font-size:15px;font-weight:600;line-height:1}
 #map .ok{background:#000;color:#fff}#map .no{background:linear-gradient(to bottom right,transparent calc(50% - 1px),#aaa calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
-#key{color:#666;font-size:15px;margin:0}
 @media(min-width:760px){#map button{width:52px;height:52px;font-size:17px}#map div{gap:10px}}
 
 #play{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
@@ -57,7 +56,7 @@ footer button{height:clamp(56px,7vh,68px);flex:1;max-width:300px;border:1px soli
  #play.on #q{padding-right:48px;overflow-y:auto}#play.on #sol{border-top:0;border-left:1px solid #000;overflow-y:auto;padding:16px var(--x) 32px 48px}}
 </style></head><body>
 <main id="login" hidden><h1>수학 시험 연습</h1><form id="lf"><input id="pw" aria-label="입장코드" placeholder="입장코드" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required><button>입장</button><p id="msg" role="alert"></p></form></main>
-<main id="home" hidden><h1>수학 시험 연습</h1><div id="pick"><div id="sel"><button id="wk" aria-haspopup="listbox" aria-expanded="false" aria-controls="list"><span id="wn"></span><svg width="14" height="9" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><div id="list" role="listbox" aria-label="주차" hidden></div></div><button id="go">랜덤으로 풀기</button></div><section id="map" aria-label="문제 목록"></section><p id="key">검은 원은 맞은 문제, 빗금은 틀린 문제</p></main>
+<main id="home" hidden><h1>수학 시험 연습</h1><div id="pick"><div id="sel"><button id="wk" aria-haspopup="listbox" aria-expanded="false" aria-controls="list"><span id="wn"></span><svg width="14" height="9" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><div id="list" role="listbox" aria-label="주차" hidden></div></div><button id="go">랜덤으로 풀기</button></div><section id="map" aria-label="문제 목록"></section></main>
 <main id="play" hidden>
  <header><button id="back"></button><span id="no"></span><div class="tl"><button id="prev">이전</button><button id="zm" aria-label="글자 작게">가−</button><button id="zp" aria-label="글자 크게">가+</button></div></header>
  <div id="view"><div id="q"></div><section id="sol" hidden><div id="aw"><h2>답</h2><div id="a"></div></div><h2>해설</h2><img id="s" alt=""></section></div>

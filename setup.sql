@@ -68,3 +68,12 @@ language sql stable security definer set search_path = public, extensions as $$
 $$;
 revoke all on function public.me_ping(uuid, text, boolean), public.me_admin_login(text), public.me_stats(text) from public;
 grant execute on function public.me_ping(uuid, text, boolean), public.me_admin_login(text), public.me_stats(text) to anon, authenticated;
+
+-- 관리자 그래프용 집계
+-- me_act: 시간마다 기기 번호와 푼 시간(신호 1번 = 20초). me_ans: 날짜와 문제마다 맞음/틀림 횟수만(누가 풀었는지는 저장하지 않음)
+create table if not exists public.me_act (h timestamptz not null, dev uuid not null, beats int not null default 0, primary key (h, dev));
+create table if not exists public.me_ans (day date not null, pid text not null, ok int not null default 0, no int not null default 0, primary key (day, pid));
+alter table public.me_act enable row level security;
+alter table public.me_ans enable row level security;
+revoke all on public.me_act, public.me_ans from anon, authenticated;
+-- 함수 me_ping, me_mark, me_stats의 최신 내용은 Supabase 마이그레이션 math_exam_admin_charts에 있음

@@ -15,13 +15,23 @@ input,form button{height:clamp(60px,8vh,80px);border-radius:40px;width:100%;font
 input{border:1px solid #000;background:#fff;color:#000;padding:0 28px}input::placeholder{color:#777}
 form button{background:#000;color:#fff;font-weight:600}form button:disabled{opacity:.4}
 p{margin:6px 0 0;min-height:1.5em;text-align:center}
-#stat{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));place-content:center stretch;gap:clamp(48px,8vh,96px) 5vw}
-#stat div{text-align:center}#stat h2{font-size:clamp(20px,2vw,32px);font-weight:600;margin:0}
-#stat b{display:block;font-size:clamp(120px,24vmin,320px);font-weight:700;letter-spacing:-.05em;line-height:1.05;font-variant-numeric:tabular-nums}
-#off{position:fixed;left:0;right:0;bottom:24px;color:#666}
+#stat{display:block;max-width:1800px;margin:auto;padding:clamp(28px,5vh,64px) clamp(20px,4vw,72px) 72px}
+#nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:clamp(36px,6vh,64px)}
+#nums h2{font-size:clamp(16px,1.3vw,21px);font-weight:600;margin:0}#nums b{display:block;font-size:clamp(56px,8vw,140px);font-weight:700;letter-spacing:-.05em;line-height:1.1;font-variant-numeric:tabular-nums}
+#ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vh,56px) clamp(32px,4vw,72px)}
+#ch section{border-top:1px solid #000;padding-top:18px}#ch h2{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0 0 18px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#ch h2 span span{display:inline}#ch h2>span{font-size:14px;font-weight:500;color:#555;display:flex;gap:14px;letter-spacing:0}#ch h2 i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;background:#000}#ch h2 i.n{background:#b5b5b5}
+.v{display:flex;height:210px;gap:2px;align-items:flex-end;border-bottom:1px solid #999}.v div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.v em{font-style:normal;font-size:12px;font-weight:600;line-height:18px;font-variant-numeric:tabular-nums}.v u{display:block;width:min(100%,26px);background:#000;text-decoration:none}.v u:first-of-type{border-radius:4px 4px 0 0}.v u.n{background:#b5b5b5}.v u+u{margin-top:2px}
+.x{display:flex;gap:2px;margin-top:6px}.x span{flex:1;text-align:center;font-size:12px;color:#555;white-space:nowrap;font-variant-numeric:tabular-nums}
+.h{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:12px 14px;align-items:center;font-size:15px}.h>span:nth-child(3n){font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.t{display:flex;height:20px;gap:2px}.t u{display:block;background:#000;min-width:0}.t u:last-child{border-radius:0 4px 4px 0}.t u.n{background:#b5b5b5}
+.none{height:120px;display:grid;place-items:center;color:#666;text-align:center}
+@media(max-width:899px){#ch{grid-template-columns:minmax(0,1fr)}#nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#off{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:8px;margin:0;min-height:0;font-weight:600}#off:empty{display:none}
 </style></head><body>
 <main id="login" hidden><h1>관리자</h1><form id="f"><input id="pw" type="password" aria-label="비밀번호" placeholder="비밀번호" autocomplete="current-password" required><button>확인</button><p id="msg" role="alert"></p></form></main>
-<main id="stat" hidden><div><h2>총 입장</h2><b id="total">–</b></div><div><h2>지금 푸는 중</h2><b id="solving">–</b></div><p id="off" role="status"></p></main>
+<main id="stat" hidden><div id="nums"></div><div id="ch"></div><p id="off" role="status"></p></main>
 <script>
 {
 const $=i=>document.getElementById(i),K='math-exam-admin';
@@ -30,10 +40,35 @@ const keep=v=>{t=v;try{v?localStorage.setItem(K,v):localStorage.removeItem(K)}ca
 const show=id=>{for(const x of['login','stat'])$(x).hidden=x!==id};
 async function rpc(f,b){const r=await fetch('https://zzvmssovcmaovraebssk.supabase.co/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:'sb_publishable_OD5J8kRqcpV_ehz_xXaSmA_abKZSzFt','Content-Type':'application/json'},body:JSON.stringify(b)});
  const d=await r.json();if(!r.ok)throw Error(d?.message==='locked'?'locked':'net');return d}
+const CH={4:['공통수학1','4. 나머지 정리'],5:['공통수학1','5. 실수'],1:['공통수학2','1. 평면좌표'],2:['공통수학2','2. 직선의 방정식'],d2:['대수','2. 로그'],d3:['대수','3. 상용로그']};
+const ORDER=['4','5','1','2','d2','d3'];
+const esc=x=>String(x).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`),num=n=>Number(n).toLocaleString('ko-KR');
+const none='<div class="none">아직 기록 없음</div>',leg='<span><span><i></i>맞음</span><span><i class="n"></i>틀림</span></span>';
+/* 세로 막대. rows=[이름표, 값들, 설명] */
+const bars=(rows,every)=>{const max=Math.max(...rows.map(x=>x[1].reduce((a,b)=>a+b,0)));if(!max)return none;
+ return `<div class="v">${rows.map(([,v,t])=>{const s=v.reduce((a,b)=>a+b,0),px=n=>n?Math.max(2,n/max*186):0;return `<div title="${esc(t)}">${s?`<em>${num(s)}</em>`:''}${v[1]?`<u class="n" style="height:${px(v[1])}px"></u>`:''}${v[0]?`<u style="height:${px(v[0])}px"></u>`:''}</div>`}).join('')}</div><div class="x">${rows.map(([l],i)=>`<span>${(rows.length-1-i)%every?'':esc(l)}</span>`).join('')}</div>`};
+/* 가로 막대. rows=[이름, 맞음, 틀림, 오른쪽 글, 전체 길이 기준] */
+const lines=rows=>rows.length?`<div class="h">${rows.map(([n,a,b,t,m])=>`<span>${esc(n)}</span><div class="t">${a?`<u style="width:${a/m*100}%"></u>`:''}${b?`<u class="n" style="width:${b/m*100}%"></u>`:''}</div><span>${esc(t)}</span>`).join('')}</div>`:none;
+let prev='';
+function draw(d){const k=JSON.stringify(d);if(k===prev)return;prev=k;
+ const T=d.days.at(-1),e=innerWidth<600?3:1;
+ $('nums').innerHTML=[['지금 푸는 중',d.solving],['총 입장',d.total],['오늘 접속',T.n],['오늘 채점',T.ok+T.no]].map(([t,n])=>`<div><h2>${t}</h2><b>${num(n)}</b></div>`).join('');
+ const ch={};for(const q of d.probs){const c=q.p.split('-')[0];ch[c]||=[0,0];ch[c][0]+=q.ok;ch[c][1]+=q.no}
+ const cs=[...ORDER,...Object.keys(ch).filter(c=>!ORDER.includes(c))].filter(c=>ch[c]);
+ const nm=p=>{const [c,n]=p.split('-');return `${CH[c]?.[0]||''} ${c.replace(/^\D+/,'')}-${n}`.trim()};
+ const bad=d.probs.filter(q=>q.no).sort((a,b)=>b.no-a.no||b.no/(b.ok+b.no)-a.no/(a.ok+a.no)).slice(0,10),bm=Math.max(1,...bad.map(q=>q.ok+q.no));
+ $('ch').innerHTML=[
+  ['시간대별 접속 기기 (최근 24시간)','',bars(d.hours.map(x=>[x.h+'시',[x.n],`${x.h}시 ${x.n}대`]),innerWidth<600?6:3)],
+  ['날짜별 접속 기기','',bars(d.days.map(x=>[x.d,[x.n],`${x.d} ${x.n}대`]),e)],
+  ['날짜별 채점한 문제',leg,bars(d.days.map(x=>[x.d,[x.ok,x.no],`${x.d} 맞음 ${x.ok}, 틀림 ${x.no}`]),e)],
+  ['날짜별 푼 시간 (분)','',bars(d.days.map(x=>[x.d,[+x.min],`${x.d} ${x.min}분`]),e)],
+  ['단원별 정답률',leg,lines(cs.map(c=>{const [a,b]=ch[c];return[CH[c]?`${CH[c][0]} ${CH[c][1]}`:c,a,b,Math.round(a/(a+b)*100)+'%',a+b]}))],
+  ['많이 틀린 문제',leg,lines(bad.map(q=>[nm(q.p),q.ok,q.no,`${q.no}번 틀림`,bm]))]
+ ].map(([t,l,b])=>`<section><h2>${t}${l}</h2>${b}</section>`).join('')}
 /* 5초마다 새로 읽음. 6시간이 지나면 서버가 null을 주고 비밀번호 화면으로 돌아감 */
 let busy=false;
 async function load(){if(!t||busy||document.hidden)return;busy=true;
- try{const d=await rpc('me_stats',{p_token:t});if(!d){keep(null);show('login')}else{$('total').textContent=d.total;$('solving').textContent=d.solving;$('off').textContent='';show('stat')}}
+ try{const d=await rpc('me_stats',{p_token:t});if(!d){keep(null);show('login')}else{draw(d);$('off').textContent='';show('stat')}}
  catch{show('stat');$('off').textContent='연결 끊김'}finally{busy=false}}
 $('f').onsubmit=async e=>{e.preventDefault();const b=$('f').querySelector('button');b.disabled=true;$('msg').textContent='';
  try{const v=await rpc('me_admin_login',{p_pw:$('pw').value});if(v){keep(v);$('pw').value='';await load()}else $('msg').textContent='비밀번호가 맞지 않음'}

@@ -41,9 +41,10 @@ h1{font-size:clamp(40px,6vw,84px);font-weight:700;letter-spacing:-.045em;line-he
 #tools button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%}
 @media(hover:hover){#tools button:hover{background:#eee}}
 dialog{border:1px solid #000;border-radius:28px;padding:10px;background:#fff;color:#000;width:min(440px,calc(100vw - 40px))}dialog::backdrop{background:rgb(0 0 0/.45)}
-#how button{display:block;width:100%;padding:18px 20px;border-radius:19px;text-align:left;font-size:20px;font-weight:600;line-height:1.35}#how button+button{margin-top:2px}
-#how small{display:block;color:#777;font-size:15px;font-weight:500;margin-top:3px}#how button:disabled{color:#aaa;cursor:default}#how button:focus-visible{outline-offset:-3px}
-@media(hover:hover){#how button:not(:disabled):hover{background:#eee}}
+#how button,#set button{display:block;width:100%;padding:18px 20px;border-radius:19px;text-align:left;font-size:20px;font-weight:600;line-height:1.35}#how button+button,#set button+button{margin-top:2px}
+#how small,#set small{display:block;color:#777;font-size:15px;font-weight:500;margin-top:3px}#how button:disabled{color:#aaa;cursor:default}#how button:focus-visible,#set button:focus-visible{outline-offset:-3px}
+@media(hover:hover){#how button:not(:disabled):hover,#set button:hover{background:#eee}}
+#set h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:16px 20px 8px}#set button{position:relative;padding-right:56px}#set [aria-checked=true]::after{content:"";position:absolute;right:24px;top:50%;width:15px;height:7px;border:solid #000;border-width:0 0 2.5px 2.5px;transform:translateY(-8px) rotate(-45deg)}
 #dlg,#quit{padding:26px 24px 22px}#quit{padding-bottom:12px}#dlg h2,#quit h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}#dlg p{color:#666;margin:0 0 22px}#quit h2{margin-bottom:22px}#dlg div,#quit div{display:flex;gap:10px}#dlg div button,#quit div button{flex:1;height:54px;border:1px solid #000;border-radius:27px;font-weight:600}#dy,#qe{background:#000;color:#fff}#qc{display:block;width:100%;height:50px;margin-top:6px;color:#666;font-weight:600}
 #done{min-height:100dvh;max-width:1100px;margin:auto;padding:clamp(56px,12vh,140px) var(--x) 48px}#done h1{margin-bottom:clamp(28px,5vh,56px)}#db{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(36px,6vh,64px)}#db button{flex:1 1 150px;height:60px;border:1px solid #000;border-radius:40px;font-size:19px;font-weight:600}#retry{background:#000;color:#fff}
 #dl h2{font-size:clamp(22px,1.8vw,30px);font-weight:700;letter-spacing:-.03em;margin:0 0 14px}#dl ul{list-style:none;padding:0;margin:0 0 36px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}#dl li{height:52px;display:grid;place-items:center;border:1px solid #000;border-radius:26px;font-weight:600}#dl .ok li{background:#000;color:#fff}#dl .sk li{border-color:#bbb;color:#777}
@@ -75,7 +76,7 @@ footer button{height:clamp(56px,7vh,68px);flex:1;max-width:300px;border:1px soli
  #play.on #q{padding-right:48px;overflow-y:auto}#play.on #sol{border-top:0;border-left:1px solid #000;overflow-y:auto;padding:16px var(--x) 32px 48px}}
 </style></head><body>
 <main id="login" hidden><h1>수학 시험 연습</h1><form id="lf"><input id="pw" aria-label="입장코드" placeholder="입장코드" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required><button>입장</button><p id="msg" role="alert"></p></form></main>
-<main id="home" hidden><h1>수학 시험 연습</h1><div id="pick"><div id="sel"><button id="wk" aria-haspopup="listbox" aria-expanded="false" aria-controls="list"><span id="wn"></span><svg width="14" height="9" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><div id="list" role="listbox" aria-label="주차" hidden></div></div><button id="go">랜덤으로 풀기</button><button id="res" hidden>이어서 풀기</button></div><section id="map" aria-label="문제 목록"></section><div id="tools"><button id="tsave" aria-label="풀이 기록 내보내기" title="내보내기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.500 4H16l4 4v10.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500z"/><path d="M8 4v5h7V4M7.500 20v-6.500h9V20"/></svg></button><button id="tload" aria-label="풀이 기록 불러오기" title="불러오기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.500V4M7.500 8.500L12 4l4.500 4.500M4 15v3.500A1.500 1.500 0 0 0 5.500 20h13a1.500 1.500 0 0 0 1.500-1.500V15"/></svg></button><button id="tdel" aria-label="풀이 기록 모두 삭제" title="모두 삭제"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.500h16M9 6.500V4h6v2.500M6 6.500l1 13.500h10l1-13.500M10 10.500v5.500M14 10.500v5.500"/></svg></button><input id="tfile" type="file" accept=".json,application/json" hidden></div></main>
+<main id="home" hidden><h1>수학 시험 연습</h1><div id="pick"><div id="sel"><button id="wk" aria-haspopup="listbox" aria-expanded="false" aria-controls="list"><span id="wn"></span><svg width="14" height="9" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><div id="list" role="listbox" aria-label="주차" hidden></div></div><button id="go">랜덤으로 풀기</button><button id="res" hidden>이어서 풀기</button></div><section id="map" aria-label="문제 목록"></section><div id="tools"><button id="tset" aria-label="랜덤 설정" title="설정"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.100"/><path d="M10.300 3.500h3.400l.5 2.500 1.700 1 2.400-.850 1.700 2.950-1.900 1.650v2.500l1.900 1.650-1.700 2.950-2.400-.850-1.700 1-.5 2.500h-3.400l-.5-2.500-1.700-1-2.400.850L4 14.900l1.900-1.650v-2.500L4 9.100l1.700-2.950 2.400.850 1.700-1z"/></svg></button><button id="tsave" aria-label="풀이 기록 내보내기" title="내보내기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.500 4H16l4 4v10.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500z"/><path d="M8 4v5h7V4M7.500 20v-6.500h9V20"/></svg></button><button id="tload" aria-label="풀이 기록 불러오기" title="불러오기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.500V4M7.500 8.500L12 4l4.500 4.500M4 15v3.500A1.500 1.500 0 0 0 5.500 20h13a1.500 1.500 0 0 0 1.500-1.500V15"/></svg></button><button id="tdel" aria-label="풀이 기록 모두 삭제" title="모두 삭제"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.500h16M9 6.500V4h6v2.500M6 6.500l1 13.500h10l1-13.500M10 10.500v5.500M14 10.500v5.500"/></svg></button><input id="tfile" type="file" accept=".json,application/json" hidden></div></main>
 <main id="play" hidden>
  <header><button id="back"></button><span id="no"></span><div class="tl"><button id="zm" aria-label="글자 작게">가−</button><button id="zp" aria-label="글자 크게">가+</button></div></header>
  <div id="view"><div id="q"></div><section id="sol" hidden><div id="aw"><h2>답</h2><div id="a"></div></div><h2>해설</h2><img id="s" alt=""></section></div>
@@ -84,6 +85,7 @@ footer button{height:clamp(56px,7vh,68px);flex:1;max-width:300px;border:1px soli
 <main id="done" hidden><h1 id="ds"></h1><div id="db"><button id="retry">틀린 문제 다시 풀기</button><button id="fin">처음으로</button></div><section id="dl"></section></main>
 <dialog id="quit" aria-labelledby="qt"><h2 id="qt">마치겠습니까?</h2><div><button id="qs">임시 저장</button><button id="qe">마치기</button></div><button id="qc">계속 풀기</button></dialog>
 <dialog id="how" aria-label="푸는 방식"></dialog>
+<dialog id="set" aria-labelledby="st"><h2 id="st">랜덤 방식</h2><div id="sl"></div></dialog>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><div><button id="dn">취소</button><button id="dy"></button></div></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -144,7 +146,14 @@ function map(){$('map').innerHTML=BOOKS.map(b=>{const c=b.ch.filter(([k])=>WEEKS
 /* 랜덤: 한 바퀴 다 돌 때까지 같은 문제는 다시 안 나옴. S[주차]={l:섞은 순서, i:다음 차례} */
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pool=x=>{const l=[];for(const b of BOOKS)for(const [k] of b.ch)if(x.ch.includes(k))for(const d of DATA)if(d.ch===k)l.push(d.id);return l};
-function pull(last){const n=WEEKS[w].name,all=pool(WEEKS[w]);let r=S[n];
+/* 랜덤 방식 S.rnd: cycle=안 나온 문제부터(기본) | new=안 푼 문제만 | any=완전 랜덤 */
+const RND=[['cycle','안 나온 문제부터','한 바퀴 다 돌 때까지 중복 x'],['new','안 푼 문제만','맞음, 틀림 체크한 문제 제외'],['any','완전 랜덤','나온 문제도 또 나올 수 있음']];
+const rnd=()=>RND.some(([k])=>k===S.rnd)?S.rnd:'cycle';
+const fresh=(x,l=[])=>{const a=pool(x).filter(p=>S.rec[p]===undefined&&p!==l.at(-1)),b=a.filter(p=>!l.includes(p));return b.length?b:a};
+const one=a=>a[Math.random()*a.length|0];
+function pull(last){if(rnd()==='any')return one(pool(WEEKS[w]).filter(x=>x!==last));
+ if(rnd()==='new'){const f=fresh(WEEKS[w],S.cur?.mode==='r'&&last?S.cur.l:[]);if(f.length)return one(f)}
+ const n=WEEKS[w].name,all=pool(WEEKS[w]);let r=S[n];
  if(!r||r.v!==2){const seen=r?.l?.slice(0,r.i+1).filter(x=>all.includes(x))||[];r=S[n]={v:2,l:[...new Set(seen),...shuffle(all.filter(x=>!seen.includes(x)))],i:new Set(seen).size}}
  const add=all.filter(x=>!r.l.includes(x));if(add.length)r.l=[...r.l.slice(0,r.i),...shuffle([...r.l.slice(r.i),...add])];
  r.l=r.l.filter(x=>all.includes(x));
@@ -155,7 +164,7 @@ function pull(last){const n=WEEKS[w].name,all=pool(WEEKS[w]);let r=S[n];
    S.held=번호로 들어간 동안 맡아 둔 랜덤 풀이. S.last=마지막 결과 [[번호,1|0|null]] */
 let open=false,base=20;
 const now=()=>S.cur.l[S.cur.i],alive=()=>!!S.cur&&WEEKS.some(x=>x.name===S.cur.week)&&!!P[S.cur.l?.[S.cur.i]];
-const last=()=>S.cur.mode!=='r'&&S.cur.i>=S.cur.l.length-1;
+const last=()=>S.cur.i>=S.cur.l.length-1&&(S.cur.mode!=='r'||rnd()==='new'&&!fresh(WEEKS[w],S.cur.l).length);
 function draw(){const d=P[now()],f=d.q.find(l=>l[0]==='!')?.slice(1);open=false;
  $('back').textContent=WEEKS[w].name;$('no').textContent=`${BK[d.ch]} ${no(d.id)}`+(/[ew]/.test(S.cur.mode)?` (${S.cur.i+1}/${S.cur.l.length})`:'');
  $('q').innerHTML=`<div class="txt">${body(d.q)}</div>`+(f?`<div class="fig ${f==='blocks'?'w':''}">${FIG[f]}</div>`:'');$('q').dataset.f=f||'';
@@ -185,7 +194,7 @@ function start(id,list,mode,swap){const week=WEEKS[w].name;
  if(list)S.cur={week,mode,l:list,i:0};
  else if(id){const l=pool(WEEKS[w]);S.cur={week,mode:'n',l,i:l.indexOf(id)}}else S.cur={week,mode:'r',l:[pull(null)],i:0};
  S.cur.m={};if(swap)history.replaceState({p:1},'');enter(!swap)}
-function mark(v){const c=S.cur;S.rec[now()]=v;(c.m||={})[now()]=v;if(!last())return go(1);if(c.mode==='n'){S.cur=null;save();history.back()}else finish(false)}
+function mark(v){const c=S.cur;S.rec[now()]=v;(c.m||={})[now()]=v;rpc('me_mark',{p_key:getK(),p_pid:now(),p_ok:v===1},{keepalive:true}).catch(()=>{});if(!last())return go(1);if(c.mode==='n'){S.cur=null;save();history.back()}else finish(false)}
 /* 결과. popped=브라우저 뒤로가기로 이미 처음 화면 자리에 와 있음 */
 function finish(popped){const c=S.cur,m=c.m||{},l=c.mode==='r'?[...new Set(c.l)].filter(x=>x in m):c.l;S.cur=null;
  if(!Object.keys(m).length){save();return popped?home():(leave=true,history.back())}
@@ -228,12 +237,16 @@ $('sel').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('sel').contains(
 /* 푸는 방식 고르기 */
 const wrong=()=>pool(WEEKS[w]).filter(x=>S.rec[x]===0);
 $('go').onclick=()=>{const n=wrong().length;
- $('how').innerHTML=`<button data-h="r">랜덤하게 풀기<small>문제 수 지정 x</small></button><button data-h="e">시험 유형으로 풀기<small>단원별 1문제로 총 ${WEEKS[w].ch.length}문제</small></button><button data-h="w" ${n?'':'disabled'}>틀린 문제 중 랜덤으로 풀기</button>`;$('how').showModal()};
+ const f=rnd()!=='new'||fresh(WEEKS[w]).length;$('how').innerHTML=`<button data-h="r" ${f?'':'disabled'}>랜덤하게 풀기<small>${f?'문제 수 지정 x':'안 푼 문제 없음'}</small></button><button data-h="e">시험 유형으로 풀기<small>단원별 1문제로 총 ${WEEKS[w].ch.length}문제</small></button><button data-h="w" ${n?'':'disabled'}>틀린 문제 중 랜덤으로 풀기</button>`;$('how').showModal()};
 $('how').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target===$('how'))$('how').close();return}
  $('how').close();const h=b.dataset.h;
  if(h==='r')start();
- else if(h==='e')start(null,shuffle(WEEKS[w].ch.map(c=>shuffle(DATA.filter(d=>d.ch===c).map(d=>d.id))[0])),'e');
+ else if(h==='e')start(null,shuffle(WEEKS[w].ch.map(c=>{const a=DATA.filter(d=>d.ch===c).map(d=>d.id),f=a.filter(x=>S.rec[x]===undefined);return one(rnd()==='new'&&f.length?f:a)})),'e');
  else start(null,shuffle(wrong()),'w')};
+
+/* 설정 */
+$('tset').onclick=()=>{$('sl').innerHTML=RND.map(([k,t,d])=>`<button role="radio" data-r="${k}" aria-checked="${k===rnd()}">${t}<small>${d}</small></button>`).join('');$('sl').setAttribute('role','radiogroup');$('set').showModal()};
+$('set').onclick=e=>{const b=e.target.closest('button');if(b){S.rnd=b.dataset.r;save();$('set').close()}else if(e.target===$('set'))$('set').close()};
 
 /* 알림창. yes가 없으면 확인만 */
 function box(title,text,label,yes){$('dt').textContent=title;$('dp').textContent=text;$('dy').textContent=label||'확인';$('dn').hidden=!yes;$('dy').onclick=()=>{$('dlg').close();yes?.()};$('dlg').showModal()}
@@ -246,7 +259,7 @@ $('tsave').onclick=()=>{const t=new Date(),z=n=>String(n).padStart(2,'0');
  const a=document.createElement('a');a.href=u;a.download=`수학시험연습_${t.getFullYear()}${z(t.getMonth()+1)}${z(t.getDate())}_${z(t.getHours())}${z(t.getMinutes())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);
  if(/KAKAOTALK/i.test(navigator.userAgent))box('카카오톡에서는 저장이 안 될 수 있음','파일이 안 생기면 삼성 인터넷이나 크롬에서 사용')};
 function clean(o){if(o?.app!==APP||!o.data||typeof o.data!=='object'||!o.data.rec||typeof o.data.rec!=='object')return null;
- const d=o.data,ids=l=>Array.isArray(l)?l.filter(x=>typeof x==='string'&&P[x]):[],n={rec:{},zoom:Math.min(2,Math.max(.5,+d.zoom||1))};
+ const d=o.data,ids=l=>Array.isArray(l)?l.filter(x=>typeof x==='string'&&P[x]):[],n={rec:{},zoom:Math.min(2,Math.max(.5,+d.zoom||1))};if(RND.some(([k])=>k===d.rnd))n.rnd=d.rnd;
  for(const k in d.rec)if(P[k]&&(d.rec[k]===0||d.rec[k]===1))n.rec[k]=d.rec[k];
  for(const {name} of WEEKS){const q=d[name];if(q?.v===2&&Array.isArray(q.l)){const l=ids(q.l);n[name]={v:2,l,i:Math.min(l.length,Math.max(0,q.i|0))}}if(d.week===name)n.week=name}
  const run=c=>{const l=ids(c?.l);if(!c||!l.length||l.length!==c.l.length||!/^[rnew]$/.test(c.mode)||!WEEKS.some(x=>x.name===c.week)||!Number.isInteger(c.i)||c.i<0||c.i>=l.length)return;

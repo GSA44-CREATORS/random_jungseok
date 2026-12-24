@@ -44,7 +44,10 @@ dialog{border:1px solid #000;border-radius:28px;padding:10px;background:#fff;col
 #how button{display:block;width:100%;padding:18px 20px;border-radius:19px;text-align:left;font-size:20px;font-weight:600;line-height:1.35}#how button+button{margin-top:2px}
 #how small{display:block;color:#777;font-size:15px;font-weight:500;margin-top:3px}#how button:disabled{color:#aaa;cursor:default}#how button:focus-visible{outline-offset:-3px}
 @media(hover:hover){#how button:not(:disabled):hover{background:#eee}}
-#dlg{padding:26px 24px 22px}#dlg h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}#dlg p{color:#666;margin:0 0 22px}#dlg div{display:flex;gap:10px}#dlg div button{flex:1;height:54px;border:1px solid #000;border-radius:27px;font-weight:600}#dy{background:#000;color:#fff}
+#dlg,#quit{padding:26px 24px 22px}#quit{padding-bottom:12px}#dlg h2,#quit h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}#dlg p{color:#666;margin:0 0 22px}#quit h2{margin-bottom:22px}#dlg div,#quit div{display:flex;gap:10px}#dlg div button,#quit div button{flex:1;height:54px;border:1px solid #000;border-radius:27px;font-weight:600}#dy,#qe{background:#000;color:#fff}#qc{display:block;width:100%;height:50px;margin-top:6px;color:#666;font-weight:600}
+#done{min-height:100dvh;max-width:1100px;margin:auto;padding:clamp(56px,12vh,140px) var(--x) 48px}#done h1{margin-bottom:clamp(28px,5vh,56px)}#db{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(36px,6vh,64px)}#db button{flex:1 1 150px;height:60px;border:1px solid #000;border-radius:40px;font-size:19px;font-weight:600}#retry{background:#000;color:#fff}
+#dl h2{font-size:clamp(22px,1.8vw,30px);font-weight:700;letter-spacing:-.03em;margin:0 0 14px}#dl ul{list-style:none;padding:0;margin:0 0 36px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}#dl li{height:52px;display:grid;place-items:center;border:1px solid #000;border-radius:26px;font-weight:600}#dl .ok li{background:#000;color:#fff}#dl .sk li{border-color:#bbb;color:#777}
+@media(min-width:1000px) and (orientation:landscape){#done{max-width:none;height:100dvh;padding:0 var(--x);display:grid;grid-template-columns:minmax(0,1fr) min(50vw,84vh);grid-template-rows:1fr 1fr;column-gap:7vw}#done h1{align-self:end;font-size:clamp(44px,4.6vw,88px)}#db{align-self:start;flex-direction:column;flex-wrap:nowrap;max-width:min(29.7vw,551px);margin:0}#db button{flex:none;height:clamp(60px,8vh,80px);font-size:clamp(19px,1.5vw,24px)}#dl{grid-column:2;grid-row:1/3;height:100dvh;display:grid;align-content:safe center;overflow-y:auto;scrollbar-width:none;padding:clamp(28px,6vh,64px) 2px}}
 #home{padding-bottom:96px!important}
 @media(min-width:1000px) and (orientation:landscape){#home{padding-bottom:0!important}#tools{left:auto;width:calc(min(50vw,84vh) + var(--x))}#map{height:calc(100dvh - 66px)!important}}
 
@@ -78,6 +81,8 @@ footer button{height:clamp(56px,7vh,68px);flex:1;max-width:300px;border:1px soli
  <div id="view"><div id="q"></div><section id="sol" hidden><div id="aw"><h2>답</h2><div id="a"></div></div><h2>해설</h2><img id="s" alt=""></section></div>
  <footer><button id="prev">이전 문제</button><button id="show">답 보기</button><button id="next">다음 문제</button><button id="no0" hidden>틀림</button><button id="ok1" hidden>맞음</button></footer>
 </main>
+<main id="done" hidden><h1 id="ds"></h1><div id="db"><button id="retry">틀린 문제 다시 풀기</button><button id="fin">처음으로</button></div><section id="dl"></section></main>
+<dialog id="quit" aria-labelledby="qt"><h2 id="qt">마치겠습니까?</h2><div><button id="qs">임시 저장</button><button id="qe">마치기</button></div><button id="qc">계속 풀기</button></dialog>
 <dialog id="how" aria-label="푸는 방식"></dialog>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><div><button id="dn">취소</button><button id="dy"></button></div></dialog>
 
@@ -85,14 +90,14 @@ footer button{height:clamp(56px,7vh,68px);flex:1;max-width:300px;border:1px soli
 <script>
 {
 const $=i=>document.getElementById(i),KEY='math-exam-2';
-const show=id=>{for(const x of['login','home','play'])$(x).hidden=x!==id};
+const show=id=>{for(const x of['login','home','play','done'])$(x).hidden=x!==id};
 const msg=t=>{$('msg').textContent=t};
 
 /* 문제와 해설은 암호화된 파일. 입장코드가 맞으면 DB 함수 me_open이 열쇠를 줌 */
 let key;
 async function openFile(f){const r=await fetch(f);if(!r.ok)throw Error(f);const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))}
-async function ask(code){const r=await fetch('https://zzvmssovcmaovraebssk.supabase.co/rest/v1/rpc/me_open',{method:'POST',headers:{apikey:'sb_publishable_OD5J8kRqcpV_ehz_xXaSmA_abKZSzFt','Content-Type':'application/json'},body:JSON.stringify({p_code:code})});
- if(!r.ok)throw Error('net');return r.json()}
+const rpc=(f,b,o)=>fetch('https://zzvmssovcmaovraebssk.supabase.co/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:'sb_publishable_OD5J8kRqcpV_ehz_xXaSmA_abKZSzFt','Content-Type':'application/json'},body:JSON.stringify(b),...o});
+async function ask(code){const r=await rpc('me_open',{p_code:code});if(!r.ok)throw Error('net');return r.json()}
 let mem=null;const KK=KEY+'-key',getK=()=>{try{return localStorage.getItem(KK)||mem}catch{return mem}},setK=k=>{mem=k;try{k?localStorage.setItem(KK,k):localStorage.removeItem(KK)}catch{}};
 async function enter(){key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(getK()),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
  let b;try{b=await openFile('problems.enc?v=2')}catch(e){if(e.name==='OperationError'){setK(null);show('login');return}throw e}
@@ -146,7 +151,8 @@ function pull(last){const n=WEEKS[w].name,all=pool(WEEKS[w]);let r=S[n];
  if(r.i>=r.l.length){r.l=shuffle(all);r.i=0;if(r.l[0]===last)r.l.push(r.l.shift())}
  return r.l[r.i++]}
 
-/* 지금 푸는 중인 것. S.cur={week, mode:'r'랜덤|'n'번호순|'e'시험 유형|'w'틀린 문제, l:지나온 문제(r) 또는 정해진 목록, i} */
+/* 지금 푸는 중인 것. S.cur={week, mode:'r'랜덤|'n'번호순|'e'시험 유형|'w'틀린 문제, l:지나온 문제(r) 또는 정해진 목록, i, m:{번호:1맞음|0틀림}}
+   S.held=번호로 들어간 동안 맡아 둔 랜덤 풀이. S.last=마지막 결과 [[번호,1|0|null]] */
 let open=false,base=20;
 const now=()=>S.cur.l[S.cur.i],alive=()=>!!S.cur&&WEEKS.some(x=>x.name===S.cur.week)&&!!P[S.cur.l?.[S.cur.i]];
 const last=()=>S.cur.mode!=='r'&&S.cur.i>=S.cur.l.length-1;
@@ -167,16 +173,39 @@ function go(k){const c=S.cur;
  else return;
  draw()}
 let sy=0;
-function enter(push){w=WEEKS.findIndex(x=>x.name===S.cur.week);S.week=S.cur.week;sy=scrollY;if(push)history.pushState({p:1},'');show('play');draw()}
-function start(id,list,mode){const week=WEEKS[w].name;
+/* 접속 수 세기: 기기마다 임의 번호 하나만 보냄. 문제 화면이 보이는 동안 20초마다 신호 */
+let dev,was=null;try{dev=localStorage.getItem(KEY+'-dev')}catch{}
+if(!dev){dev=crypto.randomUUID();try{localStorage.setItem(KEY+'-dev',dev)}catch{}}
+const ping=v=>{was=v;rpc('me_ping',{p_dev:dev,p_key:getK(),p_solving:v},{keepalive:true}).catch(()=>{})};
+const pulse=()=>{const v=!$('play').hidden&&!document.hidden;if(v||v!==was)ping(v)};
+setInterval(pulse,20000);addEventListener('visibilitychange',pulse);addEventListener('pageshow',e=>{if(e.persisted)pulse()});addEventListener('pagehide',()=>{if(was)ping(false)});
+function enter(push){w=WEEKS.findIndex(x=>x.name===S.cur.week);S.week=S.cur.week;sy=scrollY;if(push)history.pushState({p:1},'');show('play');draw();pulse()}
+function start(id,list,mode,swap){const week=WEEKS[w].name;
+ if(id&&S.cur&&S.cur.mode!=='n')S.held=S.cur;else if(!id)delete S.held;
  if(list)S.cur={week,mode,l:list,i:0};
  else if(id){const l=pool(WEEKS[w]);S.cur={week,mode:'n',l,i:l.indexOf(id)}}else S.cur={week,mode:'r',l:[pull(null)],i:0};
- enter(true)}
-function mark(v){S.rec[now()]=v;if(last()){S.cur=null;save();history.back()}else go(1)}
+ S.cur.m={};if(swap)history.replaceState({p:1},'');enter(!swap)}
+function mark(v){const c=S.cur;S.rec[now()]=v;(c.m||={})[now()]=v;if(!last())return go(1);if(c.mode==='n'){S.cur=null;save();history.back()}else finish(false)}
+/* 결과. popped=브라우저 뒤로가기로 이미 처음 화면 자리에 와 있음 */
+function finish(popped){const c=S.cur,m=c.m||{},l=c.mode==='r'?[...new Set(c.l)].filter(x=>x in m):c.l;S.cur=null;
+ if(!Object.keys(m).length){save();return popped?home():(leave=true,history.back())}
+ S.last=l.map(x=>[x,m[x]??null]);save();history[popped?'pushState':'replaceState']({p:2},'');result()}
+const bad=()=>S.last.filter(([x,v])=>v===0&&P[x]).map(([x])=>x);
+function result(){const g=v=>S.last.filter(([x,y])=>y===v&&P[x]).map(([x])=>x),ok=g(1),ng=g(0),sk=g(null);
+ $('ds').textContent=`${ok.length+ng.length+sk.length}문제 중 ${ok.length}문제 맞음`;$('retry').hidden=!ng.length;
+ $('dl').innerHTML=[['틀림',ng,'ng'],['맞음',ok,'ok'],['안 푼 문제',sk,'sk']].map(([t,l,c])=>l.length?`<h2>${t}</h2><ul class="${c}">${l.map(x=>`<li>${BK[P[x].ch]} ${no(x)}</li>`).join('')}</ul>`:'').join('');
+ show('done');scrollTo(0,0);pulse()}
+let leave=false,popped=false,asked=false;
+function quit(p){popped=p;if(!$('quit').open){asked=true;$('quit').returnValue='';$('quit').showModal()}}
+/* 닫힘은 어떻게 닫혔든 여기로. 고르지 않고 닫으면 계속 풀기 */
+function settle(){if(!asked)return;asked=false;const v=$('quit').returnValue;if(v==='end')finish(popped);else if(v==='save'){save();if(popped)home();else{leave=true;history.back()}}else if(popped)history.pushState({p:1},'');popped=false}
+$('quit').onclose=settle;const pick=v=>{$('quit').close(v);settle()};
+$('qs').onclick=()=>pick('save');$('qe').onclick=()=>pick('end');$('qc').onclick=()=>pick('');
+$('fin').onclick=()=>history.back();$('retry').onclick=()=>start(null,shuffle(bad()),'w',true);
 const zoom=d=>{S.zoom=Math.min(2,Math.max(.5,+(S.zoom+d).toFixed(1)));save();fit()};
-function home(){show('home');week();map();scrollTo(0,sy)}
+function home(){leave=false;if(S.held&&S.cur?.mode!=='r'&&(!S.cur||S.cur.mode==='n')){S.cur=S.held;delete S.held;save()}show('home');week();map();scrollTo(0,sy);pulse()}
 /* 브라우저 뒤로가기는 처음 화면으로, 앞으로가기는 풀던 문제로 */
-addEventListener('popstate',e=>{if(e.state?.p&&alive())enter(false);else home()});
+addEventListener('popstate',e=>{const p=e.state?.p;if(p===1&&alive())enter(false);else if(p===2&&S.last)result();else if(!leave&&!$('play').hidden&&S.cur&&S.cur.mode!=='n')quit(true);else home()});
 
 /* 화면에 들어가는 가장 큰 글자 */
 function fit(){if($('play').hidden)return;const q=$('q'),v=$('view'),t=q.firstChild,W=innerWidth,H=innerHeight,wide=W>=1000&&W>H;if(!t)return;
@@ -220,7 +249,9 @@ function clean(o){if(o?.app!==APP||!o.data||typeof o.data!=='object'||!o.data.re
  const d=o.data,ids=l=>Array.isArray(l)?l.filter(x=>typeof x==='string'&&P[x]):[],n={rec:{},zoom:Math.min(2,Math.max(.5,+d.zoom||1))};
  for(const k in d.rec)if(P[k]&&(d.rec[k]===0||d.rec[k]===1))n.rec[k]=d.rec[k];
  for(const {name} of WEEKS){const q=d[name];if(q?.v===2&&Array.isArray(q.l)){const l=ids(q.l);n[name]={v:2,l,i:Math.min(l.length,Math.max(0,q.i|0))}}if(d.week===name)n.week=name}
- const c=d.cur,l=ids(c?.l);if(c&&l.length&&l.length===c.l.length&&/^[rnew]$/.test(c.mode)&&WEEKS.some(x=>x.name===c.week)&&Number.isInteger(c.i)&&c.i>=0&&c.i<l.length)n.cur={week:c.week,mode:c.mode,l,i:c.i};
+ const run=c=>{const l=ids(c?.l);if(!c||!l.length||l.length!==c.l.length||!/^[rnew]$/.test(c.mode)||!WEEKS.some(x=>x.name===c.week)||!Number.isInteger(c.i)||c.i<0||c.i>=l.length)return;
+  const m={};for(const k in c.m||{})if(P[k]&&(c.m[k]===0||c.m[k]===1))m[k]=c.m[k];return{week:c.week,mode:c.mode,l,i:c.i,m}};
+ const c=run(d.cur),h=run(d.held);if(c)n.cur=c;if(h)n.held=h;
  return n}
 const put=n=>{S=n;w=Math.max(0,WEEKS.findIndex(x=>x.name===S.week));save();week();map()};
 $('tload').onclick=()=>$('tfile').click();
@@ -230,10 +261,10 @@ $('tfile').onchange=async()=>{const f=$('tfile').files[0];$('tfile').value='';if
 $('tdel').onclick=()=>box('데이터 모두 삭제','맞음, 틀림 기록과 이어서 풀기가 모두 지워지고 되돌릴 수 없음','삭제',()=>put({rec:{},zoom:1}));
 $('map').onclick=e=>{const b=e.target.closest('button');if(b)start(b.dataset.id)};
 $('no0').onclick=()=>mark(0);$('ok1').onclick=()=>mark(1);$('zm').onclick=()=>zoom(-.1);$('zp').onclick=()=>zoom(.1);
-$('back').onclick=()=>history.back();$('res').onclick=()=>enter(true);$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('show').onclick=toggle;
+$('back').onclick=()=>S.cur.mode==='n'?history.back():quit(false);$('res').onclick=()=>enter(true);$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('show').onclick=toggle;
 addEventListener('keydown',e=>{if($('play').hidden||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.code==='Space'&&!e.target.closest?.('button')){e.preventDefault();toggle()}});
-history.state?.p&&alive()?enter(false):show('home');
+{const p=history.state?.p;p===2&&S.last?result():p===1&&alive()?enter(false):home()}
 }
 }
 </script></body></html>

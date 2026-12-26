@@ -29,7 +29,7 @@ h1{font-size:clamp(40px,6vw,84px);font-weight:700;letter-spacing:-.045em;line-he
 #go,#res{flex:1 1 150px;height:60px;border-radius:999px;background:#000;color:#fff;font-size:19px;font-weight:600}#res{background:#fff;color:#000;border:1px solid #000}
 #map h2{font-size:clamp(25px,2.1vw,36px);font-weight:700;letter-spacing:-.03em;line-height:1.2;margin:0 0 16px}#map div+h2{border-top:1px solid #000;padding-top:28px}#map h3{font-size:clamp(17px,1.3vw,21px);font-weight:600;margin:0 0 12px}#map div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:32px}
 #map button{aspect-ratio:1;width:100%;border:1px solid #000;border-radius:50%;font-size:17px;font-weight:600;line-height:1}
-#map .ok{background:#000;color:#fff}#map .no{background:linear-gradient(to bottom right,transparent calc(50% - 1px),#aaa calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
+#map button{position:relative}#map .ok{background:#000;color:#fff}#map .blue{background:#1d5cff;border-color:#1d5cff;color:#fff}#map .red{background:#e0202b;border-color:#e0202b;color:#fff}#map .st::after{content:"";position:absolute;right:-9%;top:-9%;width:46%;height:46%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.500l2.950 6 6.600.950-4.800 4.650 1.150 6.600L12 17.600l-5.900 3.100 1.150-6.600L2.450 9.450l6.600-.950z' fill='%23000' stroke='%23fff' stroke-width='2.500' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E") center/contain no-repeat}#map .no{background:linear-gradient(to bottom right,transparent calc(50% - 1px),#aaa calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
 @media(min-width:600px){#map div{grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}#map button{font-size:20px}}
 @media(min-width:1000px) and (orientation:landscape){
  #home{max-width:none;height:100dvh;padding:0 var(--x);display:grid;grid-template-columns:minmax(0,1fr) min(50vw,84vh);grid-template-rows:1fr 1fr;column-gap:7vw}
@@ -37,6 +37,12 @@ h1{font-size:clamp(40px,6vw,84px);font-weight:700;letter-spacing:-.045em;line-he
  #pick{align-self:start;flex-direction:column;flex-wrap:nowrap;margin:0;max-width:min(29.7vw,551px)}#sel,#go,#res{flex:none;width:100%}#wk,#go,#res{height:clamp(60px,8vh,80px);font-size:clamp(19px,1.5vw,24px)}#wk{border-radius:40px;padding:0 28px}#list{top:calc(100% + 8px)}
  #map{grid-column:2;grid-row:1/3;height:100dvh;overflow-y:auto;scrollbar-width:none;padding:clamp(28px,6vh,64px) 2px}#map h2{margin-bottom:1.8vh}#map div+h2{padding-top:3.4vh;margin-top:3.6vh}#map div{gap:clamp(6px,1.1vh,12px) 1.4vh;margin-bottom:2.2vh}#map h3{margin-bottom:1.1vh}#map div:last-child{margin:0}}
 
+#star{display:grid;place-items:center;width:44px;margin:0 -8px}#star[aria-pressed=true] path{fill:#000}
+@media(max-width:599px){#play header{grid-template-columns:auto 1fr auto}#play header span{justify-self:center;font-size:15px}}
+#log{min-height:100dvh;padding-bottom:48px}#log header{position:sticky;top:0;background:#fff;z-index:2}
+#ll{padding:16px var(--x) 0}#ll h2{font-size:clamp(22px,1.8vw,30px);font-weight:700;letter-spacing:-.03em;margin:0}#ll p{color:#666;margin:2px 0 12px}
+#ll ul{list-style:none;padding:0;margin:0 0 44px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));column-gap:48px;border-top:1px solid #000}
+#ll button{display:grid;grid-template-columns:1fr auto 82px 76px;gap:12px;align-items:center;width:100%;min-height:54px;border-bottom:1px solid #ddd;text-align:left;font-weight:600;white-space:nowrap}@media(max-width:599px){#ll button{grid-template-columns:1fr auto auto 72px;gap:10px}}#ll button span{text-align:right;font-weight:500;color:#666;font-size:15px;font-variant-numeric:tabular-nums}#ll i{font-style:normal;font-size:14px;border:1px solid #000;border-radius:14px;padding:2px 11px}#ll .ok{background:#000;color:#fff}
 #tools{position:fixed;right:0;bottom:0;left:0;display:flex;justify-content:flex-end;gap:6px;padding:8px calc(var(--x) - 12px) max(10px,env(safe-area-inset-bottom));background:#fff}
 #tools button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%}
 @media(hover:hover){#tools button:hover{background:#eee}}
@@ -47,7 +53,8 @@ dialog{border:1px solid #000;border-radius:28px;padding:10px;background:#fff;col
 #set h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:16px 20px 8px}#set button{position:relative;padding-right:56px}#set [aria-checked=true]::after{content:"";position:absolute;right:24px;top:50%;width:15px;height:7px;border:solid #000;border-width:0 0 2.5px 2.5px;transform:translateY(-8px) rotate(-45deg)}
 #dlg,#quit{padding:26px 24px 22px}#quit{padding-bottom:12px}#dlg h2,#quit h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}#dlg p{color:#666;margin:0 0 22px}#quit h2{margin-bottom:22px}#dlg div,#quit div{display:flex;gap:10px}#dlg div button,#quit div button{flex:1;height:54px;border:1px solid #000;border-radius:27px;font-weight:600}#dy,#qe{background:#000;color:#fff}#qc{display:block;width:100%;height:50px;margin-top:6px;color:#666;font-weight:600}
 #done{min-height:100dvh;max-width:1100px;margin:auto;padding:clamp(56px,12vh,140px) var(--x) 48px}#done h1{margin-bottom:clamp(28px,5vh,56px)}#db{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(36px,6vh,64px)}#db button{flex:1 1 150px;height:60px;border:1px solid #000;border-radius:40px;font-size:19px;font-weight:600}#retry{background:#000;color:#fff}
-#dl h2{font-size:clamp(22px,1.8vw,30px);font-weight:700;letter-spacing:-.03em;margin:0 0 14px}#dl ul{list-style:none;padding:0;margin:0 0 36px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}#dl li{height:52px;display:grid;place-items:center;border:1px solid #000;border-radius:26px;font-weight:600}#dl .ok li{background:#000;color:#fff}#dl .sk li{border-color:#bbb;color:#777}
+#db p{flex:1 0 100%;margin:0 0 14px;font-size:clamp(18px,1.5vw,24px);color:#666}#db p:empty{display:none}
+#dl h2{font-size:clamp(22px,1.8vw,30px);font-weight:700;letter-spacing:-.03em;margin:0 0 14px}#dl ul{list-style:none;padding:0;margin:0 0 36px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}#dl li{height:62px;text-align:center;line-height:1.3;align-content:center;display:grid;place-items:center;border:1px solid #000;border-radius:26px;font-weight:600}#dl .ok li{background:#000;color:#fff}#dl li.blue{background:#1d5cff;border-color:#1d5cff}#dl li.red{background:#e0202b;border-color:#e0202b}#dl small{display:block;font-size:14px;font-weight:500;opacity:.8;line-height:1.2}#dl .sk li{border-color:#bbb;color:#777}
 @media(min-width:1000px) and (orientation:landscape){#done{max-width:none;height:100dvh;padding:0 var(--x);display:grid;grid-template-columns:minmax(0,1fr) min(50vw,84vh);grid-template-rows:1fr 1fr;column-gap:7vw}#done h1{align-self:end;font-size:clamp(44px,4.6vw,88px)}#db{align-self:start;flex-direction:column;flex-wrap:nowrap;max-width:min(29.7vw,551px);margin:0}#db button{flex:none;height:clamp(60px,8vh,80px);font-size:clamp(19px,1.5vw,24px)}#dl{grid-column:2;grid-row:1/3;height:100dvh;display:grid;align-content:safe center;overflow-y:auto;scrollbar-width:none;padding:clamp(28px,6vh,64px) 2px}}
 #home{padding-bottom:96px!important}
 @media(min-width:1000px) and (orientation:landscape){#home{padding-bottom:0!important}#tools{left:auto;width:calc(min(50vw,84vh) + var(--x))}#map{height:calc(100dvh - 66px)!important}}
@@ -76,13 +83,14 @@ footer button{height:clamp(56px,7vh,68px);flex:1;max-width:300px;border:1px soli
  #play.on #q{padding-right:48px;overflow-y:auto}#play.on #sol{border-top:0;border-left:1px solid #000;overflow-y:auto;padding:16px var(--x) 32px 48px}}
 </style></head><body>
 <main id="login" hidden><h1>수학 시험 연습</h1><form id="lf"><input id="pw" aria-label="입장코드" placeholder="입장코드" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required><button>입장</button><p id="msg" role="alert"></p></form></main>
-<main id="home" hidden><h1>수학 시험 연습</h1><div id="pick"><div id="sel"><button id="wk" aria-haspopup="listbox" aria-expanded="false" aria-controls="list"><span id="wn"></span><svg width="14" height="9" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><div id="list" role="listbox" aria-label="주차" hidden></div></div><button id="go">랜덤으로 풀기</button><button id="res" hidden>이어서 풀기</button></div><section id="map" aria-label="문제 목록"></section><div id="tools"><button id="tset" aria-label="랜덤 설정" title="설정"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.100"/><path d="M10.300 3.500h3.400l.5 2.500 1.700 1 2.400-.850 1.700 2.950-1.900 1.650v2.500l1.900 1.650-1.700 2.950-2.400-.850-1.700 1-.5 2.500h-3.400l-.5-2.500-1.700-1-2.400.850L4 14.900l1.900-1.650v-2.500L4 9.100l1.700-2.950 2.400.850 1.700-1z"/></svg></button><button id="tsave" aria-label="풀이 기록 내보내기" title="내보내기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.500 4H16l4 4v10.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500z"/><path d="M8 4v5h7V4M7.500 20v-6.500h9V20"/></svg></button><button id="tload" aria-label="풀이 기록 불러오기" title="불러오기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.500V4M7.500 8.500L12 4l4.500 4.500M4 15v3.500A1.500 1.500 0 0 0 5.500 20h13a1.500 1.500 0 0 0 1.500-1.500V15"/></svg></button><button id="tdel" aria-label="풀이 기록 모두 삭제" title="모두 삭제"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.500h16M9 6.500V4h6v2.500M6 6.500l1 13.500h10l1-13.500M10 10.500v5.500M14 10.500v5.500"/></svg></button><input id="tfile" type="file" accept=".json,application/json" hidden></div></main>
+<main id="home" hidden><h1>수학 시험 연습</h1><div id="pick"><div id="sel"><button id="wk" aria-haspopup="listbox" aria-expanded="false" aria-controls="list"><span id="wn"></span><svg width="14" height="9" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><div id="list" role="listbox" aria-label="주차" hidden></div></div><button id="go">랜덤으로 풀기</button><button id="res" hidden>이어서 풀기</button></div><section id="map" aria-label="문제 목록"></section><div id="tools"><button id="tset" aria-label="랜덤 설정" title="설정"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.100"/><path d="M10.300 3.500h3.400l.5 2.500 1.700 1 2.400-.850 1.700 2.950-1.900 1.650v2.500l1.900 1.650-1.700 2.950-2.400-.850-1.700 1-.5 2.500h-3.400l-.5-2.500-1.700-1-2.400.850L4 14.900l1.900-1.650v-2.500L4 9.100l1.700-2.950 2.400.850 1.700-1z"/></svg></button><button id="tlog" aria-label="푼 기록" title="푼 기록"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.200l3.400 2"/></svg></button><button id="tsave" aria-label="풀이 기록 내보내기" title="내보내기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.500 4H16l4 4v10.500a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500z"/><path d="M8 4v5h7V4M7.500 20v-6.500h9V20"/></svg></button><button id="tload" aria-label="풀이 기록 불러오기" title="불러오기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.500V4M7.500 8.500L12 4l4.500 4.500M4 15v3.500A1.500 1.500 0 0 0 5.500 20h13a1.500 1.500 0 0 0 1.500-1.500V15"/></svg></button><button id="tdel" aria-label="풀이 기록 모두 삭제" title="모두 삭제"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.500h16M9 6.500V4h6v2.500M6 6.500l1 13.500h10l1-13.500M10 10.500v5.500M14 10.500v5.500"/></svg></button><input id="tfile" type="file" accept=".json,application/json" hidden></div></main>
 <main id="play" hidden>
- <header><button id="back"></button><span id="no"></span><div class="tl"><button id="zm" aria-label="글자 작게">가−</button><button id="zp" aria-label="글자 크게">가+</button></div></header>
+ <header><button id="back"></button><span id="no"></span><div class="tl"><button id="star" aria-label="별표" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.600l2.600 5.300 5.800.850-4.200 4.100 1 5.800-5.200-2.750-5.200 2.750 1-5.800-4.200-4.100 5.800-.850z"/></svg></button><button id="zm" aria-label="글자 작게">가−</button><button id="zp" aria-label="글자 크게">가+</button></div></header>
  <div id="view"><div id="q"></div><section id="sol" hidden><div id="aw"><h2>답</h2><div id="a"></div></div><h2>해설</h2><img id="s" alt=""></section></div>
  <footer><button id="prev">이전 문제</button><button id="show">답 보기</button><button id="next">다음 문제</button><button id="no0" hidden>틀림</button><button id="ok1" hidden>맞음</button></footer>
 </main>
-<main id="done" hidden><h1 id="ds"></h1><div id="db"><button id="retry">틀린 문제 다시 풀기</button><button id="fin">처음으로</button></div><section id="dl"></section></main>
+<main id="log" hidden><header><button id="lb">처음으로</button><span>푼 기록</span></header><div id="ll"></div></main>
+<main id="done" hidden><h1 id="ds"></h1><div id="db"><p id="dtm"></p><button id="retry">틀린 문제 다시 풀기</button><button id="fin">처음으로</button></div><section id="dl"></section></main>
 <dialog id="quit" aria-labelledby="qt"><h2 id="qt">마치겠습니까?</h2><div><button id="qs">임시 저장</button><button id="qe">마치기</button></div><button id="qc">계속 풀기</button></dialog>
 <dialog id="how" aria-label="푸는 방식"></dialog>
 <dialog id="set" aria-labelledby="st"><h2 id="st">랜덤 방식</h2><div id="sl"></div></dialog>
@@ -92,7 +100,7 @@ footer button{height:clamp(56px,7vh,68px);flex:1;max-width:300px;border:1px soli
 <script>
 {
 const $=i=>document.getElementById(i),KEY='math-exam-2';
-const show=id=>{for(const x of['login','home','play','done'])$(x).hidden=x!==id};
+const show=id=>{for(const x of['login','home','play','done','log'])$(x).hidden=x!==id};
 const msg=t=>{$('msg').textContent=t};
 
 /* 문제와 해설은 암호화된 파일. 입장코드가 맞으면 DB 함수 me_open이 열쇠를 줌 */
@@ -136,11 +144,14 @@ circle:`<svg viewBox="0 10 230 210" role="img" aria-label="지름 AB인 원 위�
 const BK={};for(const b of BOOKS)for(const [k] of b.ch)BK[k]=b.name;
 const no=id=>id.replace(/^\D+/,'');
 let w=Math.max(0,WEEKS.findIndex(x=>x.name===S.week));
-S.rec||={};
+/* rec=마지막 결과, no=틀린 횟수, star=별표, log=푼 기록 {id, ok, s:걸린 초, t:시각} */
+const norm=()=>{S.rec||={};S.star||={};S.log||=[];if(!S.no){S.no={};for(const k in S.rec)if(S.rec[k]===0)S.no[k]=1}S.zoom||=1};norm();
+/* 색: 바로 맞음=검정, 한 번 틀렸다 맞음=파랑, 두 번 이상 틀렸다 맞음=빨강 */
+const tone=id=>S.rec[id]===0?'no':S.rec[id]!==1?'':(S.no[id]||0)>1?'red':S.no[id]?'blue':'ok';
 S.zoom||=1;
 const week=()=>{$('wn').textContent=WEEKS[w].name;$('list').innerHTML=WEEKS.map((x,i)=>`<button role="option" data-i="${i}" aria-selected="${i===w}">${x.name}</button>`).join('')};
 const drop=(on,back)=>{$('list').hidden=!on;$('wk').setAttribute('aria-expanded',on);if(on)$('list').children[w].focus({preventScroll:true});else if(back)$('wk').focus()};
-function map(){$('map').innerHTML=BOOKS.map(b=>{const c=b.ch.filter(([k])=>WEEKS[w].ch.includes(k));return c.length?`<h2>${b.name}</h2>`+c.map(([k,t])=>`<h3>${t}</h3><div>`+DATA.filter(d=>d.ch===k).map(d=>{const v=S.rec[d.id];return `<button data-id="${d.id}" class="${v===1?'ok':v===0?'no':''}" aria-label="${b.name} ${no(d.id)}번${v===1?' 맞음':v===0?' 틀림':''}">${d.id.split('-')[1]}</button>`}).join('')+'</div>').join(''):''}).join('');
+function map(){$('map').innerHTML=BOOKS.map(b=>{const c=b.ch.filter(([k])=>WEEKS[w].ch.includes(k));return c.length?`<h2>${b.name}</h2>`+c.map(([k,t])=>`<h3>${t}</h3><div>`+DATA.filter(d=>d.ch===k).map(d=>{const v=S.rec[d.id];return `<button data-id="${d.id}" class="${tone(d.id)}${S.star[d.id]?' st':''}" aria-label="${b.name} ${no(d.id)}번${v===1?' 맞음':v===0?' 틀림':''}${S.no[d.id]?`, ${S.no[d.id]}번 틀림`:''}${S.star[d.id]?', 별표':''}">${d.id.split('-')[1]}</button>`}).join('')+'</div>').join(''):''}).join('');
  $('res').hidden=!alive()}
 
 /* 랜덤: 한 바퀴 다 돌 때까지 같은 문제는 다시 안 나옴. S[주차]={l:섞은 순서, i:다음 차례} */
@@ -166,7 +177,7 @@ let open=false,base=20;
 const now=()=>S.cur.l[S.cur.i],alive=()=>!!S.cur&&WEEKS.some(x=>x.name===S.cur.week)&&!!P[S.cur.l?.[S.cur.i]];
 const last=()=>S.cur.i>=S.cur.l.length-1&&(S.cur.mode!=='r'||rnd()==='new'&&!fresh(WEEKS[w],S.cur.l).length);
 function draw(){const d=P[now()],f=d.q.find(l=>l[0]==='!')?.slice(1);open=false;
- $('back').textContent=WEEKS[w].name;$('no').textContent=`${BK[d.ch]} ${no(d.id)}`+(/[ew]/.test(S.cur.mode)?` (${S.cur.i+1}/${S.cur.l.length})`:'');
+ $('star').setAttribute('aria-pressed',!!S.star[d.id]);$('back').textContent=WEEKS[w].name;$('no').textContent=`${BK[d.ch]} ${no(d.id)}`+(/[ew]/.test(S.cur.mode)?` (${S.cur.i+1}/${S.cur.l.length})`:'');
  $('q').innerHTML=`<div class="txt">${body(d.q)}</div>`+(f?`<div class="fig ${f==='blocks'?'w':''}">${FIG[f]}</div>`:'');$('q').dataset.f=f||'';
  $('a').innerHTML='';$('s').removeAttribute('src');sync();$('view').scrollTop=0;save()}
 const PIC={};const pic=id=>PIC[id]||=openFile(`s/${id}.enc?v=2`).then(b=>URL.createObjectURL(new Blob([b],{type:'image/webp'}))).catch(e=>{delete PIC[id];throw e});
@@ -178,7 +189,7 @@ function toggle(){open=!open;const d=P[now()];
 function go(k){const c=S.cur;
  if(k<0){if(!c.i)return;c.i--}
  else if(c.i<c.l.length-1)c.i++;
- else if(c.mode==='r'){c.l.push(pull(now()));if(c.l.length>300)c.l.shift();c.i=c.l.length-1}
+ else if(c.mode==='r'){c.l.push(pull(now()));if(c.l.length>300){c.l.shift();c.s={};c.a={}}c.i=c.l.length-1}
  else return;
  draw()}
 let sy=0;
@@ -188,22 +199,37 @@ if(!dev){dev=crypto.randomUUID();try{localStorage.setItem(KEY+'-dev',dev)}catch{
 const ping=v=>{was=v;rpc('me_ping',{p_dev:dev,p_key:getK(),p_solving:v},{keepalive:true}).catch(()=>{})};
 const pulse=()=>{const v=!$('play').hidden&&!document.hidden;if(v||v!==was)ping(v)};
 setInterval(pulse,20000);addEventListener('visibilitychange',pulse);addEventListener('pageshow',e=>{if(e.persisted)pulse()});addEventListener('pagehide',()=>{if(was)ping(false)});
-function enter(push){w=WEEKS.findIndex(x=>x.name===S.cur.week);S.week=S.cur.week;sy=scrollY;if(push)history.pushState({p:1},'');show('play');draw();pulse()}
+function enter(push){w=WEEKS.findIndex(x=>x.name===S.cur.week);S.week=S.cur.week;if(push)sy=scrollY;if(push)history.pushState({p:1},'');show('play');draw();pulse()}
 function start(id,list,mode,swap){const week=WEEKS[w].name;
  if(id&&S.cur&&S.cur.mode!=='n')S.held=S.cur;else if(!id)delete S.held;
  if(list)S.cur={week,mode,l:list,i:0};
  else if(id){const l=pool(WEEKS[w]);S.cur={week,mode:'n',l,i:l.indexOf(id)}}else S.cur={week,mode:'r',l:[pull(null)],i:0};
  S.cur.m={};if(swap)history.replaceState({p:1},'');enter(!swap)}
-function mark(v){const c=S.cur;S.rec[now()]=v;(c.m||={})[now()]=v;rpc('me_mark',{p_key:getK(),p_pid:now(),p_ok:v===1},{keepalive:true}).catch(()=>{});if(!last())return go(1);if(c.mode==='n'){S.cur=null;save();history.back()}else finish(false)}
+/* c.s=자리마다 걸린 초, c.a=자리마다 남긴 기록의 시각, c.sec=문제마다 걸린 초. 같은 자리를 다시 채점하면 앞 기록을 고침 */
+function mark(v){const c=S.cur,id=now(),sec=c.s?.[c.i]||0,at=(c.a||={})[c.i],e=at&&S.log.find(x=>x.t===at&&x.id===id);
+ if(e){if(e.ok!==v){S.no[id]=(S.no[id]||0)+(v?-1:1);if(S.no[id]<1)delete S.no[id];e.ok=v}}
+ else{const t=Date.now();S.log.push({id,ok:v,s:sec,t});if(S.log.length>3000)S.log.shift();c.a[c.i]=t;(c.sec||={})[id]=sec;if(!v)S.no[id]=(S.no[id]||0)+1;rpc('me_mark',{p_key:getK(),p_pid:id,p_ok:v===1},{keepalive:true}).catch(()=>{})}
+ S.rec[id]=v;(c.m||={})[id]=v;if(!last())return go(1);if(c.mode==='n'){S.cur=null;save();history.back()}else finish(false)}
 /* 결과. popped=브라우저 뒤로가기로 이미 처음 화면 자리에 와 있음 */
 function finish(popped){const c=S.cur,m=c.m||{},l=c.mode==='r'?[...new Set(c.l)].filter(x=>x in m):c.l;S.cur=null;
  if(!Object.keys(m).length){save();return popped?home():(leave=true,history.back())}
- S.last=l.map(x=>[x,m[x]??null]);save();history[popped?'pushState':'replaceState']({p:2},'');result()}
+ S.last=l.map(x=>[x,m[x]??null,c.sec?.[x]||0]);save();history[popped?'pushState':'replaceState']({p:2},'');result()}
 const bad=()=>S.last.filter(([x,v])=>v===0&&P[x]).map(([x])=>x);
 function result(){const g=v=>S.last.filter(([x,y])=>y===v&&P[x]).map(([x])=>x),ok=g(1),ng=g(0),sk=g(null);
- $('ds').textContent=`${ok.length+ng.length+sk.length}문제 중 ${ok.length}문제 맞음`;$('retry').hidden=!ng.length;
- $('dl').innerHTML=[['틀림',ng,'ng'],['맞음',ok,'ok'],['안 푼 문제',sk,'sk']].map(([t,l,c])=>l.length?`<h2>${t}</h2><ul class="${c}">${l.map(x=>`<li>${BK[P[x].ch]} ${no(x)}</li>`).join('')}</ul>`:'').join('');
+ $('ds').textContent=`${ok.length+ng.length+sk.length}문제 중 ${ok.length}문제 맞음`;$('retry').hidden=!ng.length;const tm=Object.fromEntries(S.last.map(x=>[x[0],x[2]||0])),sum=Object.values(tm).reduce((a,b)=>a+b,0);$('dtm').textContent=sum?`걸린 시간 ${dur(sum)}`:'';
+ $('dl').innerHTML=[['틀림',ng,'ng'],['맞음',ok,'ok'],['안 푼 문제',sk,'sk']].map(([t,l,c])=>l.length?`<h2>${t}</h2><ul class="${c}">${l.map(x=>`<li${c==='ok'?` class="${tone(x)}"`:''}>${BK[P[x].ch]} ${no(x)}${tm[x]?`<small>${dur(tm[x])}</small>`:''}</li>`).join('')}</ul>`:'').join('');
  show('done');scrollTo(0,0);pulse()}
+const dur=n=>n<60?`${n}초`:n<3600?`${n/60|0}분${n%60?` ${n%60}초`:''}`:`${n/3600|0}시간 ${(n%3600)/60|0}분`;
+/* 걸린 시간: 문제 화면이 보이고 답을 열기 전, 채점 전일 때만 셈 */
+setInterval(()=>{const c=S.cur;if(!c||$('play').hidden||document.hidden||open||$('quit').open||c.a?.[c.i])return;(c.s||={})[c.i]=(c.s[c.i]||0)+1;if(c.s[c.i]%10===0)save()},1000);
+addEventListener('visibilitychange',()=>{if(document.hidden&&!$('play').hidden)save()});
+$('star').onclick=()=>{const id=now();if(S.star[id])delete S.star[id];else S.star[id]=1;save();$('star').setAttribute('aria-pressed',!!S.star[id])};
+/* 푼 기록 */
+function logs(){const g=new Map();for(const e of S.log.slice(-500).reverse()){if(!P[e.id])continue;const k=new Date(e.t).toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'})+new Date(e.t).getFullYear();if(!g.has(k))g.set(k,[]);g.get(k).push(e)}
+ $('ll').innerHTML=[...g].map(([k,l])=>`<h2>${k.slice(0,-4)}</h2><p>${l.length}문제 중 ${l.filter(e=>e.ok).length}문제 맞음, ${dur(l.reduce((a,e)=>a+e.s,0))}</p><ul>${l.map(e=>`<li><button data-id="${e.id}">${BK[P[e.id].ch]} ${no(e.id)}<i class="${e.ok?'ok':''}">${e.ok?'맞음':'틀림'}</i><span>${dur(e.s)}</span><span>${new Date(e.t).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})}</span></button></li>`).join('')}</ul>`).join('')||'<p>아직 푼 기록 없음</p>';
+ show('log');scrollTo(0,0);pulse()}
+$('tlog').onclick=()=>{sy=scrollY;history.pushState({p:3},'');logs()};$('lb').onclick=()=>history.back();
+$('ll').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=WEEKS.findIndex(k=>k.ch.includes(P[b.dataset.id].ch));if(x>=0){w=x;start(b.dataset.id,null,null,true)}};
 let leave=false,popped=false,asked=false;
 function quit(p){popped=p;if(!$('quit').open){asked=true;$('quit').returnValue='';$('quit').showModal()}}
 /* 닫힘은 어떻게 닫혔든 여기로. 고르지 않고 닫으면 계속 풀기 */
@@ -214,7 +240,7 @@ $('fin').onclick=()=>history.back();$('retry').onclick=()=>start(null,shuffle(ba
 const zoom=d=>{S.zoom=Math.min(2,Math.max(.5,+(S.zoom+d).toFixed(1)));save();fit()};
 function home(){leave=false;if(S.held&&S.cur?.mode!=='r'&&(!S.cur||S.cur.mode==='n')){S.cur=S.held;delete S.held;save()}show('home');week();map();scrollTo(0,sy);pulse()}
 /* 브라우저 뒤로가기는 처음 화면으로, 앞으로가기는 풀던 문제로 */
-addEventListener('popstate',e=>{const p=e.state?.p;if(p===1&&alive())enter(false);else if(p===2&&S.last)result();else if(!leave&&!$('play').hidden&&S.cur&&S.cur.mode!=='n')quit(true);else home()});
+addEventListener('popstate',e=>{const p=e.state?.p;if(p===1&&alive())enter(false);else if(p===2&&S.last)result();else if(p===3)logs();else if(!leave&&!$('play').hidden&&S.cur&&S.cur.mode!=='n')quit(true);else home()});
 
 /* 화면에 들어가는 가장 큰 글자 */
 function fit(){if($('play').hidden)return;const q=$('q'),v=$('view'),t=q.firstChild,W=innerWidth,H=innerHeight,wide=W>=1000&&W>H;if(!t)return;
@@ -261,23 +287,26 @@ $('tsave').onclick=()=>{const t=new Date(),z=n=>String(n).padStart(2,'0');
 function clean(o){if(o?.app!==APP||!o.data||typeof o.data!=='object'||!o.data.rec||typeof o.data.rec!=='object')return null;
  const d=o.data,ids=l=>Array.isArray(l)?l.filter(x=>typeof x==='string'&&P[x]):[],n={rec:{},zoom:Math.min(2,Math.max(.5,+d.zoom||1))};if(RND.some(([k])=>k===d.rnd))n.rnd=d.rnd;
  for(const k in d.rec)if(P[k]&&(d.rec[k]===0||d.rec[k]===1))n.rec[k]=d.rec[k];
+ if(d.no&&typeof d.no==='object'){n.no={};for(const k in d.no)if(P[k]&&Number.isInteger(d.no[k])&&d.no[k]>0)n.no[k]=d.no[k]}
+ n.star={};for(const k in d.star||{})if(P[k]&&d.star[k])n.star[k]=1;
+ n.log=(Array.isArray(d.log)?d.log:[]).filter(e=>e&&P[e.id]&&(e.ok===0||e.ok===1)&&Number.isFinite(e.s)&&e.s>=0&&Number.isFinite(e.t)&&e.t>0&&e.t<8e15).map(e=>({id:e.id,ok:e.ok,s:Math.floor(e.s),t:e.t})).slice(-3000);
  for(const {name} of WEEKS){const q=d[name];if(q?.v===2&&Array.isArray(q.l)){const l=ids(q.l);n[name]={v:2,l,i:Math.min(l.length,Math.max(0,q.i|0))}}if(d.week===name)n.week=name}
  const run=c=>{const l=ids(c?.l);if(!c||!l.length||l.length!==c.l.length||!/^[rnew]$/.test(c.mode)||!WEEKS.some(x=>x.name===c.week)||!Number.isInteger(c.i)||c.i<0||c.i>=l.length)return;
-  const m={};for(const k in c.m||{})if(P[k]&&(c.m[k]===0||c.m[k]===1))m[k]=c.m[k];return{week:c.week,mode:c.mode,l,i:c.i,m}};
+  const num=(o,ok)=>{const n={};for(const k in o||{})if(ok(k)&&Number.isFinite(o[k])&&o[k]>=0)n[k]=Math.floor(o[k]);return n},at=k=>/^\d+$/.test(k)&&k<l.length;const m={};for(const k in c.m||{})if(P[k]&&(c.m[k]===0||c.m[k]===1))m[k]=c.m[k];return{week:c.week,mode:c.mode,l,i:c.i,m,s:num(c.s,at),a:num(c.a,at),sec:num(c.sec,k=>P[k])}};
  const c=run(d.cur),h=run(d.held);if(c)n.cur=c;if(h)n.held=h;
  return n}
-const put=n=>{S=n;w=Math.max(0,WEEKS.findIndex(x=>x.name===S.week));save();week();map()};
+const put=n=>{S=n;norm();w=Math.max(0,WEEKS.findIndex(x=>x.name===S.week));save();week();map()};
 $('tload').onclick=()=>$('tfile').click();
 $('tfile').onchange=async()=>{const f=$('tfile').files[0];$('tfile').value='';if(!f)return;let n=null;try{n=clean(JSON.parse(await f.text()))}catch{}
  if(!n)return box('불러올 수 없는 파일','여기서 내보낸 json 파일만 가능');
  box('현재 데이터에 덮어쓰기','지금 기기의 풀이 기록이 파일 내용으로 바뀌고 되돌릴 수 없음','덮어쓰기',()=>put(n))};
-$('tdel').onclick=()=>box('데이터 모두 삭제','맞음, 틀림 기록과 이어서 풀기가 모두 지워지고 되돌릴 수 없음','삭제',()=>put({rec:{},zoom:1}));
+$('tdel').onclick=()=>box('데이터 모두 삭제','맞음, 틀림, 별표, 푼 기록, 이어서 풀기가 모두 지워지고 되돌릴 수 없음','삭제',()=>put({rec:{},zoom:1}));
 $('map').onclick=e=>{const b=e.target.closest('button');if(b)start(b.dataset.id)};
 $('no0').onclick=()=>mark(0);$('ok1').onclick=()=>mark(1);$('zm').onclick=()=>zoom(-.1);$('zp').onclick=()=>zoom(.1);
 $('back').onclick=()=>S.cur.mode==='n'?history.back():quit(false);$('res').onclick=()=>enter(true);$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('show').onclick=toggle;
 addEventListener('keydown',e=>{if($('play').hidden||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.code==='Space'&&!e.target.closest?.('button')){e.preventDefault();toggle()}});
-{const p=history.state?.p;p===2&&S.last?result():p===1&&alive()?enter(false):home()}
+{const p=history.state?.p;p===3?logs():p===2&&S.last?result():p===1&&alive()?enter(false):home()}
 }
 }
 </script></body></html>

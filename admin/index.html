@@ -15,7 +15,12 @@ input,form button{height:clamp(60px,8vh,80px);border-radius:40px;width:100%;font
 input{border:1px solid #000;background:#fff;color:#000;padding:0 28px}input::placeholder{color:#777}
 form button{background:#000;color:#fff;font-weight:600}form button:disabled{opacity:.4}
 p{margin:6px 0 0;min-height:1.5em;text-align:center}
-#stat{display:block;max-width:1800px;margin:auto;padding:clamp(28px,5vh,64px) clamp(20px,4vw,72px) 72px}
+#stat{display:block;width:100%;align-content:start;max-width:1800px;margin:0 auto;padding:clamp(28px,5vh,64px) clamp(20px,4vw,72px) 72px}
+nav{display:flex;gap:8px;margin-bottom:clamp(28px,5vh,52px)}nav button{height:46px;padding:0 24px;border:1px solid #000;border-radius:23px;background:#fff;color:#000;font-weight:600}nav [aria-pressed=true]{background:#000;color:#fff}
+#us{max-width:900px}#uf{width:100%;grid-template-columns:1fr 1fr auto}#uf input,#uf button{height:58px;font-size:18px;border-radius:29px;padding:0 24px;text-align:left}#uf button{width:auto;text-align:center}#um{text-align:left;margin:12px 4px 20px}
+#ul{list-style:none;margin:0;padding:0;border-top:1px solid #000}#ul li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px 18px;align-items:center;min-height:66px;border-bottom:1px solid #ddd;padding:8px 0}#ul b{font-size:19px;font-weight:600;overflow-wrap:anywhere}#ul span{color:#666;font-size:15px}#ul button{height:42px;padding:0 16px;border:1px solid #000;border-radius:21px;background:#fff;color:#000;font-weight:600;font-size:15px}#ul .off b{color:#999;text-decoration:line-through}
+dialog{border:1px solid #000;border-radius:28px;padding:26px 24px 22px;width:min(420px,calc(100vw - 40px));color:#000;background:#fff}dialog::backdrop{background:rgb(0 0 0/.45)}#pf{width:100%}#pf h2{font-size:22px;margin:0}#pf input{height:56px;font-size:18px}#pf div{display:flex;gap:10px}#pf div button{height:54px;font-size:17px}#pc{background:#fff!important;color:#000!important;border:1px solid #000}
+@media(max-width:599px){#uf{grid-template-columns:1fr}#uf button{width:100%}#ul li{grid-template-columns:1fr auto auto}#ul span{grid-column:1/-1;grid-row:2}}
 #nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:clamp(36px,6vh,64px)}
 #nums h2{font-size:clamp(16px,1.3vw,21px);font-weight:600;margin:0}#nums b{display:block;font-size:clamp(56px,8vw,140px);font-weight:700;letter-spacing:-.05em;line-height:1.1;font-variant-numeric:tabular-nums}
 #ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vh,56px) clamp(32px,4vw,72px)}
@@ -31,7 +36,7 @@ p{margin:6px 0 0;min-height:1.5em;text-align:center}
 #off{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:8px;margin:0;min-height:0;font-weight:600}#off:empty{display:none}
 </style></head><body>
 <main id="login" hidden><h1>관리자</h1><form id="f"><input id="pw" type="password" aria-label="비밀번호" placeholder="비밀번호" autocomplete="current-password" required><button>확인</button><p id="msg" role="alert"></p></form></main>
-<main id="stat" hidden><div id="nums"></div><div id="ch"></div><p id="off" role="status"></p></main>
+<main id="stat" hidden><nav><button data-v="g" aria-pressed="true">통계</button><button data-v="u" aria-pressed="false">계정</button></nav><section id="us" hidden><form id="uf"><input id="un" aria-label="아이디" placeholder="아이디" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" required><input id="up" aria-label="비밀번호" placeholder="비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="72" required><button>계정 만들기</button></form><p id="um" role="status"></p><ul id="ul"></ul></section><div id="nums"></div><div id="ch"></div><dialog id="pd"><form id="pf"><h2 id="pt"></h2><input id="pn" aria-label="새 비밀번호" placeholder="새 비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="72" required><p id="pm" role="alert"></p><div><button type="button" id="pc">취소</button><button>변경</button></div></form></dialog><p id="off" role="status"></p></main>
 <script>
 {
 const $=i=>document.getElementById(i),K='math-exam-admin';
@@ -58,8 +63,8 @@ function draw(d){const k=JSON.stringify(d);if(k===prev)return;prev=k;
  const nm=p=>{const [c,n]=p.split('-');return `${CH[c]?.[0]||''} ${c.replace(/^\D+/,'')}-${n}`.trim()};
  const bad=d.probs.filter(q=>q.no).sort((a,b)=>b.no-a.no||b.no/(b.ok+b.no)-a.no/(a.ok+a.no)).slice(0,10),bm=Math.max(1,...bad.map(q=>q.ok+q.no));
  $('ch').innerHTML=[
-  ['시간대별 접속 기기 (최근 24시간)','',bars(d.hours.map(x=>[x.h+'시',[x.n],`${x.h}시 ${x.n}대`]),innerWidth<600?6:3)],
-  ['날짜별 접속 기기','',bars(d.days.map(x=>[x.d,[x.n],`${x.d} ${x.n}대`]),e)],
+  ['시간대별 접속자 (최근 24시간)','',bars(d.hours.map(x=>[x.h+'시',[x.n],`${x.h}시 ${x.n}대`]),innerWidth<600?6:3)],
+  ['날짜별 접속자','',bars(d.days.map(x=>[x.d,[x.n],`${x.d} ${x.n}대`]),e)],
   ['날짜별 채점한 문제',leg,bars(d.days.map(x=>[x.d,[x.ok,x.no],`${x.d} 맞음 ${x.ok}, 틀림 ${x.no}`]),e)],
   ['날짜별 푼 시간 (분)','',bars(d.days.map(x=>[x.d,[+x.min],`${x.d} ${x.min}분`]),e)],
   ['단원별 정답률',leg,lines(cs.map(c=>{const [a,b]=ch[c];return[CH[c]?`${CH[c][0]} ${CH[c][1]}`:c,a,b,Math.round(a/(a+b)*100)+'%',a+b]}))],
@@ -68,8 +73,24 @@ function draw(d){const k=JSON.stringify(d);if(k===prev)return;prev=k;
 /* 5초마다 새로 읽음. 6시간이 지나면 서버가 null을 주고 비밀번호 화면으로 돌아감 */
 let busy=false;
 async function load(){if(!t||busy||document.hidden)return;busy=true;
- try{const d=await rpc('me_stats',{p_token:t});if(!d){keep(null);show('login')}else{draw(d);$('off').textContent='';show('stat')}}
+ try{const d=await rpc('gc_stats',{p_admin:t,p_app:'math'});if(!d){keep(null);show('login')}else{draw(d);$('off').textContent='';show('stat')}}
  catch{show('stat');$('off').textContent='연결 끊김'}finally{busy=false}}
+/* 계정 */
+const when=x=>{if(!x)return'아직 안 들어옴';const d=new Date(x),m=(Date.now()-d)/6e4;return m<2?'방금':d.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})};
+let L=[],pid=null;
+const gone=()=>{keep(null);show('login')};
+async function users(){try{const d=await rpc('gc_users',{p_admin:t});if(!d)return gone();L=d;$('ul').innerHTML=d.map((u,i)=>`<li class="${u.active?'':'off'}"><b>${esc(u.name)}</b><span>${when(u.last)}</span><button data-p="${i}">비번 변경</button><button data-a="${i}">${u.active?'사용 중지':'다시 사용'}</button></li>`).join('')}catch{$('um').textContent='연결 끊김'}}
+document.querySelector('nav').onclick=e=>{const v=e.target.dataset.v;if(!v)return;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.v===v);$('us').hidden=v!=='u';$('nums').hidden=$('ch').hidden=v==='u';if(v==='u')users()};
+const ERR={name:'아이디는 한글, 영어, 숫자 2~20자',pw:'비밀번호는 4자 이상',dup:'이미 있는 아이디'};
+$('uf').onsubmit=async e=>{e.preventDefault();const b=$('uf').querySelector('button');b.disabled=true;
+ try{const v=await rpc('gc_user_add',{p_admin:t,p_name:$('un').value,p_pw:$('up').value});if(!v)return gone();
+  if(v==='ok'){$('um').textContent=`${$('un').value.trim().toLowerCase()} 만듦`;$('un').value=$('up').value='';$('un').focus();users()}else $('um').textContent=ERR[v]||'만들지 못함'}
+ catch{$('um').textContent='연결하지 못함'}finally{b.disabled=false}};
+$('ul').onclick=async e=>{const {p,a}=e.target.dataset;
+ if(p){pid=L[p].id;$('pt').textContent=`${L[p].name} 비번 변경`;$('pn').value=$('pm').textContent='';$('pd').showModal()}
+ if(a){try{if(!await rpc('gc_user_set',{p_admin:t,p_id:L[a].id,p_pw:null,p_active:!L[a].active}))return gone();users()}catch{$('um').textContent='연결하지 못함'}}};
+$('pc').onclick=()=>$('pd').close();
+$('pf').onsubmit=async e=>{e.preventDefault();try{const v=await rpc('gc_user_set',{p_admin:t,p_id:pid,p_pw:$('pn').value,p_active:null});if(!v){$('pd').close();return gone()}if(v==='ok'){$('pd').close();$('um').textContent='비번 변경함'}else $('pm').textContent=ERR[v]}catch{$('pm').textContent='연결하지 못함'}};
 $('f').onsubmit=async e=>{e.preventDefault();const b=$('f').querySelector('button');b.disabled=true;$('msg').textContent='';
  try{const v=await rpc('me_admin_login',{p_pw:$('pw').value});if(v){keep(v);$('pw').value='';await load()}else $('msg').textContent='비밀번호가 맞지 않음'}
  catch(x){$('msg').textContent=x.message==='locked'?'너무 많이 틀림. 10분 뒤 다시 시도':'연결하지 못함'}

@@ -100,6 +100,9 @@ footer button{height:clamp(56px,7vh,68px);flex:1;max-width:300px;border:1px soli
 #pop .cs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;justify-items:center}#pop .dot,#pop .cc{width:44px;height:44px;display:grid;place-items:center;position:relative}#pop .dot::before{width:28px;height:28px}#pop .cc::before{content:"";width:28px;height:28px;border-radius:50%;background:conic-gradient(#e0202b,#ffb400,#1a9c4b,#1d5cff,#8b2fd6,#e0202b)}#pop .cc input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 #pop input[type=range]{display:block;width:100%;height:36px;margin:0;accent-color:#000}#pop canvas{display:block;width:100%;height:64px}#pop .wide{display:block;width:100%;height:46px;margin-top:14px;border:1px solid #000;border-radius:23px;font-weight:600}
 #set .chips{margin:4px 20px 14px}
+footer #lsb{flex:none;width:clamp(56px,7vh,68px);display:grid;place-items:center}#play.pen footer #lsb{width:54px}@media(max-width:599px){footer:has(#lsb:not([hidden])){gap:6px;padding-left:14px;padding-right:14px}footer:has(#lsb:not([hidden])) button{font-size:15px;letter-spacing:-.03em}footer #lsb,#play.pen footer #lsb{width:52px}}
+#pk{margin:auto max(12px,calc(var(--x) - 20px)) 100px auto;padding:20px 20px 0;width:min(460px,calc(100vw - 24px));max-height:min(720px,calc(100dvh - 180px));overflow-y:auto}#pk #map{height:auto!important;overflow:visible;padding:0;display:block}#pk #map h2{font-size:20px;margin:0 0 6px}#pk #map h3 button{font-size:17px;min-height:52px}#pk #map div{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:6px 0 22px}#pk #map .nl{grid-template-columns:repeat(3,minmax(0,1fr))}#pk #map [data-id]{font-size:17px}#pk #map .nl [data-id]{font-size:14px}#pk #map [aria-current]{box-shadow:0 0 0 2.500px #fff,0 0 0 5px #000}
+#pk #map .run{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}#pk #map .run [data-id]{aspect-ratio:auto;height:auto;min-height:48px;padding:6px 10px;border-radius:24px;font-size:15px;line-height:1.3}
 #exp{padding:26px 24px 20px;width:min(440px,calc(100vw - 40px))}#exp h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 16px}#exp .chips button{height:44px;padding:0 16px;border:1px solid #bbb;border-radius:22px;color:#666;font-weight:600}#exp .chips [aria-pressed=true]{background:#000;border-color:#000;color:#fff}#exp .chips button:disabled{opacity:.35}#ef{display:flex;gap:10px;margin-top:20px}#ef button{flex:1;height:54px;border:1px solid #000;border-radius:27px;font-weight:600;white-space:nowrap}#ef button:disabled{opacity:.3}#em{margin:14px 0 0;min-height:1.5em;color:#666;font-size:15px}
 #play.pen.on #view{display:block}
 /* 사이트 이동 */
@@ -114,14 +117,15 @@ footer button{white-space:nowrap}
  <header><button id="back"></button><span id="no"></span><div class="tl"><button id="penb" aria-pressed="false" hidden>필기</button><button id="star" aria-label="별표" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.600l2.600 5.300 5.800.850-4.200 4.100 1 5.800-5.200-2.750-5.200 2.750 1-5.800-4.200-4.100 5.800-.850z"/></svg></button><button id="zm" aria-label="글자 작게">가−</button><button id="zp" aria-label="글자 크게">가+</button></div></header>
  <div id="tb" hidden><div id="pop" hidden></div></div>
  <div id="wv"><div id="view"><div id="q"></div><section id="sol" hidden><div id="aw"><h2>답</h2><div id="a"></div></div><h2>해설</h2><img id="s" alt=""></section></div><div id="pad" hidden></div><canvas id="ink" hidden></canvas><canvas id="live" hidden></canvas><button id="oldb" aria-pressed="false" hidden>지난 필기</button></div>
- <footer><button id="prev">이전</button><button id="show">답 보기</button><button id="next">다음</button><button id="no0" hidden>틀림</button><button id="ok1" hidden>맞음</button></footer>
+ <footer><button id="prev">이전</button><button id="show">답 보기</button><button id="next">다음</button><button id="no0" hidden>틀림</button><button id="ok1" hidden>맞음</button><button id="lsb" aria-label="문제 목록" title="문제 목록" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg></button></footer>
 </main>
 <main id="log" hidden><header><button id="lb">처음으로</button><span>푼 기록</span></header><div id="ll"></div></main>
 <main id="done" hidden><h1 id="ds"></h1><div id="db"><p id="dtm"></p><button id="retry">틀린 문제 다시 풀기</button><button id="fin">처음으로</button></div><section id="dl"></section></main>
 <dialog id="quit" aria-labelledby="qt"><h2 id="qt">마치겠습니까?</h2><div><button id="qs">임시 저장</button><button id="qe">마치기</button></div><button id="qc">계속 풀기</button></dialog>
 <dialog id="how" aria-label="푸는 방식"></dialog>
+<dialog id="pk" aria-label="문제 목록"></dialog>
 <dialog id="exp" aria-labelledby="et"><h2 id="et">필기 내보내기</h2><div class="chips" id="es"></div><div id="ef"><button data-f="goodnotes">굿노트</button><button data-f="sdocx">삼성 노트</button><button data-f="pdf">PDF</button></div><p id="em" role="status"></p></dialog>
-<dialog id="set" aria-labelledby="st"><h2 id="st">랜덤 방식</h2><div id="sl"></div><h2>필기</h2><div id="pset"></div><p id="who"><span id="wnm"></span><button id="out">로그아웃</button></p><p class="pv">관리자가 푼 기록을 볼 수 있음</p></dialog>
+<dialog id="set" aria-labelledby="st"><h2 id="st">랜덤 방식</h2><div id="sl"></div><h2>문제 화면</h2><button role="switch" id="lsw" aria-checked="false">목록 버튼</button><h2>필기</h2><div id="pset"></div><p id="who"><span id="wnm"></span><button id="out">로그아웃</button></p><p class="pv">관리자가 푼 기록을 볼 수 있음</p></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script>
@@ -618,6 +622,26 @@ $('how').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target===$('
  if(h==='r')start();
  else if(h==='e')start(null,shuffle(WEEKS[w].ch.map(c=>{const a=DATA.filter(d=>d.ch===c).map(d=>d.id),f=a.filter(x=>S.rec[x]===undefined);return one(rnd()==='new'&&f.length?f:a)})),'e');
  else start(null,shuffle(wrong()),'w')};
+
+/* 문제 화면의 목록 버튼. 설정에서 켠 기기에만 나옴. 번호순과 랜덤은 권 전체, 시험 유형과 틀린 문제는 이번에 푸는 목록 */
+const LK=SK+'-list';const lsv=()=>{$('lsb').hidden=ls(LK)!=='1'};lsv();
+$('lsw').onclick=()=>{ls(LK,ls(LK)==='1'?null:'1');lsv();$('lsw').setAttribute('aria-checked',ls(LK)==='1');fit()};
+$('tset').addEventListener('click',()=>$('lsw').setAttribute('aria-checked',ls(LK)==='1'));
+$('lsb').onclick=()=>{const c=S.cur,id=now(),P2=$('pk');
+ if(/[ew]/.test(c.mode))P2.innerHTML=`<section id="map"><div class="run">${c.l.map((x,i)=>`<button data-i="${i}" data-id="${x}" class="${c.m?.[x]===1?'ok':c.m?.[x]===0?'no':''}">${i+1}. ${full(x)}</button>`).join('')}</div></section>`;
+ else{map();P2.innerHTML=`<section id="map">${$('map').innerHTML}</section>`}
+ for(const b of P2.querySelectorAll('[data-id]'))if(c.mode==='e'||c.mode==='w'?+b.dataset.i===c.i:b.dataset.id===id)b.setAttribute('aria-current','true');const m=P2.querySelector('[aria-current]');
+ for(const b of P2.querySelectorAll('[data-c]')){const d=b.parentNode.nextElementSibling,on=d.contains(m);d.hidden=!on;b.setAttribute('aria-expanded',on)}
+ P2.showModal();if(m){P2.scrollTop=m.getBoundingClientRect().top-P2.getBoundingClientRect().top-P2.clientHeight/2;m.focus({preventScroll:true})}};
+$('pk').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target===$('pk'))$('pk').close();return}
+ if(b.dataset.c){const d=b.parentNode.nextElementSibling;d.hidden=!d.hidden;b.setAttribute('aria-expanded',!d.hidden);return}
+ const c=S.cur,x=b.dataset.id;$('pk').close();if(b.dataset.i!==undefined)c.i=+b.dataset.i;
+ else{if(x===now())return;let i=c.l.lastIndexOf(x);
+  if(i<0&&c.mode==='r'){c.l.push(x);if(c.l.length>300){c.l.shift();c.s={};c.a={};c.h={}}i=c.l.length-1}
+  else if(i<0){c.l=pool(WEEKS[w]);c.s={};c.a={};c.h={};i=c.l.indexOf(x)}
+  c.i=i}
+ draw()};
+addEventListener('popstate',()=>$('pk').open&&$('pk').close());
 
 /* 설정 */
 $('tset').onclick=()=>{$('sl').innerHTML=RND.map(([k,t,d])=>`<button role="radio" data-r="${k}" aria-checked="${k===rnd()}">${t}<small>${d}</small></button>`).join('');$('sl').setAttribute('role','radiogroup');$('wnm').textContent=me;pen.conf();$('set').showModal()};

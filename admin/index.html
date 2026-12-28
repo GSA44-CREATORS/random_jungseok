@@ -5,97 +5,175 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
-:root{color-scheme:light}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+:root{color-scheme:light;--s0:#257de0;--s1:#f47230;--s2:#00b894}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:#fff;color:#000;font:500 17px/1.5 Pretendard,"Noto Sans KR",sans-serif;word-break:keep-all}
-button{font:inherit;cursor:pointer;border:0}:focus-visible{outline:2px solid #000;outline-offset:4px}
-main{min-height:100dvh;display:grid;place-content:center;padding:24px clamp(20px,5vw,96px)}
-h1{font-size:clamp(42px,6.4vmax,120px);font-weight:700;letter-spacing:-.045em;line-height:1.1;margin:0 0 clamp(32px,6vh,64px);text-align:center}
-form{display:grid;gap:12px;width:min(480px,calc(100vw - 40px))}
-input,form button{height:clamp(60px,8vh,80px);border-radius:40px;width:100%;font:500 clamp(18px,1.5vw,24px) Pretendard,"Noto Sans KR",sans-serif;text-align:center}
-input{border:1px solid #000;background:#fff;color:#000;padding:0 28px}input::placeholder{color:#777}
-form button{background:#000;color:#fff;font-weight:600}form button:disabled{opacity:.4}
-p{margin:6px 0 0;min-height:1.5em;text-align:center}
-#stat{display:block;width:100%;align-content:start;max-width:1800px;margin:0 auto;padding:clamp(28px,5vh,64px) clamp(20px,4vw,72px) 72px}
-nav{display:flex;gap:8px;margin-bottom:clamp(28px,5vh,52px)}nav button{height:46px;padding:0 24px;border:1px solid #000;border-radius:23px;background:#fff;color:#000;font-weight:600}nav [aria-pressed=true]{background:#000;color:#fff}
-#us{max-width:900px}#uf{width:100%;grid-template-columns:1fr 1fr auto}#uf input,#uf button{height:58px;font-size:18px;border-radius:29px;padding:0 24px;text-align:left}#uf button{width:auto;text-align:center}#um{text-align:left;margin:12px 4px 20px}
-#ul{list-style:none;margin:0;padding:0;border-top:1px solid #000}#ul li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px 18px;align-items:center;min-height:66px;border-bottom:1px solid #ddd;padding:8px 0}#ul b{font-size:19px;font-weight:600;overflow-wrap:anywhere}#ul span{color:#666;font-size:15px}#ul button{height:42px;padding:0 16px;border:1px solid #000;border-radius:21px;background:#fff;color:#000;font-weight:600;font-size:15px}#ul .off b{color:#999;text-decoration:line-through}
-dialog{border:1px solid #000;border-radius:28px;padding:26px 24px 22px;width:min(420px,calc(100vw - 40px));color:#000;background:#fff}dialog::backdrop{background:rgb(0 0 0/.45)}#pf{width:100%}#pf h2{font-size:22px;margin:0}#pf input{height:56px;font-size:18px}#pf div{display:flex;gap:10px}#pf div button{height:54px;font-size:17px}#pc{background:#fff!important;color:#000!important;border:1px solid #000}
-@media(max-width:599px){#uf{grid-template-columns:1fr}#uf button{width:100%}#ul li{grid-template-columns:1fr auto auto}#ul span{grid-column:1/-1;grid-row:2}}
-#nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:clamp(36px,6vh,64px)}
-#nums h2{font-size:clamp(16px,1.3vw,21px);font-weight:600;margin:0}#nums b{display:block;font-size:clamp(56px,8vw,140px);font-weight:700;letter-spacing:-.05em;line-height:1.1;font-variant-numeric:tabular-nums}
-#ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vh,56px) clamp(32px,4vw,72px)}
-#ch section{border-top:1px solid #000;padding-top:18px}#ch h2{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0 0 18px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-#ch h2 span span{display:inline}#ch h2>span{font-size:14px;font-weight:500;color:#555;display:flex;gap:14px;letter-spacing:0}#ch h2 i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;background:#000}#ch h2 i.n{background:#b5b5b5}
-.v{display:flex;height:210px;gap:2px;align-items:flex-end;border-bottom:1px solid #999}.v div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
-.v em{font-style:normal;font-size:12px;font-weight:600;line-height:18px;font-variant-numeric:tabular-nums}.v u{display:block;width:min(100%,26px);background:#000;text-decoration:none}.v u:first-of-type{border-radius:4px 4px 0 0}.v u.n{background:#b5b5b5}.v u+u{margin-top:2px}
-.x{display:flex;gap:2px;margin-top:6px}.x span{flex:1;text-align:center;font-size:12px;color:#555;white-space:nowrap;font-variant-numeric:tabular-nums}
-.h{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:12px 14px;align-items:center;font-size:15px}.h>span:nth-child(3n){font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
-.t{display:flex;height:20px;gap:2px}.t u{display:block;background:#000;min-width:0}.t u:last-child{border-radius:0 4px 4px 0}.t u.n{background:#b5b5b5}
-.none{height:120px;display:grid;place-items:center;color:#666;text-align:center}
-@media(max-width:899px){#ch{grid-template-columns:minmax(0,1fr)}#nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#off{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:8px;margin:0;min-height:0;font-weight:600}#off:empty{display:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}:focus-visible{outline:2px solid #000;outline-offset:3px}
+#login{min-height:100dvh;display:grid;place-content:center;padding:24px clamp(20px,5vw,96px)}
+#login h1{font-size:clamp(42px,6.4vmax,120px);font-weight:700;letter-spacing:-.045em;line-height:1.1;margin:0 0 clamp(32px,6vh,64px);text-align:center}
+#f{display:grid;gap:12px;width:min(480px,calc(100vw - 40px))}#f input,#f button{height:clamp(60px,8vh,80px);border-radius:40px;width:100%;font:500 clamp(18px,1.5vw,24px) Pretendard,"Noto Sans KR",sans-serif;text-align:center}
+input{border:1px solid #000;background:#fff;color:#000;padding:0 28px}input::placeholder{color:#777}#f button{background:#000;color:#fff;font-weight:600}#f button:disabled{opacity:.4}#msg{margin:6px 0 0;min-height:1.5em;text-align:center}
+#stat{max-width:1600px;margin:0 auto;padding:clamp(24px,4vh,48px) clamp(20px,4vw,72px) 80px}
+nav,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav{margin-bottom:clamp(28px,5vh,48px)}nav .sp{flex:1}
+.b{height:44px;padding:0 20px;border:1px solid #000;border-radius:22px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}.b[aria-pressed=true],.b.k{background:#000;color:#fff}.b i{font-style:normal;min-width:22px;height:22px;border-radius:11px;background:#e0202b;color:#fff;font-size:13px;line-height:22px;text-align:center;padding:0 6px}.b:disabled{opacity:.4}
+.c{height:36px;padding:0 14px;border:1px solid #bbb;border-radius:18px;color:#666;font-size:15px;font-weight:600}.c[aria-pressed=true]{background:#000;border-color:#000;color:#fff}
+h2{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:clamp(32px,5vh,56px)}.nums h2{font-size:clamp(15px,1.2vw,19px);font-weight:600;letter-spacing:0}.nums b{display:block;font-size:clamp(40px,5.6vw,96px);font-weight:700;letter-spacing:-.05em;line-height:1.15;white-space:nowrap}.nums small{font-size:.42em;letter-spacing:-.02em;margin-left:.1em}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vh,56px) clamp(32px,4vw,72px)}.ch section{border-top:1px solid #000;padding-top:16px}.w2{grid-column:1/-1}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;margin-bottom:14px;min-height:36px}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:#555}.lg span{display:flex;align-items:center;gap:6px}.lg u{width:12px;height:12px;border-radius:3px;background:var(--c)}.lg u.l{height:3px;width:16px}
+.ln{position:relative;touch-action:pan-y}.ln svg{display:block;width:100%;height:220px;overflow:visible}.ln text{font:500 12px Pretendard,sans-serif;fill:#666}.ln .g{stroke:#e4e4e4}.ln .z{stroke:#999}.ln .p{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ln .cr{stroke:#000;stroke-dasharray:3 3}
+.tip{position:absolute;z-index:3;top:0;padding:8px 12px;border:1px solid #000;border-radius:12px;background:#fff;font-size:14px;line-height:1.55;white-space:nowrap;pointer-events:none}.tip b{display:block}.tip span{display:flex;align-items:center;gap:7px}.tip u{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.h{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr) max-content;gap:12px 14px;align-items:center;font-size:15px}.h>:nth-child(3n+1){max-width:42vw;text-align:left}.h>:nth-child(3n){font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.h button{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.t{display:flex;height:18px;gap:2px}.t u{display:block;background:var(--c,#000);min-width:0}.t u:last-child{border-radius:0 4px 4px 0}
+.ht{display:grid;grid-template-columns:22px repeat(24,minmax(0,1fr));gap:2px;font-size:12px;color:#666;align-items:center}.ht u{height:26px;border-radius:4px;background:#f1f1f1}.ht span{white-space:nowrap}
+.none{min-height:110px;display:grid;place-items:center;color:#666}
+ul{list-style:none;margin:0;padding:0}.ls{border-top:1px solid #000;max-width:900px;margin-bottom:44px}.ls li{display:flex;align-items:center;gap:10px 14px;min-height:64px;border-bottom:1px solid #ddd;padding:8px 0}.ls b,.ls .nm{flex:1;font-size:19px;font-weight:600;overflow-wrap:anywhere;text-align:left}.ls .nm{min-height:48px}.ls span{color:#666;font-size:15px}.ls .off .nm{color:#999;text-decoration:line-through}.sec{margin:0 0 14px}
+.lg2{max-height:460px;overflow-y:auto}.lg2 h3{font-size:15px;color:#666;font-weight:600;margin:14px 0 2px}.lg2 h3:first-child{margin-top:0}.lg2 li{display:grid;grid-template-columns:minmax(0,1fr) auto 74px 74px;gap:12px;align-items:center;min-height:42px;border-bottom:1px solid #eee;font-size:15px}.lg2 li b{font-weight:600}.lg2 li span{color:#666;text-align:right;white-space:nowrap}.lg2 em{font-style:normal;font-weight:600}.lg2 em.n{color:#e0202b}
+.pr{display:flex;flex-wrap:wrap;gap:8px}.pr span{border:1px solid #bbb;border-radius:17px;height:34px;padding:0 12px;font-size:15px;font-weight:600;line-height:32px}.pr small{color:#e0202b;margin-left:5px}
+.pt{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:baseline;margin-bottom:18px}.pt h1{font-size:clamp(34px,4vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.15;margin:0;overflow-wrap:anywhere}.pt span{color:#666}#pp>.row{margin-bottom:clamp(28px,5vh,48px)}
+dialog{border:1px solid #000;border-radius:28px;padding:26px 24px 22px;width:min(420px,calc(100vw - 40px));color:#000;background:#fff}dialog::backdrop{background:rgb(0 0 0/.45)}#pf{display:grid;gap:12px}#pf h2{font-size:22px}#pf input{height:56px;width:100%;font:500 18px Pretendard,sans-serif;border-radius:28px;text-align:center}#pf .b{height:54px;flex:1;justify-content:center;border-radius:27px}#pm{margin:0;min-height:1.5em;text-align:center}
+@media(max-width:899px){.ch{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}.ht{gap:1px}.ht u{height:20px;border-radius:2px}.lg2 li{grid-template-columns:minmax(0,1fr) auto 62px 66px;gap:8px}}
+#off{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:8px;margin:0;font-weight:600;text-align:center}#off:empty{display:none}
 </style></head><body>
 <main id="login" hidden><h1>관리자</h1><form id="f"><input id="pw" type="password" aria-label="비밀번호" placeholder="비밀번호" autocomplete="current-password" required><button>확인</button><p id="msg" role="alert"></p></form></main>
-<main id="stat" hidden><nav><button data-v="g" aria-pressed="true">통계</button><button data-v="u" aria-pressed="false">계정</button></nav><section id="us" hidden><form id="uf"><input id="un" aria-label="아이디" placeholder="아이디" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" required><input id="up" aria-label="비밀번호" placeholder="비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="72" required><button>계정 만들기</button></form><p id="um" role="status"></p><ul id="ul"></ul></section><div id="nums"></div><div id="ch"></div><dialog id="pd"><form id="pf"><h2 id="pt"></h2><input id="pn" aria-label="새 비밀번호" placeholder="새 비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="72" required><p id="pm" role="alert"></p><div><button type="button" id="pc">취소</button><button>변경</button></div></form></dialog><p id="off" role="status"></p></main>
+<main id="stat" hidden>
+<nav><button class="b" data-v="g" aria-pressed="true">통계</button><button class="b" data-v="u" aria-pressed="false">계정<i id="wc" hidden></i></button><span class="sp"></span><span id="days"><button class="c" data-d="14" aria-pressed="true">14일</button> <button class="c" data-d="30" aria-pressed="false">30일</button></span></nav>
+<div id="gg"></div>
+<div id="us" hidden><h2 class="sec">가입 신청</h2><ul class="ls" id="jl"></ul><h2 class="sec">계정</h2><ul class="ls" id="ul"></ul></div>
+<div id="pp" hidden></div>
+<dialog id="pd"><form id="pf"><h2 id="pt"></h2><input id="pn" aria-label="새 비밀번호" placeholder="새 비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="72" required><p id="pm" role="alert"></p><div class="row"><button type="button" class="b" id="pc">취소</button><button class="b k">변경</button></div></form></dialog>
+<p id="off" role="status"></p></main>
 <script>
 {
 const $=i=>document.getElementById(i),K='math-exam-admin';
 let t=null;try{t=localStorage.getItem(K)}catch{}
 const keep=v=>{t=v;try{v?localStorage.setItem(K,v):localStorage.removeItem(K)}catch{}};
 const show=id=>{for(const x of['login','stat'])$(x).hidden=x!==id};
+const gone=()=>{keep(null);show('login')};
 async function rpc(f,b){const r=await fetch('https://zzvmssovcmaovraebssk.supabase.co/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:'sb_publishable_OD5J8kRqcpV_ehz_xXaSmA_abKZSzFt','Content-Type':'application/json'},body:JSON.stringify(b)});
  const d=await r.json();if(!r.ok)throw Error(d?.message==='locked'?'locked':'net');return d}
-const CH={4:['공통수학1','4. 나머지 정리'],5:['공통수학1','5. 실수'],1:['공통수학2','1. 평면좌표'],2:['공통수학2','2. 직선의 방정식'],d2:['대수','2. 로그'],d3:['대수','3. 상용로그']};
-const ORDER=['4','5','1','2','d2','d3'];
-const esc=x=>String(x).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`),num=n=>Number(n).toLocaleString('ko-KR');
-const none='<div class="none">아직 기록 없음</div>',leg='<span><span><i></i>맞음</span><span><i class="n"></i>틀림</span></span>';
-/* 세로 막대. rows=[이름표, 값들, 설명] */
-const bars=(rows,every)=>{const max=Math.max(...rows.map(x=>x[1].reduce((a,b)=>a+b,0)));if(!max)return none;
- return `<div class="v">${rows.map(([,v,t])=>{const s=v.reduce((a,b)=>a+b,0),px=n=>n?Math.max(2,n/max*186):0;return `<div title="${esc(t)}">${s?`<em>${num(s)}</em>`:''}${v[1]?`<u class="n" style="height:${px(v[1])}px"></u>`:''}${v[0]?`<u style="height:${px(v[0])}px"></u>`:''}</div>`}).join('')}</div><div class="x">${rows.map(([l],i)=>`<span>${(rows.length-1-i)%every?'':esc(l)}</span>`).join('')}</div>`};
-/* 가로 막대. rows=[이름, 맞음, 틀림, 오른쪽 글, 전체 길이 기준] */
-const lines=rows=>rows.length?`<div class="h">${rows.map(([n,a,b,t,m])=>`<span>${esc(n)}</span><div class="t">${a?`<u style="width:${a/m*100}%"></u>`:''}${b?`<u class="n" style="width:${b/m*100}%"></u>`:''}</div><span>${esc(t)}</span>`).join('')}</div>`:none;
-let prev='';
-function draw(d){const k=JSON.stringify(d);if(k===prev)return;prev=k;
- const T=d.days.at(-1),e=innerWidth<600?3:1;
- $('nums').innerHTML=[['지금 푸는 중',d.solving],['총 입장',d.total],['오늘 접속',T.n],['오늘 채점',T.ok+T.no]].map(([t,n])=>`<div><h2>${t}</h2><b>${num(n)}</b></div>`).join('');
- const ch={};for(const q of d.probs){const c=q.p.split('-')[0];ch[c]||=[0,0];ch[c][0]+=q.ok;ch[c][1]+=q.no}
- const cs=[...ORDER,...Object.keys(ch).filter(c=>!ORDER.includes(c))].filter(c=>ch[c]);
- const nm=p=>{const [c,n]=p.split('-');return `${CH[c]?.[0]||''} ${c.replace(/^\D+/,'')}-${n}`.trim()};
- const bad=d.probs.filter(q=>q.no).sort((a,b)=>b.no-a.no||b.no/(b.ok+b.no)-a.no/(a.ok+a.no)).slice(0,10),bm=Math.max(1,...bad.map(q=>q.ok+q.no));
- $('ch').innerHTML=[
-  ['시간대별 접속자 (최근 24시간)','',bars(d.hours.map(x=>[x.h+'시',[x.n],`${x.h}시 ${x.n}대`]),innerWidth<600?6:3)],
-  ['날짜별 접속자','',bars(d.days.map(x=>[x.d,[x.n],`${x.d} ${x.n}대`]),e)],
-  ['날짜별 채점한 문제',leg,bars(d.days.map(x=>[x.d,[x.ok,x.no],`${x.d} 맞음 ${x.ok}, 틀림 ${x.no}`]),e)],
-  ['날짜별 푼 시간 (분)','',bars(d.days.map(x=>[x.d,[+x.min],`${x.d} ${x.min}분`]),e)],
-  ['단원별 정답률',leg,lines(cs.map(c=>{const [a,b]=ch[c];return[CH[c]?`${CH[c][0]} ${CH[c][1]}`:c,a,b,Math.round(a/(a+b)*100)+'%',a+b]}))],
-  ['많이 틀린 문제',leg,lines(bad.map(q=>[nm(q.p),q.ok,q.no,`${q.no}번 틀림`,bm]))]
- ].map(([t,l,b])=>`<section><h2>${t}${l}</h2>${b}</section>`).join('')}
-/* 5초마다 새로 읽음. 6시간이 지나면 서버가 null을 주고 비밀번호 화면으로 돌아감 */
+/* 관리자 함수. null이면 6시간이 지난 것 */
+const adm=async(f,b)=>{const d=await rpc(f,{p_admin:t,...b});if(d===null){gone();throw Error('gone')}return d};
+const esc=x=>String(x).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`),num=n=>Number(n).toLocaleString('ko-KR'),sum=(l,f)=>l.reduce((a,x)=>a+f(x),0);
+const none='<div class="none">아직 기록 없음</div>',pct=(a,n)=>n?Math.round(a/n*100)+'%':'';
+const dur=s=>s<60?`${Math.round(s)}초`:s<3600?`${s/60|0}분${s<600&&s%60?` ${Math.round(s%60)}초`:''}`:`${s/3600|0}시간 ${s%3600/60|0}분`;
+/* 사이트마다 색이 정해져 있음 */
+const APPS=[['jungseok','실력정석','/random_math/'],['physics','일반물리학','/random_physics/'],['math','수학 시험 연습','/random_jungseok/']],SC=['var(--s0)','var(--s1)','var(--s2)'],AN=Object.fromEntries(APPS.map(a=>[a[0],a[1]]));
+
+/* 문제 이름과 단원. 암호화된 문제 파일을 열쇠로 풀어 목록만 씀 */
+const EX={p10:6,p11:4,p12:7},KN={e:'필수 예제',y:'유제',x:'연습문제'},BOOK={};
+const chOf=(a,id)=>a==='jungseok'?id.match(/^[a-z]?\d+/)?.[0]:a==='physics'?id.split('-')[0].replace(/e$/,''):id.split('-')[0];
+const nameOf=(a,id)=>{const B=BOOK[a],c=chOf(a,id),b=B?.bk[c]||'';if(a==='jungseok'){const m=id.match(/^[a-z]?(\d+)([beyx])-(\d+)$/);if(!m)return id;return `${b} `+(m[2]==='b'?`보기 ${m[1]}.${m[3]/100|0}-${m[3]%100}`:`${KN[m[2]]} ${m[1]}-${m[3]}`)}
+ if(a==='physics'){const [k,n]=id.split('-'),q=k.replace(/\D/g,'');return k[0]!=='p'?`${b} ${id}`:k.endsWith('e')?`${b} 예제 ${q}-${n}`:`${b} ${+n<=EX[k]?'유제':'연습문제'} ${q}-${n}`}
+ return `${b} ${id.replace(/^\D+/,'')}`.trim()};
+let KP;const books=()=>KP||=(async()=>{const ks=await adm('gc_keys');await Promise.all(APPS.map(async([a,,u])=>{const r=await fetch(u+'problems.enc',{cache:'no-cache'}),b=await r.arrayBuffer(),k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(ks[a]),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+  const o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)))),B={bk:{},ti:{},ch:[],n:{},has:new Set()};
+  for(const x of o.books)for(const [c,n] of x.ch){B.bk[c]=x.name;B.ti[c]=n;B.ch.push(c)}for(const m of('\n'+o.text).matchAll(/\n#(\S+)/g)){B.has.add(m[1]);const c=chOf(a,m[1]);B.n[c]=(B.n[c]||0)+1}BOOK[a]=B}))})().catch(e=>{KP=null;if(e.message==='gone')throw e});
+
+/* ── 그래프 ── */
+let CH=[];
+/* 꺾은선. s=[이름, 색, 값들(null=없음)] */
+function line(id,x,s,o={}){CH.push({id,x,s,o});return `<div class="ln" id="${id}" role="img" aria-label="${esc(o.t||'')}"></div>`}
+const nice=m=>{if(m<=4)return 4;const p=10**Math.floor(Math.log10(m));for(const k of[1,2,4,5,8,10])if(k*p>=m)return k*p;return m};
+const val=(v,o)=>v==null?'없음':num(o.r?Math.round(v):+v.toFixed(1))+(o.u||'');
+function plot({id,x,s,o}){const e=$(id);if(!e)return;const W=e.clientWidth,H=220;if(!W)return;if(!s.some(q=>q[2].some(v=>v))){e.innerHTML=none;return}
+ const L=34,B=22,T=12,M=o.max||nice(Math.max(...s.flatMap(q=>q[2].map(v=>v||0)))),n=x.length,px=i=>L+8+(W-L-22)*(n>1?i/(n-1):.5),py=v=>T+(H-T-B)*(1-v/M),st=Math.ceil(n/(W/52));
+ let h='';for(let i=0;i<=4;i++){const v=M*i/4;h+=`<line class="${i?'g':'z'}" x1="${L}" x2="${W}" y1="${py(v)}" y2="${py(v)}"/><text x="${L-8}" y="${py(v)+4}" text-anchor="end">${num(+v.toFixed(1))}</text>`}
+ x.forEach((l,i)=>{if((n-1-i)%st===0)h+=`<text x="${px(i)}" y="${H-4}" text-anchor="middle">${esc(l)}</text>`});
+ for(const [,c,v] of s){let d='',up=true;const dot=[];v.forEach((y,i)=>{if(y==null){up=true;return}d+=`${up?'M':'L'}${px(i).toFixed(1)} ${py(y).toFixed(1)}`;if(up&&v[i+1]==null)dot.push(i);up=false});const k=v.findLastIndex(y=>y!=null);if(k>=0&&!dot.includes(k))dot.push(k);h+=`<path class="p" d="${d}" stroke="${c}"/>`+dot.map(i=>`<circle cx="${px(i)}" cy="${py(v[i])}" r="4" fill="${c}" stroke="#fff" stroke-width="2"/>`).join('')}
+ e.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${h}<g class="hv"></g></svg><div class="tip" hidden></div>`;const g=e.querySelector('.hv'),tip=e.querySelector('.tip');
+ e.onpointermove=e.onpointerdown=v=>{const i=Math.max(0,Math.min(n-1,Math.round((v.clientX-e.getBoundingClientRect().left-L-8)/(W-L-22)*(n-1))));
+  g.innerHTML=`<line class="cr" x1="${px(i)}" x2="${px(i)}" y1="${T}" y2="${H-B}"/>`+s.map(([,c,q])=>q[i]==null?'':`<circle cx="${px(i)}" cy="${py(q[i])}" r="5" fill="${c}" stroke="#fff" stroke-width="2"/>`).join('');
+  tip.innerHTML=`<b>${esc(x[i])}</b>`+s.map(([a,c,q])=>`<span>${s.length>1?`<u style="--c:${c}"></u>`:''}${esc(a)} ${val(q[i],o)}</span>`).join('');tip.hidden=false;const w=tip.offsetWidth;tip.style.left=(px(i)+w+16>W?px(i)-w-12:px(i)+12)+'px'};
+ e.onpointerleave=()=>{g.innerHTML='';tip.hidden=true}}
+const plots=()=>CH.forEach(plot);
+/* 가로 막대. rows=[이름(html), [[값, 색]...], 오른쪽 글, 전체 길이] */
+const hbar=rows=>rows.length?`<div class="h">${rows.map(([n,v,r,m])=>`<span>${n}</span><div class="t">${v.map(([a,c])=>a?`<u style="width:${a/m*100}%;--c:${c}"></u>`:'').join('')}</div><span>${esc(r)}</span>`).join('')}</div>`:none;
+const lgd=(l,k='')=>`<span class="lg">${l.map(([n,c])=>`<span><u class="${k}" style="--c:${c}"></u>${esc(n)}</span>`).join('')}</span>`;
+const sites=lgd(APPS.map((a,i)=>[a[1],SC[i]])),siteL=lgd(APPS.map((a,i)=>[a[1],SC[i]]),'l'),OK2=[['맞음','#000'],['틀림','#b5b5b5']];
+const card=(t,l,b,w)=>`<section${w?' class="w2"':''}><div class="hd"><h2>${t}</h2>${l}</div>${b}</section>`;
+const nums=l=>`<div class="nums">${l.map(([a,n,u])=>`<div><h2>${a}</h2><b>${n}${u?`<small>${u}</small>`:''}</b></div>`).join('')}</div>`;
+const chips=(k,l,v)=>`<span class="row">${l.map(([a,n])=>`<button class="c" data-${k}="${a}" aria-pressed="${a===v}">${n}</button>`).join('')}</span>`;
+/* 날짜 */
+const iso=d=>new Date(d.getTime()+324e5).toISOString().slice(0,10);
+const range=(today,n)=>Array.from({length:n},(_,i)=>new Date(Date.parse(today)-(n-1-i)*864e5).toISOString().slice(0,10)),md=d=>`${+d.slice(5,7)}/${+d.slice(8)}`;
+
+/* ── 통계 ── */
+let N=14,G=null,prev='',site='jungseok',tab='g',heatA='all';
+function over(){const d=G;if(!d)return;const D=range(d.today,N),x=D.map(md),in_=new Set(D),at=(l,k,f)=>D.map(q=>sum(l.filter(r=>r.d===q&&(!k||r.app===k)),f)),T=d.ans.filter(r=>r.d===d.today),tk=sum(T,r=>r.ok),tn=tk+sum(T,r=>r.no);
+ CH=[];const okv=at(d.ans,'',r=>r.ok),nov=at(d.ans,'',r=>r.no);
+ const P=new Map();for(const r of d.people){const p=P.get(r.id)||P.set(r.id,{id:r.id,name:r.name,n:0,ok:0,m:[0,0,0]}).get(r.id);p.n+=r.n;p.ok+=r.ok;p.m[APPS.findIndex(a=>a[0]===r.app)]+=+r.min}
+ const pn=[...P.values()].filter(p=>p.n).sort((a,b)=>b.n-a.n).slice(0,15),pm=[...P.values()].map(p=>({...p,s:p.m[0]+p.m[1]+p.m[2]})).filter(p=>p.s).sort((a,b)=>b.s-a.s).slice(0,15),who=p=>`<button data-u="${p.id}">${esc(p.name)}</button>`;
+ const Q=d.probs.filter(q=>q.app===site),ch={};for(const q of Q){const c=chOf(site,q.p);ch[c]||=[0,0];ch[c][0]+=q.ok;ch[c][1]+=q.no}const B=BOOK[site],cs=(B?B.ch:Object.keys(ch)).filter(c=>ch[c]);
+ const bad=Q.filter(q=>q.no).sort((a,b)=>b.no-a.no||a.ok-b.ok).slice(0,10),bm=Math.max(1,...bad.map(q=>q.ok+q.no));
+ const H={};let hm=0;for(const r of d.heat)if(heatA==='all'||r.app===heatA){const k=r.w+'-'+r.h;H[k]=(H[k]||0)+ +r.min;hm=Math.max(hm,H[k])}
+ const heat=hm?`<div class="ht"><span></span>${Array.from({length:24},(_,h)=>`<span>${h%3?'':h}</span>`).join('')}${['월','화','수','목','금','토','일'].map((w,i)=>`<span>${w}</span>`+Array.from({length:24},(_,h)=>{const v=H[i+1+'-'+h]||0;return `<u title="${w} ${h}시 ${num(Math.round(v))}분"${v?` style="background:color-mix(in srgb,#0b4a94 ${Math.round(12+88*v/hm)}%,#e3effc)"`:''}></u>`}).join('')).join('')}</div>`:none;
+ const pick=chips('s',APPS.map(a=>[a[0],a[1]]),site);
+ $('gg').innerHTML=nums([['지금 푸는 중',num(d.on.length)],['오늘 접속',num(d.who.find(r=>r.d===d.today)?.n||0)],['오늘 푼 문제',num(tn)],['오늘 정답률',tn?Math.round(tk/tn*100):'-',tn?'%':'']])+`<div class="ch">`+
+  card('푼 문제',siteL,line('c1',x,APPS.map((a,i)=>[a[1],SC[i],at(d.ans,a[0],r=>r.ok+r.no)]),{t:'날짜별 푼 문제',u:'문제'}))+
+  card('정답률','',line('c2',x,[['정답률','#000',okv.map((v,i)=>v+nov[i]?v/(v+nov[i])*100:null)]],{t:'날짜별 정답률',max:100,u:'%',r:1}))+
+  card('푼 시간 (분)',siteL,line('c3',x,APPS.map((a,i)=>[a[1],SC[i],at(d.act,a[0],r=>+r.min)]),{t:'날짜별 푼 시간',u:'분',r:1}))+
+  card('접속한 사람','',line('c4',x,[['접속','#000',at(d.who,'',r=>r.n)]],{t:'날짜별 접속한 사람',u:'명'}))+
+  card('요일과 시간 (30일)',chips('h',[['all','전체'],...APPS.map(a=>[a[0],a[1]])],heatA),heat,1)+
+  card('사람별 푼 문제 (30일)',lgd(OK2),hbar(pn.map(p=>[who(p),[[p.ok,'#000'],[p.n-p.ok,'#b5b5b5']],`${num(p.n)} (${pct(p.ok,p.n)})`,pn[0].n])))+
+  card('사람별 푼 시간 (30일)',sites,hbar(pm.map(p=>[who(p),p.m.map((v,i)=>[v,SC[i]]),dur(p.s*60),pm[0].s])))+
+  card('단원별 정답률',pick,hbar(cs.map(c=>{const [a,b]=ch[c];return[esc(B?`${B.bk[c]} ${B.ti[c]}`:c),[[a,'#000'],[b,'#b5b5b5']],`${pct(a,a+b)} (${a}/${a+b})`,a+b]})))+
+  card('많이 틀린 문제',lgd(OK2),hbar(bad.map(q=>[esc(nameOf(site,q.p)),[[q.ok,'#000'],[q.no,'#b5b5b5']],`${q.no}번 틀림`,bm])))+`</div>`;plots()}
 let busy=false;
-async function load(){if(!t||busy||document.hidden)return;busy=true;
- try{const d=await rpc('gc_stats',{p_admin:t,p_app:'math'});if(!d){keep(null);show('login')}else{draw(d);$('off').textContent='';show('stat')}}
- catch{show('stat');$('off').textContent='연결 끊김'}finally{busy=false}}
-/* 계정 */
+async function load(force){if(!t||busy||document.hidden)return;busy=true;
+ try{const d=await adm('gc_over');show('stat');$('off').textContent='';$('wc').hidden=!d.wait;$('wc').textContent=d.wait;const k=JSON.stringify(d);if(k!==prev||force===true){const w=G?.wait;prev=k;G=d;if(tab==='g'){if(!document.querySelector('.tip:not([hidden])'))over()}else if(tab==='u'&&w!==d.wait)users()}
+  if(!BOOK.math&&!KP)books().then(()=>{tab==='g'?over():tab==='p'&&person()}).catch(()=>{})}
+ catch(e){if(e.message!=='gone'){show('stat');$('off').textContent='연결 끊김'}}finally{busy=false}}
+
+/* ── 계정 ── */
 const when=x=>{if(!x)return'아직 안 들어옴';const d=new Date(x),m=(Date.now()-d)/6e4;return m<2?'방금':d.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})};
-let L=[],pid=null;
-const gone=()=>{keep(null);show('login')};
-async function users(){try{const d=await rpc('gc_users',{p_admin:t});if(!d)return gone();L=d;$('ul').innerHTML=d.map((u,i)=>`<li class="${u.active?'':'off'}"><b>${esc(u.name)}</b><span>${when(u.last)}</span><button data-p="${i}">비번 변경</button><button data-a="${i}">${u.active?'사용 중지':'다시 사용'}</button></li>`).join('')}catch{$('um').textContent='연결 끊김'}}
-document.querySelector('nav').onclick=e=>{const v=e.target.dataset.v;if(!v)return;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.v===v);$('us').hidden=v!=='u';$('nums').hidden=$('ch').hidden=v==='u';if(v==='u')users()};
-const ERR={name:'아이디는 한글, 영어, 숫자 2~20자',pw:'비밀번호는 4자 이상',dup:'이미 있는 아이디'};
-$('uf').onsubmit=async e=>{e.preventDefault();const b=$('uf').querySelector('button');b.disabled=true;
- try{const v=await rpc('gc_user_add',{p_admin:t,p_name:$('un').value,p_pw:$('up').value});if(!v)return gone();
-  if(v==='ok'){$('um').textContent=`${$('un').value.trim().toLowerCase()} 만듦`;$('un').value=$('up').value='';$('un').focus();users()}else $('um').textContent=ERR[v]||'만들지 못함'}
- catch{$('um').textContent='연결하지 못함'}finally{b.disabled=false}};
-$('ul').onclick=async e=>{const {p,a}=e.target.dataset;
- if(p){pid=L[p].id;$('pt').textContent=`${L[p].name} 비번 변경`;$('pn').value=$('pm').textContent='';$('pd').showModal()}
- if(a){try{if(!await rpc('gc_user_set',{p_admin:t,p_id:L[a].id,p_pw:null,p_active:!L[a].active}))return gone();users()}catch{$('um').textContent='연결하지 못함'}}};
+const go=v=>{tab=v;$('gg').hidden=v!=='g';$('us').hidden=v!=='u';$('pp').hidden=v!=='p';$('days').hidden=v==='u';for(const b of document.querySelectorAll('nav [data-v]'))b.setAttribute('aria-pressed',b.dataset.v===v||v==='p'&&b.dataset.v==='u')};
+async function users(){try{const [j,l]=await Promise.all([adm('gc_joins'),adm('gc_users')]);
+  $('jl').innerHTML=j.map(u=>`<li><b>${esc(u.name)}</b><span>${when(u.at)}</span><button class="b" data-n="${u.id}">거절</button><button class="b k" data-y="${u.id}">수락</button></li>`).join('')||'<li><span>신청 없음</span></li>';
+  $('wc').hidden=!j.length;$('wc').textContent=j.length;
+  $('ul').innerHTML=l.map(u=>`<li class="${u.active?'':'off'}"><button class="nm" data-u="${u.id}">${esc(u.name)}</button><span>${when(u.last)}</span><button class="b" data-u="${u.id}">기록</button></li>`).join('')}catch(e){if(e.message!=='gone')$('off').textContent='연결 끊김'}}
+/* ── 한 사람 ── */
+let U=null,uid=null,pf='all',more=60;
+async function who(id){uid=id;more=60;try{U=await adm('gc_person',{p_uid:id})}catch(e){if(e.message!=='gone')$('off').textContent='연결 끊김';return}go('p');person();scrollTo(0,0);books().then(()=>uid===id&&tab==='p'&&person()).catch(()=>{})}
+function person(){const u=U,today=iso(new Date()),D=range(today,N),x=D.map(md),A=APPS.map(([a,n],i)=>{const d=u.apps?.[a]?.data||{};return{a,n,i,log:(Array.isArray(d.log)?d.log:[]).filter(e=>e&&typeof e.id==='string'&&Number.isFinite(e.t)),rec:d.rec||{},star:Object.keys(d.star||{}).filter(k=>d.star[k]>0)}});
+ for(const q of A)for(const e of q.log)e.d=iso(new Date(e.t));
+ const all=A.flatMap(q=>q.log.map(e=>({...e,a:q.a}))).sort((p,q)=>q.t-p.t),ok=sum(all,e=>+!!e.ok),day=(l,f)=>D.map(d=>sum(l.filter(e=>e.d===d),f)),pd=day(all,()=>1),po=day(all,e=>+!!e.ok),S=A.filter(q=>pf==='all'||q.a===pf);
+ CH=[];const act=D.map(d=>sum(u.act.filter(r=>r.d===d),r=>+r.min));
+ const cum=(()=>{let n=0;const s=new Set(),L=[...all].reverse();let i=0;return D.map(d=>{while(i<L.length&&L[i].d<=d){s.add(L[i].a+L[i].id);i++}return s.size})})();
+ const prog=S.map(q=>{const B=BOOK[q.a];if(!B)return'';const c={};for(const k in q.rec)if(B.has.has(k)){const h=chOf(q.a,k);c[h]||=[0,0];c[h][q.rec[k]?0:1]++}
+  return B.ch.filter(k=>c[k]).map(k=>[esc(`${B.bk[k]} ${B.ti[k]}`),[[c[k][0],'#000'],[c[k][1],'#b5b5b5']],`${c[k][0]+c[k][1]}/${B.n[k]}`,B.n[k]])}).flat().filter(Boolean);
+ const bad=S.flatMap(q=>{const c={};for(const e of q.log)if(!e.ok)c[e.id]=(c[e.id]||0)+1;for(const k in q.rec)if(q.rec[k]===0)c[k]||=1;return Object.entries(c).map(([k,n])=>[nameOf(q.a,k),n])}).sort((a,b)=>b[1]-a[1]),star=S.flatMap(q=>q.star.map(k=>nameOf(q.a,k)));
+ const lg=all.filter(e=>pf==='all'||e.a===pf);let last='',lh='';for(const e of lg.slice(0,more)){if(e.d!==last){const o=lg.filter(y=>y.d===e.d);last=e.d;lh+=`${lh?'</ul>':''}<h3>${md(e.d)} ${o.length}문제 중 ${sum(o,y=>+!!y.ok)}문제 맞음, ${dur(sum(o,y=>y.s||0))}</h3><ul>`}
+  lh+=`<li><b>${pf==='all'?esc(AN[e.a])+' ':''}${esc(nameOf(e.a,e.id))}</b><em class="${e.ok?'':'n'}">${e.ok?'맞음':'틀림'}${e.h?` (힌트 ${e.h|0})`:''}</em><span>${dur(e.s||0)}</span><span>${new Date(e.t).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})}</span></li>`}
+ const pr=(l,f)=>l.length?`<div class="pr lg2">${l.map(f).join('')}</div>`:none;
+ $('pp').innerHTML=`<div class="pt"><h1>${esc(u.name)}</h1><span>마지막 접속 ${when(u.last)}</span></div><div class="row">${APPS.map(([a,n],i)=>`<button class="b k" data-o="${i}">${n} 열기</button>`).join('')}<button class="b" data-pw>비번 변경</button><button class="b" data-ac>${u.active?'사용 중지':'다시 사용'}</button></div>`+
+  nums([['푼 횟수',num(all.length)],['정답률',all.length?Math.round(ok/all.length*100):'-',all.length?'%':''],['푼 문제',num(sum(A,q=>Object.keys(q.rec).length))],['별표',num(sum(A,q=>q.star.length))]])+`<div class="ch">`+
+  card('푼 문제',siteL,line('p1',x,A.map(q=>[q.n,SC[q.i],day(q.log,()=>1)]),{t:'날짜별 푼 문제',u:'문제'}))+
+  card('정답률','',line('p2',x,[['정답률','#000',pd.map((n,i)=>n?po[i]/n*100:null)]],{t:'날짜별 정답률',max:100,u:'%',r:1}))+
+  card('푼 시간 (분)','',line('p3',x,[['푼 시간','#000',act]],{t:'날짜별 푼 시간',u:'분',r:1}))+
+  card('지금까지 푼 문제','',line('p4',x,[['푼 문제','#000',cum]],{t:'누적 푼 문제',u:'문제'}))+
+  `<div class="w2">${chips('q',[['all','전체'],...APPS.map(a=>[a[0],a[1]])],pf)}</div>`+
+  card('단원별 진도',lgd(OK2),`<div class="lg2">${hbar(prog)}</div>`)+
+  card('푼 기록','',lh?`<div class="lg2">${lh}</ul>${lg.length>more?'<button class="c" data-more style="margin-top:14px">더 보기</button>':''}</div>`:none)+
+  card('틀린 문제','',pr(bad,([k,n])=>`<span>${esc(k)}${n>1?`<small>${n}번</small>`:''}</span>`))+
+  card('별표','',pr(star,k=>`<span>${esc(k)}</span>`))+`</div>`;plots()}
+$('stat').onclick=async e=>{const b=e.target.closest('button');if(!b||$('pd').contains(b))return;const d=b.dataset;
+ try{if(d.v){go(d.v);d.v==='u'?users():over()}
+  else if(d.d){N=+d.d;for(const c of $('days').children)c.setAttribute('aria-pressed',c===b);tab==='p'?person():over()}
+  else if(d.s){site=d.s;over()}else if(d.h){heatA=d.h;over()}else if(d.q){pf=d.q;more=60;const y=scrollY;person();scrollTo(0,y)}
+  else if(d.u)who(d.u);else if('more'in d){more+=200;const y=document.querySelector('[data-more]').parentNode.scrollTop;person();document.querySelectorAll('.lg2')[1].scrollTop=y}
+  else if(d.y||d.n){b.disabled=true;const v=await adm('gc_join_set',{p_id:d.y||d.n,p_ok:!!d.y});if(v==='dup')$('off').textContent='이미 있는 아이디';users()}
+  else if(d.o){const w=open('','_blank');try{const k=await adm('gc_view_open',{p_uid:uid});localStorage.setItem('gc-view',k);const u=APPS[d.o][2]+'#v';w?w.location=u:location.href=u}catch(x){w?.close();throw x}}
+  else if('pw'in d){$('pt').textContent=`${U.name} 비번 변경`;$('pn').value=$('pm').textContent='';$('pd').showModal()}
+  else if('ac'in d){await adm('gc_user_set',{p_id:uid,p_pw:null,p_active:!U.active});U.active=!U.active;person()}}
+ catch(x){if(x.message!=='gone')$('off').textContent='연결하지 못함'}};
 $('pc').onclick=()=>$('pd').close();
-$('pf').onsubmit=async e=>{e.preventDefault();try{const v=await rpc('gc_user_set',{p_admin:t,p_id:pid,p_pw:$('pn').value,p_active:null});if(!v){$('pd').close();return gone()}if(v==='ok'){$('pd').close();$('um').textContent='비번 변경함'}else $('pm').textContent=ERR[v]}catch{$('pm').textContent='연결하지 못함'}};
+$('pf').onsubmit=async e=>{e.preventDefault();try{const v=await adm('gc_user_set',{p_id:uid,p_pw:$('pn').value,p_active:null});if(v==='ok')$('pd').close();else $('pm').textContent='비밀번호는 4자 이상'}catch(x){x.message==='gone'?$('pd').close():$('pm').textContent='연결하지 못함'}};
 $('f').onsubmit=async e=>{e.preventDefault();const b=$('f').querySelector('button');b.disabled=true;$('msg').textContent='';
- try{const v=await rpc('me_admin_login',{p_pw:$('pw').value});if(v){keep(v);$('pw').value='';await load()}else $('msg').textContent='비밀번호가 맞지 않음'}
+ try{const v=await rpc('me_admin_login',{p_pw:$('pw').value});if(v){keep(v);$('pw').value='';await load(true)}else $('msg').textContent='비밀번호가 맞지 않음'}
  catch(x){$('msg').textContent=x.message==='locked'?'너무 많이 틀림. 10분 뒤 다시 시도':'연결하지 못함'}
  b.disabled=false};
-setInterval(load,5000);addEventListener('visibilitychange',load);
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(plots,120)});
+setInterval(load,8000);addEventListener('visibilitychange',load);
 t?load():show('login');
 }
 </script></body></html>

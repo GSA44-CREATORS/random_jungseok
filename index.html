@@ -462,22 +462,22 @@ function done(){const c=cur;cur=null;clearTimeout(c.h);if(c.t==='draw'){cur=c;fe
  grow();paint()}
 const inside=(l,x,y)=>{let c=false;for(let i=0,j=l.length-1;i<l.length;j=i++)if((l[i][1]>y)!==(l[j][1]>y)&&x<(l[j][0]-l[i][0])*(y-l[i][1])/(l[j][1]-l[i][1])+l[i][0])c=!c;return c};
 const drop=()=>{if(!cur)return;clearTimeout(cur.h);if(cur.did){D.s=un.pop()}cur=null;paint()};
-live.addEventListener('pointerdown',e=>{if(cur?.air)done();if(!pop.hidden){shut();if(e.pointerType==='mouse')return}cancelAnimationFrame(glide);const p=xy(e),ty=e.pointerType;
+live.addEventListener('pointerdown',e=>{const held=e.pointerType==='pen'&&e.timeStamp-at<700;at=-1e9;if(cur?.air)done();if(!pop.hidden){shut();if(e.pointerType==='mouse')return}cancelAnimationFrame(glide);const p=xy(e),ty=e.pointerType;
  const b=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.closest?.('#ht button'));if(b){b.closest('button').click();return}
  if(ty==='pen'){lastPen=e.timeStamp;if(!C.pen){C.pen=true;keep();bar()}if(cur)drop();T.clear();pan=null}
  else if(ty==='touch'){if(cur?.pen||e.timeStamp-lastPen<400)return;T.set(e.pointerId,p);if(T.size>1){if(cur)drop();rects();const m=mid();pan={x:m[0],y:m[1],half:has(R.p,...m),d:gap(),z:Z};return}}
  else if(e.button>2)return;if(cur)return;try{live.setPointerCapture(e.pointerId)}catch{}e.preventDefault();
  if(ty==='touch'&&!finger()&&C.tool!=='hand'){rects();pan={id:e.pointerId,x:p[0],y:p[1],half:has(R.p,...p)};vel=0;return}
- const bt=ty==='pen'&&e.timeStamp-hb<250;hb=-1e9;begin(e,p,bt);if(cur&&ty==='pen')cur.pen=true});
+ const bt=held||ty==='pen'&&e.timeStamp-hb<250;hb=-1e9;begin(e,p,bt);if(cur&&ty==='pen'){cur.pen=true;cur.held=held}});
 const gap=()=>{const [a,b]=[...T.values()];return Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1]))};
 /* 펜 옆 버튼(또는 뒤쪽 지우개)을 누르는 동안은 지우개. 떠 있을 때 누른 것과 쓰다가 누른 것도 알아챔 */
 let hb=-1e9;const side=e=>e.pointerType==='pen'&&!!(e.buttons&34);
-/* 삼성 인터넷: S펜 버튼을 누르면 화면에 대도 pointerdown이 없고, buttons 1에 필압 0인 pointermove만 옴 */
-const air=e=>e.pointerType==='pen'&&e.pressure===0&&!!(e.buttons&1);
+/* 삼성 인터넷: S펜 버튼은 떠 있을 때만 보임(buttons 1, 필압 0). 닿으면 보통 펜과 같은 신호라, 버튼을 누른 채 내려왔으면(at) 뗄 때까지 지우개 */
+let at=-1e9;const air=e=>e.pointerType==='pen'&&!!(e.buttons&1)&&(e.pressure===0||e.timeStamp-at<700);
 const mid=()=>{const l=[...T.values()];return[0,1].map(i=>l.reduce((a,p)=>a+p[i],0)/l.length)};
 live.addEventListener('pointermove',e=>{const p=xy(e);if(e.pointerType==='pen')lastPen=e.timeStamp;if(T.has(e.pointerId))T.set(e.pointerId,p);
  if(pan){if(e.pointerType==='touch'?!T.has(e.pointerId):e.pointerId!==pan.id)return;const [x,y]=T.size?mid():p;if(C.pz&&T.size===2&&pan.d&&!pan.half){vel=0;pinch([pan.x,pan.y],[x,y],pan.z*gap()/pan.d);pan.x=x;pan.y=y;return}const d=pan.y-y,dx=pan.x-x;pan.x=x;pan.y=y;vel=lerp(vel,d,.5);if(d||dx)scroll(pan.half,d,Z>1?dx:0);return}
- if(cur?.air&&!air(e)&&e.pointerId===cur.id)done();
+ if(e.pointerType==='pen'&&(!cur||cur.air)&&!pan){if(air(e))at=e.timeStamp;else{at=-1e9;if(cur)done()}}
  if(!cur&&!old&&air(e)){if(!pop.hidden)shut();hov=null;begin(e,p,true);if(cur)cur.air=cur.pen=true;return}
  if(!cur){const b=hb>0;hb=side(e)?e.timeStamp:-1e9;hov=e.pointerType==='touch'?null:p;if(C.tool==='erase'||b||hb>0)over();return}if(e.pointerId!==cur.id)return;
  if(side(e)&&/draw|shape|lasso/.test(cur.t)){cur.t==='draw'&&cur.len>12?done():drop();begin(e,p,true);if(cur)cur.pen=true;return}
@@ -487,7 +487,7 @@ live.addEventListener('pointermove',e=>{const p=xy(e);if(e.pointerType==='pen')l
  else if(cur.t==='lasso'){cur.l.push(p);over()}
  else{cur.dx=p[0]-cur.p[0];cur.dy=p[1]-cur.p[1];paint()}});
 const up=e=>{T.delete(e.pointerId);if(pan){if(T.size){[pan.x,pan.y]=mid();pan.d=0;if(T.size===1)pan.id=null;return}const h=pan.half;pan=null;if(e.pointerType==='touch'&&Math.abs(vel)>2){let v=vel;const f=()=>{v*=.94;if(Math.abs(v)<.4||cur||pan)return;scroll(h,v);glide=requestAnimationFrame(f)};glide=requestAnimationFrame(f)}vel=0;return}
- if(cur&&e.pointerId===cur.id)e.type==='pointercancel'?drop():done()};
+ if(cur?.held&&e.pointerId===cur.id)at=e.timeStamp;if(cur&&e.pointerId===cur.id)e.type==='pointercancel'?drop():done()};
 live.addEventListener('pointerup',up);live.addEventListener('pointercancel',up);live.addEventListener('pointerleave',e=>{if(cur?.air&&e.pointerId===cur.id)done();hov=null;hb=-1e9;if(!cur&&on())over()});
 live.addEventListener('contextmenu',e=>e.preventDefault());for(const t of['touchstart','touchmove'])live.addEventListener(t,e=>e.preventDefault(),{passive:false});
 live.addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();rects();scroll(has(R.p,...xy(e)),e.deltaY*(e.deltaMode?30:1),Z>1?e.deltaX:0)},{passive:false});

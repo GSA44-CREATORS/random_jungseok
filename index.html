@@ -350,7 +350,9 @@ addEventListener('popstate',e=>{const p=e.state?.p;if(p===1&&alive())enter(false
 
 /* 화면에 들어가는 가장 큰 글자 */
 function fit(){pen?.lay();fit1();pen?.lay()}
-function fit1(){if($('play').hidden)return;const pn=pen?.on(),q=$('q'),v=$('view'),t=q.firstChild,W=pn?v.clientWidth:innerWidth,H=innerHeight,wide=!pn&&W>=1000&&W>H;if(!t)return;
+function fit1(){const q=$('q'),fg=q.querySelector('.fig');q.style.width='';if(fg){fg.style.width='';fg.style.maxWidth=''}fit0();if($('play').hidden||!pen?.on())return;
+ const x=pen.fix(base);if(!x)return;q.classList.toggle('v',!!x.v);q.classList.toggle('big',x.big);q.style.fontSize=x.u+'px';q.style.width=x.w+'px';if(fg&&x.f){fg.style.width=x.f+'em';fg.style.maxWidth='none'}}
+function fit0(){if($('play').hidden)return;const pn=pen?.on(),q=$('q'),v=$('view'),t=q.firstChild,W=pn?v.clientWidth:innerWidth,H=innerHeight,wide=!pn&&W>=1000&&W>H;if(!t)return;
  q.classList.remove('big');const split=open&&wide;q.classList.toggle('v',split||q.dataset.f==='blocks'||W<760||H>W);
  if(open&&!wide){q.style.minHeight='0';q.style.fontSize=base*S.zoom+'px';q.classList.toggle('big',S.zoom>1);return}
  q.style.minHeight='0';const h=v.clientHeight*(pn&&!pen.split()?.6:1),cw=q.clientWidth;
@@ -369,7 +371,7 @@ pen=(()=>{
 const CK=SK+'-pen',NIB=[['ball','볼펜'],['fount','만년필'],['brush','붓펜'],['pencil','연필']],COL=['#000000','#e0202b','#1d5cff','#1a9c4b','#ff7a00','#8b2fd6','#e64fa0','#7a4a21','#8a8a8a','#00a3b4','#ffffff'],HC=['#ffe100','#7dea6a','#6fd3ff','#ff9ccb','#ffb35c','#c7a6ff'];
 const C={on:false,lay:'o',tool:'pen',nib:'ball',c:'#000000',hc:'#ffe100',w:{ball:2.4,fount:4,brush:7,pencil:3},hw:18,er:'s',ew:22,sh:'line',paper:'n',press:true,pz:false,...(read(CK)||{})};
 const keep=()=>ls(CK,JSON.stringify(C)),wv=$('wv'),view=$('view'),padEl=$('pad'),ink=$('ink'),live=$('live'),A=ink.getContext('2d'),L=live.getContext('2d'),pop=$('pop'),tb=$('tb'),pb=$('penb');
-let Z=1,D={s:[],o:[],t:0},id=null,un=[],re=[],py=0,cur=null,sel=null,old=false,dirtyInk=false,tm=0,dpr=1,W=0,H=0;
+let F=false,Z=1,D={s:[],o:[],t:0},id=null,un=[],re=[],py=0,cur=null,sel=null,old=false,dirtyInk=false,tm=0,dpr=1,W=0,H=0;
 const on=()=>C.on&&C.show!==false,split=()=>on()&&C.lay!=='o',stack=()=>innerWidth<760;
 
 /* 저장 */
@@ -377,13 +379,23 @@ let db;const DB=()=>db||=new Promise((ok,no)=>{const r=indexedDB.open(APP+'-ink'
 const mem={},idb=async(m,k,v)=>{const s=(await DB()).transaction('ink',m==='get'?'readonly':'readwrite').objectStore('ink');return new Promise((ok,no)=>{const r=m==='put'?s.put(v,k):s[m](k);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})};
 function flush(){clearTimeout(tm);if(!dirtyInk||!id)return;dirtyInk=false;const k=me+':'+id,v={s:D.s,o:D.o,t:D.t,g:D.g};mem[k]=v;(v.s.length||v.o.length?idb('put',k,v):idb('delete',k)).catch(()=>{if(!warned){warned=true;alert('이 기기에 필기를 저장하지 못함')}})}
 let warned=false;
-const touch=()=>{D.t=Date.now();D.g=keepf(D.g,form(),D.s.at(-1)?.a);dirtyInk=true;clearTimeout(tm);tm=setTimeout(flush,500);bar()};
+const touch=()=>{D.t=Date.now();if(!F)D.g=keepf(D.g,form(),D.s.at(-1)?.a);else if(D.s.at(-1)?.a==='s')D.g=D.g.with?D.g.with(2,$('sol').clientWidth):D.g;dirtyInk=true;clearTimeout(tm);tm=setTimeout(flush,500);bar()};
 /* 채점한 뒤 다시 만난 문제는 빈 종이로 시작하고 앞 필기는 '지난 필기'로 */
-async function load(){if(!on())return;flush();const x=id=now(),k=me+':'+x,graded=S.cur.a?.[S.cur.i];D={s:[],o:[],t:0};un=[];re=[];py=0;flat();cur=sel=null;old=false;lay();let v=mem[k];if(!v)try{v=await idb('get',k)}catch{}
+async function load(){if(!on())return;flush();const x=id=now(),k=me+':'+x,graded=S.cur.a?.[S.cur.i];D={s:[],o:[],t:0};un=[];re=[];py=0;flat();cur=sel=null;old=false;F=false;fit();let v=mem[k];if(!v)try{v=await idb('get',k)}catch{}
  if(id!==x||!v){bar();return}const drew=D.s;D={s:v.s||[],o:v.o||[],t:v.t||0,g:v.g};
- if(D.s.length&&!graded&&(S.rt[x]||0)>D.t){D.o=D.s;D.s=[]}if(drew.length){D.s=[...D.s,...drew];touch()}HM=[];lay();bar()}
+ if(D.s.length&&!graded&&(S.rt[x]||0)>D.t){D.o=D.s;D.s=[]}if(drew.length){D.s=[...D.s,...drew];touch()}HM=[];fit();bar()}
+/* 필기한 문제는 쓸 때의 모양(글 폭, 그림 자리와 크기) 그대로 두고 크기만 화면에 맞춤. 너무 작아질 때만 새로 흘림. n=이 화면에 맞는 글자 크기 */
+function fix(n){F=false;const q=$('q'),g=D.g;if(!g?.[3]||!(g[0]>0)||!D.s.some(s=>s.a!=='p'&&s.a!=='s'))return null;const [tw,v,,,gz=S.zoom,fw]=g,c=getComputedStyle(q),pd=parseFloat(c.paddingLeft)+parseFloat(c.paddingRight),a=(view.clientWidth-pd)/tw,m=n*gz;
+ if(gz===S.zoom&&!!v===q.classList.contains('v')&&Math.abs(a-m)<m*.004||a<m*.75)return null;F=true;const u=Math.min(a,m*1.15)*S.zoom/gz;return{u,v,big:gz>1,w:tw*u+pd+.5,f:fw}}
+/* 붙어 있는 획은 한 덩어리로 보고 기준 자리를 같게 함. 새로 흘려도 글자가 갈라지지 않음 */
+function bind(l,add){const T3='tfbm',ok=s=>T3.includes(s.a)&&s.n!=='hl',bx=s=>{const o=org(s.a);if(!o)return null;const g=geo(s),k=o.u/1000;return[o.x+g.x0*k,o.y+g.y0*k,o.x+g.x1*k,o.y+g.y1*k]},u=R?.u,seed=add.filter(ok);if(!u||!seed.length)return[...l,...add];
+ const pool=l.slice(-80).filter(ok).map(s=>[s,bx(s)]).filter(x=>x[1]),G=seed.map(s=>[s,bx(s)]),e=u*.4,tx=b=>(b[1]+b[3])/2<R.t.b-u*.6&&!has(R.f,(b[0]+b[2])/2,(b[1]+b[3])/2);
+ for(let i=0;i<G.length;i++){const a=G[i][1];for(let j=pool.length;j--;){const b=pool[j][1];if(a[0]-e<b[2]&&b[0]-e<a[2]&&a[1]-e<b[3]&&b[1]-e<a[3]&&!(tx(a)!==tx(b)&&Math.abs((a[1]+a[3])-(b[1]+b[3]))>u*1.6))G.push(pool.splice(j,1)[0])}}
+ const U=G.reduce((m,[,b])=>[Math.min(m[0],b[0]),Math.min(m[1],b[1]),Math.max(m[2],b[2]),Math.max(m[3],b[3])],[1e9,1e9,-1e9,-1e9]),A=where((U[0]+U[2])/2,(U[1]+U[3])/2);if(!T3.includes(A))return[...l,...add];
+ const o2=org(A),M=new Map();for(const [s] of G)if(s.a!==A){const o=org(s.a),k=1000/o2.u,dx=(o.x-o2.x)*k,dy=(o.y-o2.y)*k;M.set(s,{...s,a:A,p:s.p.map((v,i)=>i%3===0?Math.round(v+dx):i%3===1?Math.round(v+dy):v)})}
+ return[...l,...add].map(s=>M.get(s)||s)}
 
-/* 기준 자리. h,i,j=힌트 1,2,3 */
+/* 기준 자리. t=글, f=그림, m=글 바로 아래(그림 위), b=글과 그림 아래, s=해설, p=빈 종이, h,i,j=힌트 1,2,3 */
 const HA='hij';let R=null,HM=[];
 /* 힌트는 이미 쓴 필기 아래에 열림. HM=힌트마다 위에 띄운 거리(글자 크기 기준), 한 번 열리면 그대로라 필기도 힌트도 안 움직임 */
 function under(){const q=$('q'),ht=$('ht'),v=q.classList.contains('v')&&q.querySelector('.fig'),box=v?q:q.firstChild;if(ht.parentNode!==box)box.append(ht);
@@ -393,9 +405,9 @@ function under(){const q=$('q'),ht=$('ht'),v=q.classList.contains('v')&&q.queryS
 function rects(){const o=wv.getBoundingClientRect(),g=e=>{if(!e)return null;const r=e.getBoundingClientRect();return{x:r.left-o.left,y:r.top-o.top,w:r.width,h:r.height,b:r.bottom-o.top}},q=$('q');
  R={v:g(view),t:g($('tq')),hs:[...$('ht').children].map(g),f:g(q.querySelector('.fig')),q:g(q),s:open?g($('sol')):null,p:split()?g(padEl):null,u:(parseFloat(q.style.fontSize)||20)*Z,col:q.classList.contains('v')};
  if(R.t)R.low=R.f&&R.col?R.f.b:R.t.b;return R}
-const org=a=>{const r=R;if(!r?.t)return null;return a==='p'?r.p&&{x:r.p.x,y:r.p.y-py,u:r.p.w/25}:a==='s'?r.s&&{x:r.s.x,y:r.s.y,u:40*Z}:a==='f'?r.f&&{x:r.f.x,y:r.f.y,u:r.u}:HA.includes(a)?r.hs[HA.indexOf(a)]?.h?{x:r.hs[HA.indexOf(a)].x,y:r.hs[HA.indexOf(a)].y,u:r.u}:null:a==='b'?{x:r.t.x,y:r.low,u:r.u}:{x:r.t.x,y:r.t.y,u:r.u}};
+const org=a=>{const r=R;if(!r?.t)return null;return a==='p'?r.p&&{x:r.p.x,y:r.p.y-py,u:r.p.w/25}:a==='s'?r.s&&{x:r.s.x,y:r.s.y,u:40*Z}:a==='f'?r.f&&{x:r.f.x,y:r.f.y,u:r.u}:HA.includes(a)?r.hs[HA.indexOf(a)]?.h?{x:r.hs[HA.indexOf(a)].x,y:r.hs[HA.indexOf(a)].y,u:r.u}:null:a==='b'?{x:r.t.x,y:r.low,u:r.u}:a==='m'?{x:r.t.x,y:r.t.b,u:r.u}:{x:r.t.x,y:r.t.y,u:r.u}};
 const has=(r,x,y)=>r&&x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h;
-const where=(x,y)=>has(R.p,x,y)?'p':R.s&&y>=R.s.y?'s':has(R.f,x,y)?'f':y<R.t.b?'t':HA[R.hs.findIndex(h=>h.h&&y>=h.y&&y<=h.b)]||'b';
+const where=(x,y)=>has(R.p,x,y)?'p':R.s&&y>=R.s.y?'s':has(R.f,x,y)?'f':y<R.t.b?'t':R.f&&R.col&&y<R.f.b?y<R.f.y&&y-R.t.b<R.f.y-y?'m':'f':HA[R.hs.findIndex(h=>h.h&&y>=h.y&&y<=h.b)]||'b';
 
 /* 획 모양 */
 const GEO=new WeakMap(),lerp=(a,b,t)=>a+(b-a)*t;
@@ -492,8 +504,8 @@ function add(e){const r=xy(e),q=cur.l.at(-1);if(cur.line){cur.end=r;return}const
 const feed=(x=[])=>{let l=cur.l,st=cur.st;if(cur.line){l=shape('line',cur.l[0],cur.end)[0];st={...st,k:1}}else if(cur.raw)l=[...l,[...cur.raw,cur.pr],...x.map(e=>[...xy(e),cur.pr])];cur.s=[pack(l,cur.a,st)]};
 /* 끝에서 잠깐 멈추면 직선으로 */
 function hold(){clearTimeout(cur.h);const c=cur;c.h=setTimeout(()=>{if(cur===c&&!c.line&&c.len>50){c.line=true;c.end=c.raw||c.l.at(-1);feed();over()}},650)}
-function done(){const c=cur;cur=null;clearTimeout(c.h);if(c.t==='draw'){cur=c;feed();cur=null;step([...D.s,...c.s])}
- else if(c.t==='shape'){if(c.s.length)step([...D.s,...c.s])}
+function done(){const c=cur;cur=null;clearTimeout(c.h);if(c.t==='draw'){cur=c;feed();cur=null;rects();step(bind(D.s,c.s))}
+ else if(c.t==='shape'){if(c.s.length){rects();step(bind(D.s,c.s))}}
  else if(c.t==='erase'){if(c.did)touch()}
  else if(c.t==='lasso'){sel=new Set(D.s.filter(s=>{const o=org(s.a);if(!o||(s.a==='p')!==(c.a==='p'))return false;let n=0,m=0;for(let i=0;i<s.p.length;i+=3){m++;if(inside(c.l,o.x+s.p[i]*o.u/1000,o.y+s.p[i+1]*o.u/1000))n++}return n>m*.6}));if(!sel.size)sel=null;bar()}
  else if(c.t==='move'&&(c.dx||c.dy)){const n=new Set(),l=D.s.map(s=>{if(!sel.has(s))return s;const k=1000/org(s.a).u,t={...s,p:s.p.map((v,i)=>i%3===0?Math.round(v+c.dx*k):i%3===1?Math.round(v+c.dy*k):v)};n.add(t);return t});sel=n;step(l)}
@@ -514,7 +526,7 @@ let hb=-1e9;const side=e=>e.pointerType==='pen'&&!!(e.buttons&34);
 let at=-1e9;const air=e=>e.pointerType==='pen'&&!!(e.buttons&1)&&e.pressure===0;
 const mid=()=>{const l=[...T.values()];return[0,1].map(i=>l.reduce((a,p)=>a+p[i],0)/l.length)};
 live.addEventListener('pointermove',e=>{const p=xy(e);if(e.pointerType==='pen')lastPen=e.timeStamp;if(T.has(e.pointerId))T.set(e.pointerId,p);
- if(pan){if(e.pointerType==='touch'?!T.has(e.pointerId):e.pointerId!==pan.id)return;const [x,y]=T.size?mid():p;if(C.pz&&T.size===2&&pan.d&&!pan.half){vel=0;pinch([pan.x,pan.y],[x,y],pan.z*gap()/pan.d);pan.x=x;pan.y=y;return}const d=pan.y-y,dx=pan.x-x;pan.x=x;pan.y=y;vel=lerp(vel,d,.5);if(d||dx)scroll(pan.half,d,Z>1?dx:0);return}
+ if(pan){if(e.pointerType==='touch'?!T.has(e.pointerId):e.pointerId!==pan.id)return;const [x,y]=T.size?mid():p;if(C.pz&&T.size===2&&pan.d&&!pan.half){vel=0;pinch([pan.x,pan.y],[x,y],pan.z*gap()/pan.d);pan.x=x;pan.y=y;return}const d=pan.y-y,dx=pan.x-x;pan.x=x;pan.y=y;vel=lerp(vel,d,.5);if(d||dx)scroll(pan.half,d,Z>1||view.scrollWidth>view.clientWidth+1?dx:0);return}
  const was=at>0;if(e.pointerType==='pen'&&!cur&&!pan)at=air(e)?e.timeStamp:-1e9;
  if(!cur){const b=hb>0||was;hb=side(e)?e.timeStamp:-1e9;hov=e.pointerType==='touch'?null:p;if(C.tool==='erase'||b||hb>0||at>0)over();return}if(e.pointerId!==cur.id)return;
  if(side(e)&&/draw|shape|lasso/.test(cur.t)){cur.t==='draw'&&cur.len>12?done():drop();begin(e,p,true);if(cur)cur.pen=true;return}
@@ -527,7 +539,7 @@ const up=e=>{T.delete(e.pointerId);if(pan){if(T.size){[pan.x,pan.y]=mid();pan.d=
  if(cur?.held&&e.pointerId===cur.id)at=e.timeStamp;if(cur&&e.pointerId===cur.id)e.type==='pointercancel'?drop():done()};
 live.addEventListener('pointerup',up);live.addEventListener('pointercancel',up);live.addEventListener('pointerleave',()=>{hov=null;hb=-1e9;if(!cur&&on())over()});
 live.addEventListener('contextmenu',e=>e.preventDefault());for(const t of['touchstart','touchmove'])live.addEventListener(t,e=>e.preventDefault(),{passive:false});
-live.addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();rects();scroll(has(R.p,...xy(e)),e.deltaY*(e.deltaMode?30:1),Z>1?e.deltaX:0)},{passive:false});
+live.addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();rects();scroll(has(R.p,...xy(e)),e.deltaY*(e.deltaMode?30:1),Z>1||view.scrollWidth>view.clientWidth+1?e.deltaX:0)},{passive:false});
 view.addEventListener('scroll',()=>on()&&soon());
 
 /* 도구 막대 */
@@ -572,23 +584,24 @@ addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventLi
 
 /* ── 필기 내보내기 ── note.js가 파일을 만들고, 여기서는 문제와 획을 한 쪽에 놓음.
    form=필기할 때의 글 폭(글자 크기 기준), 그림이 아래인지, 해설 폭, 글자 크기. 내보낼 때 같은 줄바꿈으로 다시 그리려고 저장 */
-const form=()=>{const q=$('q'),c=getComputedStyle(q);return[+((q.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight))/(parseFloat(q.style.fontSize)||20)).toFixed(3),+q.classList.contains('v'),$('sol').clientWidth||0,parseFloat(q.style.fontSize)||20]};
-const keepf=(o,n,a)=>!o||!o[3]?n:a==='p'?o:a==='s'?[o[0],o[1],n[2],o[3]]:[n[0],n[1],n[2]||o[2],n[3]];
+const form=()=>{const q=$('q'),c=getComputedStyle(q);return[+((q.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight))/(parseFloat(q.style.fontSize)||20)).toFixed(3),+q.classList.contains('v'),$('sol').clientWidth||0,parseFloat(q.style.fontSize)||20,S.zoom,(e=>e?+(e.offsetWidth/(parseFloat(q.style.fontSize)||20)).toFixed(3):0)(q.querySelector('.fig'))]};
+const keepf=(o,n,a)=>!o||!o[3]?n:a==='p'?o:a==='s'?[o[0],o[1],n[2],...o.slice(3)]:[n[0],n[1],n[2]||o[2],...n.slice(3)];
 const GW=1440;
-async function sheet(x,v){const N=window.Note,d=P[x],f=d.q.find(l=>l[0]==='!')?.slice(1),L=v.s?.length?v.s:v.o||[],ord=[...L.filter(s=>s.n==='hl'),...L.filter(s=>s.n!=='hl')],hs=a=>L.some(s=>s.a===a),[tw,col,sw,u]=v.g||($('play').hidden?[innerWidth<760?17:26,+(innerWidth<760),Math.min(innerWidth,800),20]:form());
+async function sheet(x,v){const N=window.Note,d=P[x],f=d.q.find(l=>l[0]==='!')?.slice(1),L=v.s?.length?v.s:v.o||[],ord=[...L.filter(s=>s.n==='hl'),...L.filter(s=>s.n!=='hl')],hs=a=>L.some(s=>s.a===a),[tw,col,sw,u,gz=1,fw]=v.g||($('play').hidden?[innerWidth<760?17:26,+(innerWidth<760),Math.min(innerWidth,800),20]:form());
  const host=document.createElement('div');host.style.cssText='position:absolute;left:-9999px;top:0;width:3000px;visibility:visible;pointer-events:none';host.setAttribute('aria-hidden','true');host.inert=true;
  host.innerHTML=`<div id="q" class="${col?'v':''}" style="width:${tw*u}px;font-size:${u}px;padding:0;min-height:0;${col?'justify-content:flex-start;align-items:stretch':'align-items:flex-start'}">${paper(d,f)}</div>${hs('s')?`<section id="sol" style="width:${sw||700}px;border:0">${solu(d)}</section>`:''}`;
  document.body.append(host);
  try{const q=host.firstChild,sol=host.children[1];
+  q.classList.toggle('big',gz>1);if(fw){const e=q.querySelector('.fig');if(e){e.style.width=fw+'em';e.style.maxWidth='none'}}
   const im=q.querySelector('.fig img');if(im&&f)im.src=await pic(f);
   for(const m of sol?.querySelectorAll('.sf')||[]){const w=DIM[m.dataset.f];if(w)[m.width,m.height]=w;m.style.maxWidth=sfw(m);m.src=await pic(m.dataset.f)}
   await Promise.all([...host.querySelectorAll('img')].map(m=>m.decode().catch(()=>{})));await fonts(host);
   for(const p of host.querySelectorAll('#sx .d')){const k=p.clientWidth/p.scrollWidth;if(k<1)p.style.fontSize=Math.max(.55,k*.98)+'em'}
   let Q=q.getBoundingClientRect();const g=e=>{if(!e)return null;const r=e.getBoundingClientRect();return{x:r.left-Q.left,y:r.top-Q.top,w:r.width,h:r.height,b:r.bottom-Q.top}},t=g(q.querySelector('#tq')),fg=g(q.querySelector('.fig')),low=fg&&col?fg.b:t.b;
-  const at={t,f:fg,b:{x:t.x,y:low}},ext=a=>{let l=1e9,y=1e9,r=-1e9,b=-1e9;for(const s of L)if(a.includes(s.a)&&(s.a==='p'||s.a==='s'||at[s.a])){const o=at[s.a]||{x:0,y:0},e=geo(s),k=(s.a==='s'?40:u)/1000;l=Math.min(l,o.x+e.x0*k);r=Math.max(r,o.x+e.x1*k);y=Math.min(y,o.y+e.y0*k);b=Math.max(b,o.y+e.y1*k)}return{l,y,r,b}};
+  const at={t,f:fg,m:{x:t.x,y:t.b},b:{x:t.x,y:low}},ext=a=>{let l=1e9,y=1e9,r=-1e9,b=-1e9;for(const s of L)if(a.includes(s.a)&&(s.a==='p'||s.a==='s'||at[s.a])){const o=at[s.a]||{x:0,y:0},e=geo(s),k=(s.a==='s'?40:u)/1000;l=Math.min(l,o.x+e.x0*k);r=Math.max(r,o.x+e.x1*k);y=Math.min(y,o.y+e.y0*k);b=Math.max(b,o.y+e.y1*k)}return{l,y,r,b}};
   /* 문제 칸 */
-  if(hs('h')||hs('i')||hs('j')){const o=q.querySelector('#ht');if(fg&&col)q.append(o);o.innerHTML=(d.h||[]).map(hint1).join('');const y=g(o.firstChild)?.y??0,b=ext('tfb').b;if(b>y-u*.6)o.firstChild.style.marginTop=b-y+u*1.5+'px';[...o.children].forEach((c,i)=>at[HA[i]]=g(c));Q=q.getBoundingClientRect()}
-  const e=ext('tfbhij'),mg=u*1.3,l=Math.max(mg,-Math.min(0,e.l)+u*.5),top=Math.max(mg,-Math.min(0,e.y)+u*.5),W=l+Math.max(Q.width+mg,e.r+u*.5),k=GW/W;
+  if(hs('h')||hs('i')||hs('j')){const o=q.querySelector('#ht');if(fg&&col)q.append(o);o.innerHTML=(d.h||[]).map(hint1).join('');const y=g(o.firstChild)?.y??0,b=ext('tfbm').b;if(b>y-u*.6)o.firstChild.style.marginTop=b-y+u*1.5+'px';[...o.children].forEach((c,i)=>at[HA[i]]=g(c));Q=q.getBoundingClientRect()}
+  const e=ext('tfbmhij'),mg=u*1.3,l=Math.max(mg,-Math.min(0,e.l)+u*.5),top=Math.max(mg,-Math.min(0,e.y)+u*.5),W=l+Math.max(Q.width+mg,e.r+u*.5),k=GW/W;
   let H=(top+Math.max(Q.height,e.b)+mg)*k;const org=s=>s.a==='p'?pO:s.a==='s'?sO:at[s.a]&&{x:(l+at[s.a].x)*k,y:(top+at[s.a].y)*k,u:u*k};
   let pO=null,sO=null,cut=[];
   if(hs('p')){cut.push(H);pO={x:0,y:H+GW/50,u:GW/25};H=pO.y+ext('p').b*pO.u/u+GW/25}
@@ -628,7 +641,7 @@ function conf(){const e=$('pset');if(!e.firstChild)e.innerHTML='<button role="sw
  e.querySelector('[data-pw]').setAttribute('aria-checked',C.on);e.querySelector('.ex').hidden=!C.on;e.querySelector('[data-pz]').setAttribute('aria-checked',!!C.pz);e.querySelector('.plc div').innerHTML=places().map(([k,t])=>`<button data-o="lay" data-v="${k}" aria-pressed="${k===C.lay}">${pict(k)}${t}</button>`).join('')}
 $('pset').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('ex'in b.dataset){$('set').close();ask(false);return}if('pz'in b.dataset){C.pz=!C.pz;if(!C.pz)flat();keep();conf();return}if('pw'in b.dataset){C.on=!C.on;C.show=true;keep()}else{C.lay=b.dataset.v;keep()}lay();conf()};
 bar();
-return{C,on,flat,sheet,lay,load,conf,flush,split,D:()=>D}})();
+return{C,on,fix,flat,sheet,lay,load,conf,flush,split,D:()=>D}})();
 
 /* 사이트 이동. 세 사이트가 같은 주소라 로그인도 함께 씀 */
 const nav=(on,back)=>{$('navl').hidden=!on;$('navb').setAttribute('aria-expanded',on);if(back)$('navb').focus()};

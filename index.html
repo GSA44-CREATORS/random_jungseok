@@ -123,6 +123,15 @@ footer button{white-space:nowrap}
 .sg #who{color:#000;border:0}.sg #who span{overflow:hidden;text-overflow:ellipsis}.sg #out{flex:none;height:38px;padding:0 16px;border-radius:19px;background:#fff;box-shadow:inset 0 0 0 1px #ccc;font-size:15px;font-weight:600}.pv{margin:8px 10px 0;font-size:13.500px;color:#666}
 @media(max-width:599px){#set{margin:auto 0 0;width:100%;max-width:none;max-height:calc(100dvh - 40px);border-radius:28px 28px 0 0}@keyframes sup{from{transform:translateY(60%)}}}
 @media(min-width:860px){#set{width:800px}.sb{grid-template-columns:1fr 1fr;padding:0 24px 28px}.sh{padding:24px 20px 14px 34px}}
+
+/* 문제지 내보내기 */
+#ws{padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 48px);border:0;border-radius:32px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}#ws[open]{animation:sup .22s cubic-bezier(.2,.8,.3,1)}
+#wb2{padding:0 16px 18px;display:grid;gap:20px}#wb2 h3{margin:0 0 8px 10px;font-size:14px;font-weight:600;color:#666}#wb2[inert]{opacity:.45}.wh{display:flex;justify-content:space-between;align-items:baseline}.wh button{padding:4px 10px;font-size:14px;font-weight:600;color:#666;text-decoration:underline;text-underline-offset:3px}
+.wch{max-height:min(290px,38dvh);overflow-y:auto!important}.wch>button{min-height:50px!important;font-size:16px!important}.wch span{flex:1}.wch em{font-style:normal;font-size:14px;font-weight:500;color:#666}.wch>button::after{content:"";box-sizing:border-box;flex:none;width:24px;height:24px;border-radius:8px;border:2px solid #b0b0b0}.wch>[aria-checked=true]::after{border-color:#000;background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.600' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.500l3.500 3.500L15 6.500'/%3E%3C/svg%3E") center/20px}
+.wc{display:flex;flex-wrap:wrap;gap:8px}.wc+.wc{margin-top:8px}.wc button{height:42px;padding:0 16px;border-radius:21px;background:#f4f4f4;color:#666;font-size:16px;font-weight:600;white-space:nowrap}.wc [aria-pressed=true]{background:#000;color:#fff}
+.wf{position:sticky;bottom:0;z-index:2;background:#fff;border-top:1px solid #e6e6e6;padding:12px 16px max(16px,env(safe-area-inset-bottom))}#wm{margin:0 0 10px 10px;font-size:15px;font-weight:600;color:#444;min-height:1.5em}#we{display:flex;gap:8px}#we button{flex:1;height:52px;border-radius:26px;background:#000;color:#fff;font-weight:600;white-space:nowrap}#we button:disabled{background:#ddd;color:#888;cursor:default}
+@media(max-width:599px){#ws{margin:auto 0 0;width:100%;max-width:none;max-height:calc(100dvh - 40px);border-radius:28px 28px 0 0}}
+#wso::after{content:"";flex:none;width:9px;height:9px;border:solid #888;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
 </style></head><body>
 <main id="login" hidden><h1>수학 시험 연습</h1><form id="lf"><input id="uid" aria-label="아이디" placeholder="아이디" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required><input id="pw" type="password" aria-label="비밀번호" placeholder="비밀번호" autocomplete="current-password" enterkeyhint="go" required><input id="pw2" type="password" aria-label="비밀번호 확인" placeholder="비밀번호 확인" autocomplete="new-password" hidden><button id="lgo">로그인</button><p id="msg" role="status"></p></form><button id="jn" type="button">회원가입</button></main>
 <main id="home" hidden><h1>수학 시험 연습</h1><div id="pick"><div id="sel"><button id="wk" aria-haspopup="listbox" aria-expanded="false" aria-controls="list"><span id="wn"></span><svg width="14" height="9" fill="none" stroke="#000" stroke-width="2" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button><div id="list" role="listbox" aria-label="주차" hidden></div></div><button id="go">랜덤으로 풀기</button><button id="res" hidden>이어서 풀기</button></div><section id="map" aria-label="문제 목록"></section><div id="tools"><nav id="nav" aria-label="사이트 이동"><button id="navb" aria-label="사이트 이동" title="사이트 이동" aria-expanded="false" aria-controls="navl"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><div id="navl" hidden><a href="/random_math/">실력정석</a><a href="/random_physics/">일반물리학</a><a href="/random_jungseok/" aria-current="page">수학 시험 연습</a></div></nav><button id="vs" aria-label="별표만 보기" title="별표만 보기" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.600l2.600 5.300 5.800.850-4.200 4.100 1 5.800-5.200-2.750-5.200 2.750 1-5.800-4.200-4.100 5.800-.850z"/></svg></button><button id="vw" aria-label="틀린 문제만 보기" title="틀린 문제만 보기" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M9 9l6 6M15 9l-6 6"/></svg></button><button id="tset" aria-label="랜덤 설정" title="설정"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.100"/><path d="M10.300 3.500h3.400l.5 2.500 1.700 1 2.400-.850 1.700 2.950-1.900 1.650v2.500l1.900 1.650-1.700 2.950-2.400-.850-1.700 1-.5 2.500h-3.400l-.5-2.500-1.700-1-2.400.850L4 14.900l1.900-1.650v-2.500L4 9.100l1.700-2.950 2.400.850 1.700-1z"/></svg></button><button id="tlog" aria-label="푼 기록" title="푼 기록"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.200l3.400 2"/></svg></button></div></main>
@@ -137,8 +146,9 @@ footer button{white-space:nowrap}
 <dialog id="quit" aria-labelledby="qt"><h2 id="qt">마치겠습니까?</h2><div><button id="qs">임시 저장</button><button id="qe">마치기</button></div><button id="qc">계속 풀기</button></dialog>
 <dialog id="how" aria-label="푸는 방식"></dialog>
 <dialog id="pk" aria-label="문제 목록"></dialog>
+<dialog id="ws" aria-labelledby="wst"><div class="sh"><h2 id="wst">문제지 내보내기</h2><button id="wsx" aria-label="닫기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="wb2"></div><div class="wf"><p id="wm" role="status"></p><div id="we"><button data-f="goodnotes">굿노트</button><button data-f="sdocx">삼성 노트</button><button data-f="pdf">PDF</button></div></div></dialog>
 <dialog id="exp" aria-labelledby="et"><h2 id="et">필기 내보내기</h2><div class="chips" id="es"></div><div id="ef"><button data-f="goodnotes">굿노트</button><button data-f="sdocx">삼성 노트</button><button data-f="pdf">PDF</button></div><p id="em" role="status"></p></dialog>
-<dialog id="set" aria-labelledby="st"><div class="sh"><h2 id="st">설정</h2><button id="sx2" aria-label="닫기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sb"><div><section><h3 id="sr">랜덤으로 풀 때</h3><div class="sg" id="sl" role="radiogroup" aria-labelledby="sr"></div></section><section><h3>문제 화면</h3><div class="sg"><button role="switch" id="lsw" aria-checked="false"><span>목록 버튼<small>오른쪽 아래에서 문제 바로 이동</small></span></button></div></section></div><div><section><h3>필기</h3><div class="sg" id="pset"></div></section><section><h3>계정</h3><div class="sg"><div id="who"><span id="wnm"></span><button id="out">로그아웃</button></div></div><p class="pv">관리자가 푼 기록을 볼 수 있음</p></section></div></div></dialog>
+<dialog id="set" aria-labelledby="st"><div class="sh"><h2 id="st">설정</h2><button id="sx2" aria-label="닫기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sb"><div><section><h3 id="sr">랜덤으로 풀 때</h3><div class="sg" id="sl" role="radiogroup" aria-labelledby="sr"></div></section><section><h3>문제 화면</h3><div class="sg"><button role="switch" id="lsw" aria-checked="false"><span>목록 버튼<small>오른쪽 아래에서 문제 바로 이동</small></span></button></div></section><section><h3>문제지</h3><div class="sg"><button id="wso"><span>문제지 내보내기<small>단원을 골라 굿노트, 삼성 노트, PDF로</small></span></button></div></section></div><div><section><h3>필기</h3><div class="sg" id="pset"></div></section><section><h3>계정</h3><div class="sg"><div id="who"><span id="wnm"></span><button id="out">로그아웃</button></div></div><p class="pv">관리자가 푼 기록을 볼 수 있음</p></section></div></div></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script>
@@ -346,6 +356,8 @@ function fit1(){if($('play').hidden)return;const pn=pen?.on(),q=$('q'),v=$('view
  base=lo;q.style.fontSize=lo*S.zoom+'px';q.classList.toggle('big',S.zoom>1);q.style.minHeight=''}
 const ro=new ResizeObserver(()=>requestAnimationFrame(fit));ro.observe($('view'));document.fonts?.ready.then(fit);document.fonts?.addEventListener('loadingdone',fit);
 
+/* 내보낼 그림은 글꼴을 다 받은 뒤에 그림 */
+let kf;const fonts=async e=>{const F=document.fonts;if(!F)return;await(kf||=Promise.all([...F].filter(f=>/KaTeX/.test(f.family)).map(f=>f.load().catch(()=>{}))));for(let i=0;i<4;i++){void e?.offsetHeight;await new Promise(r=>setTimeout(r));if(F.status!=='loading')break;await F.ready}};
 /* ── 필기 ──
    획 {a:기준 자리, n:펜촉, c:색, w:굵기, p:[x,y,필압,...], k:각진 선}. 좌표와 굵기는 기준 자리의 글자 크기를 1000으로 본 값이라 글자를 키워도 따라감.
    기준 자리: t=문제 글, h=힌트, f=그림, b=문제 아래 빈 곳, s=해설, p=반쪽 빈 종이. 문제마다 이 기기의 IndexedDB에 저장 */
@@ -566,7 +578,7 @@ async function sheet(x,v){const N=window.Note,d=P[x],f=d.q.find(l=>l[0]==='!')?.
  try{const q=host.firstChild,sol=host.children[1];
   const im=q.querySelector('.fig img');if(im&&f)im.src=await pic(f);
   for(const m of sol?.querySelectorAll('.sf')||[]){const w=DIM[m.dataset.f];if(w)[m.width,m.height]=w;m.style.maxWidth=sfw(m);m.src=await pic(m.dataset.f)}
-  await Promise.all([...host.querySelectorAll('img')].map(m=>m.decode().catch(()=>{})));await document.fonts?.ready;
+  await Promise.all([...host.querySelectorAll('img')].map(m=>m.decode().catch(()=>{})));await fonts(host);
   for(const p of host.querySelectorAll('#sx .d')){const k=p.clientWidth/p.scrollWidth;if(k<1)p.style.fontSize=Math.max(.55,k*.98)+'em'}
   let Q=q.getBoundingClientRect();const g=e=>{if(!e)return null;const r=e.getBoundingClientRect();return{x:r.left-Q.left,y:r.top-Q.top,w:r.width,h:r.height,b:r.bottom-Q.top}},t=g(q.querySelector('#tq')),fg=g(q.querySelector('.fig')),low=fg&&col?fg.b:t.b;
   const at={t,f:fg,b:{x:t.x,y:low}},ext=a=>{let l=1e9,y=1e9,r=-1e9,b=-1e9;for(const s of L)if(a.includes(s.a)&&(s.a==='p'||s.a==='s'||at[s.a])){const o=at[s.a]||{x:0,y:0},e=geo(s),k=(s.a==='s'?40:u)/1000;l=Math.min(l,o.x+e.x0*k);r=Math.max(r,o.x+e.x1*k);y=Math.min(y,o.y+e.y0*k);b=Math.max(b,o.y+e.y1*k)}return{l,y,r,b}};
@@ -658,6 +670,63 @@ $('pk').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target===$('p
   c.i=i}
  draw()};
 addEventListener('popstate',()=>$('pk').open&&$('pk').close());
+
+/* ── 문제지 내보내기 ── 고른 단원의 문제를 A4 쪽에 풀 자리와 함께 놓고, 원하면 맨 뒤에 답이나 해설을 붙임.
+   n=한 쪽 문제 수, a=뒤에 붙일 것(0 없음, 1 답, 2 답과 해설), f=고를 문제, k=뺄 종류 */
+const WK=SK+'-ws',WO={n:2,a:0,f:'all',k:[],...(read(WK)||{})};let wb=w,wc=new Set(),wbusy=false,wstop=false;
+const CT=Object.fromEntries(BOOKS.flatMap(b=>b.ch)),WF=[['all','전부',()=>true],['new','안 푼 문제',d=>S.rec[d.id]===undefined],['no','틀린 문제',d=>S.no[d.id]>0||S.rec[d.id]===0],['st','별표',d=>S.star[d.id]>0]],wkd=typeof KD==='undefined'?[]:KD;
+const wnm=d=>{const t=full(d.id),b=BK[d.ch]+' ';return t.startsWith(b)?t.slice(b.length):t};
+const wfit=d=>WF.find(([k])=>k===WO.f)[2](d)&&!WO.k.includes(d.kd),wl=()=>{const o=new Set(WEEKS[wb].ch.filter(c=>wc.has(c)));return DATA.filter(d=>o.has(d.ch)&&d.q.length&&wfit(d))};
+const wchip=(k,l,v)=>`<div class="wc" role="group">${l.map(([a,t])=>`<button data-${k}="${a}" aria-pressed="${Array.isArray(v)?!v.includes(a):String(a)===String(v)}">${t}</button>`).join('')}</div>`;
+function wdraw(){const cs=WEEKS[wb].ch,all=cs.every(c=>wc.has(c)),y=$('wb2').querySelector('.wch')?.scrollTop||0;
+ $('wb2').innerHTML=(WEEKS.length>1?`<section><h3>책</h3>${wchip('wb',WEEKS.map((x,i)=>[i,x.name]),wb)}</section>`:'')+
+ `<section><div class="wh"><h3>단원</h3><button data-wa>${all?'전체 해제':'전체 선택'}</button></div><div class="sg wch">${cs.map(c=>`<button role="checkbox" data-ch="${c}" aria-checked="${wc.has(c)}"><span>${BOOKS.length>1&&new Set(cs.map(x=>BK[x])).size>1?BK[c]+' ':''}${CT[c]}</span><em>${DATA.filter(d=>d.ch===c&&d.q.length&&wfit(d)).length}</em></button>`).join('')}</div></section>`+
+ `<section><h3>문제</h3>${wchip('wf',WF,WO.f)}${wkd.length?wchip('wk',wkd,WO.k):''}</section><section><h3>한 쪽에</h3>${wchip('wn',[[1,'1문제'],[2,'2문제'],[4,'4문제']],WO.n)}</section><section><h3>맨 뒤에 붙이기</h3>${wchip('wq',[[0,'없음'],[1,'답'],[2,'답과 해설']],WO.a)}</section>`;
+ const q=$('wb2').querySelector('.wch');q.scrollTop=y;wfoot()}
+function wfoot(t){const n=wl().length;$('wm').textContent=t||(n?`${n}문제`+(/; wv\)/.test(navigator.userAgent)?', 앱에서는 저장 안 될 수 있음':''):wc.size?'해당하는 문제 없음':'단원을 고르기');for(const b of $('we').children)b.disabled=wbusy||!n;$('wb2').inert=wbusy}
+$('wso').onclick=()=>{$('set').close();wb=w;if(!WEEKS[wb].ch.some(c=>wc.has(c)))wc.clear();wdraw();$('ws').showModal();$('ws').scrollTop=0};
+$('wsx').onclick=()=>{wstop=true;$('ws').close()};$('ws').addEventListener('close',()=>{wstop=true});$('ws').onclick=e=>{if(e.target===$('ws')&&!wbusy)$('ws').close()};$('ws').addEventListener('cancel',e=>wbusy&&e.preventDefault());
+$('wb2').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.wb)wb=+d.wb;else if('wa'in d){const cs=WEEKS[wb].ch,on=!cs.every(c=>wc.has(c));for(const c of cs)on?wc.add(c):wc.delete(c)}else if(d.ch)wc.has(d.ch)?wc.delete(d.ch):wc.add(d.ch);
+ else if(d.wf)WO.f=d.wf;else if(d.wk){const k=WO.k.includes(d.wk)?WO.k.filter(x=>x!==d.wk):[...WO.k,d.wk];if(k.length<wkd.length)WO.k=k}else if(d.wn)WO.n=+d.wn;else if(d.wq)WO.a=+d.wq;ls(WK,JSON.stringify(WO));
+ const key=[...b.attributes].find(a=>a.name.startsWith('data-'));wdraw();$('wb2').querySelector(`[${key.name}="${key.value}"]`)?.focus({preventScroll:true})};
+/* 화면 밖에 내용을 놓고 그림까지 불러옴 */
+async function wput(html){const h=document.createElement('div');h.style.cssText='position:absolute;left:-9999px;top:0;width:3000px;pointer-events:none';h.setAttribute('aria-hidden','true');h.inert=true;h.innerHTML=html;document.body.append(h);
+ for(const m of h.querySelectorAll('.sf')){const z=DIM[m.dataset.f];if(z)[m.width,m.height]=z;m.style.maxWidth=sfw(m)||'';m.src=await pic(m.dataset.f)}return h}
+const wready=async h=>{await Promise.all([...h.querySelectorAll('img')].map(m=>m.decode().catch(()=>{})));await fonts(h)};
+const A4=[1440,2036],WM=78;
+async function wmake(list,tell){const N=Note,z=1.5,[PW,PH]=A4,pages=[];let cv=null,X,head='',col=0,y=0,cols=1,cw=0;const top=150,bot=PH-90;
+ const close=async()=>{if(!cv)return;const p={w:PW,h:PH,jw:cv.width,jh:cv.height,jpg:await N.jpeg(cv,.88),s:[]};if(!pages.length){const t=document.createElement('canvas');t.width=300;t.height=424;t.getContext('2d').drawImage(cv,0,0,300,424);p.th=await N.jpeg(t,.7)}pages.push(p);cv.width=0;cv=null};
+ const open=async()=>{await close();await document.fonts?.load('600 24px Pretendard',head+'0123456789').catch(()=>{});cv=document.createElement('canvas');cv.width=PW*z;cv.height=PH*z;X=cv.getContext('2d');X.fillStyle='#fff';X.fillRect(0,0,cv.width,cv.height);X.fillStyle='#777';X.textBaseline='alphabetic';X.font=`600 ${24*z}px Pretendard,"Noto Sans KR",sans-serif`;X.fillText(head,WM*z,84*z);const t=String(pages.length+1);X.fillText(t,(PW-WM)*z-X.measureText(t).width,84*z);X.fillStyle='#ddd';X.fillRect(WM*z,106*z,(PW-2*WM)*z,1.5*z);
+  if(cols>1)X.fillRect(PW/2*z,130*z,1.5*z,(PH-190)*z);col=0;y=top};
+ const setCols=n=>{cols=n;cw=(PW-2*WM-(n-1)*64)/n};const cx=()=>WM+col*(cw+64);
+ const room=async h=>{if(y+h>bot+1&&y>top){if(++col>=cols)await open();else y=top}};
+ /* 문제. 칸 높이는 한 쪽 문제 수대로, 긴 문제는 풀 자리가 남게 더 줌 */
+ let ch=null,done=0;setCols(WO.n===4?2:1);const rows=WO.n===1?1:2,slot=(bot-top)/rows,fs=WO.n===4?27:32,u=20,k0=fs/u;
+ for(const d of list){if(wstop)throw Error('stop');tell(++done,list.length);if(d.ch!==ch){ch=d.ch;head=`${BK[ch]} ${CT[ch]}`;await open()}
+  const f=d.q.find(l=>l[0]==='!')?.slice(1),wide=f&&DIM[f]&&DIM[f][0]>720&&DIM[f][0]>DIM[f][1]*1.35,v=cols>1||wide,h=await wput(`<div id="q" class="${v?'v':''}" style="width:${cw/k0}px;font-size:${u}px;padding:0;min-height:0;${v?'justify-content:flex-start;align-items:stretch':'align-items:flex-start'}">${paper(d,f)}</div>`);
+  try{const q=h.firstChild,tq=q.querySelector('#tq'),im=q.querySelector('.fig img'),fg=q.querySelector('.fig');if(!tq.querySelector('.n'))tq.insertAdjacentHTML('afterbegin',`<p class="n">${wnm(d)}</p>`);
+   if(im&&f){im.src=await pic(f);if(fg.style.getPropertyValue('--w'))fg.style.width='min(100%,calc(var(--w)*1em))'}await wready(h);
+   const over=()=>[q.firstChild,...q.querySelectorAll('.box p')].some(e=>e.scrollWidth>e.clientWidth+1);for(let s=u;s>12&&over();)q.style.fontSize=(s-=1)+'px';
+   const H=q.getBoundingClientRect().height*k0,full1=bot-top,k=H>full1?k0*full1/H:k0,need=Math.min(full1,Math.max(slot,Math.ceil(H/(WO.n===4?.7:.55)/slot)*slot));await room(need);N.shot(q,X,k*z,cx()*z,y*z);y+=need;
+   if(y<bot-5&&(WO.n>1)){X.fillStyle='#e4e4e4';X.fillRect(cx()*z,(y-22)*z,cw*z,1.5*z)}}
+  finally{h.remove()}await new Promise(r=>setTimeout(r))}
+ /* 답과 해설은 두 단. 문단마다 이어 붙여 쪽을 넘김 */
+ if(WO.a){await close();setCols(2);head=WO.a===2?'답과 해설':'답';await open();done=0;const k=1.36,W2=cw/k;ch=null;
+  for(const d of list){if(wstop)throw Error('stop');tell(++done,list.length,true);if(WO.a===1&&!d.a.length)continue;
+   const t=wnm(d),many=d.ch!==ch;ch=d.ch;
+   const h=await wput(`<section id="sol" style="width:${W2}px;padding:0;border:0;font-size:17px">${many?`<p style="margin:0 0 10px;font-weight:700;font-size:19px">${BK[ch]} ${CT[ch]}</p>`:''}<div class="wa"><b style="font-size:17px">${t}</b><div id="a" style="font-size:17px;margin:2px 0 8px;line-height:1.5">${body(d.a)}</div></div>${WO.a===2?`<div id="sx" style="font-size:15px;line-height:1.7">${solu(d).replace(/^.*?<h2>해설<\/h2>/s,'').replace(/^<div id="sx">([\s\S]*)<\/div>$/,'$1')}</div>`:''}</section>`);
+   try{await wready(h);const s=h.firstChild,sx=s.querySelector('#sx');for(const p of s.querySelectorAll('.d,#a p')){const r=p.clientWidth/p.scrollWidth;if(r<1)p.style.fontSize=Math.max(.5,r*.98)+'em'}for(const m of s.querySelectorAll('.sf')){m.style.width='auto';m.style.height='auto';m.style.margin='4px 0';m.style.maxWidth=`min(100%,${m.style.maxWidth&&m.style.maxWidth!=='none'?m.style.maxWidth:'420px'})`}
+    const it=[...s.children].filter(e=>e!==sx).concat(sx?[...sx.children]:[]),R=it.map(e=>e.getBoundingClientRect());
+    for(let i=0;i<it.length;i++){const H=R[i].height*k,sc=H>bot-top?(bot-top)/H:1,keep=i===0&&it[1]?Math.min(H+R[1].height*k,bot-top):H*sc;await room(keep);N.shot(it[i],X,k*sc*z,(cx()+(R[i].left-s.getBoundingClientRect().left)*k)*z,y*z);y+=H*sc+(i+1<it.length?Math.max(0,R[i+1].top-R[i].bottom)*k:26)}}
+   finally{h.remove()}if(done%4===0)await new Promise(r=>setTimeout(r))}}
+ await close();return pages}
+$('we').onclick=async e=>{const f=e.target.closest('button')?.dataset.f;if(!f||wbusy)return;const l=wl(),cs=WEEKS[wb].ch.filter(c=>wc.has(c));wbusy=true;wstop=false;let end='';wfoot('준비 중');
+ try{if(!window.Note)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='note.js?v=1';s.onload=ok;s.onerror=()=>{s.remove();no(Error('note'))};document.head.append(s)});
+  const pg=await wmake(l,(i,n,a)=>wfoot(`${a?'답 ':''}${i}/${n}`));wfoot('파일로 묶는 중');await new Promise(r=>setTimeout(r,30));
+  const name=`${document.title} ${WEEKS[wb].name} ${cs.length===1?CT[cs[0]]:cs.length===WEEKS[wb].ch.length?'전체':`${CT[cs[0]]} 외 ${cs.length-1}단원`}`.replace(/[\\/:*?"<>|]/g,'.'),b=f==='pdf'?Note.pdf(pg):f==='sdocx'?await Note.sdocx(name,pg):await Note.goodnotes(name,pg,pg[0].th);if(wstop)throw Error('stop');
+  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([b],{type:f==='pdf'?'application/pdf':'application/octet-stream'}));a.href=u;a.download=`${name}.${f}`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);end=`저장함, ${pg.length}쪽`}
+ catch(x){end=x.message==='stop'?'':'파일을 만들지 못함'}finally{wbusy=false;wfoot(end)}};
 
 /* 설정 */
 const rsync=()=>{$('sl').innerHTML=RND.map(([k,t,d])=>`<button role="radio" data-r="${k}" aria-checked="${k===rnd()}"><span>${t}<small>${d}</small></span></button>`).join('')};

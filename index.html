@@ -657,6 +657,32 @@ async function sheet(x,v){const N=window.Note,d=P[x],f=d.q.find(l=>l[0]==='!')?.
    pg.s.push({p,w,c:s.c,hl:s.n==='hl'});put(X,s,o,0,0,z)}
   pg.ink=await N.jpeg(cv);const th=document.createElement('canvas');th.width=300;th.height=Math.round(300*Math.min(1.42,H/GW));th.getContext('2d').drawImage(cv,0,0,300,300*H/GW);pg.th=await N.jpeg(th,.7);cv.width=0;return pg}
  finally{host.remove()}}
+/* 문제지에 넣을 필기 한 덩어리. 필기할 때와 같은 줄바꿈으로 그려 화면 밖에 두고, 획 자리를 그 덩어리 기준으로 돌려줌.
+   part q=문제, 힌트, 빈 종이 / s=해설. band=글과 획이 있는 세로 구간(쪽을 나눌 때 피함) */
+const vec=(s,o)=>{const m=o.u/1000,w=s.w*m,p=[];for(let i=0;i<s.p.length;i+=3){const r=s.p[i+2]/100;p.push([o.x+s.p[i]*m,o.y+s.p[i+1]*m,w/2*({fount:.45+.95*r,brush:.18+1.75*r**1.25,pencil:.65+.6*r}[s.n]||1),s.k||s.n==='ball'||s.n==='hl'?1/3:Math.max(.05,Math.min(1,r))])}return{p,w,c:s.c,hl:s.n==='hl'}};
+async function block(x,v,part,name){const d=P[x],f=d.q.find(l=>l[0]==='!')?.slice(1),L=(v.s?.length?v.s:v.o||[]).filter(s=>(s.a==='s')===(part==='s'));if(!L.length)return null;
+ const ord=[...L.filter(s=>s.n==='hl'),...L.filter(s=>s.n!=='hl')],hs=a=>L.some(s=>s.a===a),[tw,col,sw,u,gz=1,fw]=v.g||[innerWidth<760?17:26,+(innerWidth<760),Math.min(innerWidth,800),20];
+ const host=document.createElement('div');host.style.cssText='position:absolute;left:-9999px;top:0;width:3000px;visibility:visible;pointer-events:none';host.setAttribute('aria-hidden','true');host.inert=true;
+ host.innerHTML=part==='s'?`<section id="sol" style="width:${sw||700}px;border:0">${solu(d)}</section>`:`<div id="q" class="${col?'v':''}" style="width:${tw*u}px;font-size:${u}px;padding:0;min-height:0;${col?'justify-content:flex-start;align-items:stretch':'align-items:flex-start'}">${paper(d,f)}</div>`;
+ document.body.append(host);
+ try{const el=host.firstChild;
+  if(part!=='s'){el.classList.toggle('big',gz>1);const e=el.querySelector('.fig'),im=e?.querySelector('img');if(fw&&e){e.style.width=fw+'em';e.style.maxWidth='none'}if(im&&f)im.src=await pic(f)}
+  for(const m of host.querySelectorAll('.sf')){const w=DIM[m.dataset.f];if(w)[m.width,m.height]=w;m.style.maxWidth=sfw(m);m.src=await pic(m.dataset.f)}
+  await Promise.all([...host.querySelectorAll('img')].map(m=>m.decode().catch(()=>{})));await fonts(host);
+  for(const p of host.querySelectorAll('#sx .d')){const k=p.clientWidth/p.scrollWidth;if(k<1)p.style.fontSize=Math.max(.55,k*.98)+'em'}
+  let Q=el.getBoundingClientRect();const g=e=>{if(!e)return null;const r=e.getBoundingClientRect();return{x:r.left-Q.left,y:r.top-Q.top,w:r.width,h:r.height,b:r.bottom-Q.top}},at={};
+  const ext=(a,k)=>{let l=1e9,y=1e9,r=-1e9,b=-1e9;for(const s of L)if(a.includes(s.a)&&(s.a==='p'||at[s.a])){const o=s.a==='p'?{x:0,y:0}:at[s.a],e=geo(s);l=Math.min(l,o.x+e.x0*k);r=Math.max(r,o.x+e.x1*k);y=Math.min(y,o.y+e.y0*k);b=Math.max(b,o.y+e.y1*k)}return{l,y,r,b}};
+  let uu=u/1000,e;
+  if(part==='s'){at.s={x:0,y:0};uu=.04;e=ext('s',uu)}
+  else{const t=g(el.querySelector('#tq')),fg=g(el.querySelector('.fig'));if(el.querySelector('#tq .n'))name='';Object.assign(at,{t,f:fg,m:{x:t.x,y:t.b},b:{x:t.x,y:fg&&col?fg.b:t.b}});
+   if(hs('h')||hs('i')||hs('j')){const o=el.querySelector('#ht');if(fg&&col)el.append(o);o.innerHTML=(d.h||[]).map(hint1).join('');if(o.firstChild){const y=g(o.firstChild).y,b=ext('tfbm',uu).b;if(b>y-u*.6)o.firstChild.style.marginTop=b-y+u*1.5+'px'}[...o.children].forEach((c,i)=>at[HA[i]]=g(c));Q=el.getBoundingClientRect()}
+   e=ext('tfbmhij',uu)}
+  const fs=part==='s'?parseFloat(getComputedStyle(el.querySelector('#sx')||el).fontSize)||20:u,l=Math.max(0,-e.l),lead=name?fs*1.8:0,top=lead+Math.max(0,-e.y);let W=l+Math.max(Q.width,e.r),H=top+Math.max(Q.height,e.b),cut=0;
+  const pf=tw/25;if(hs('p')){cut=H+u*.6;H=cut+u*.6+ext('p',uu*pf).b;W=Math.max(W,l+ext('p',uu*pf).r)}
+  const S=ord.filter(s=>s.a==='p'||at[s.a]).map(s=>[s,s.a==='p'?{x:l,y:cut+u*.6,u:u*pf}:{x:l+at[s.a].x,y:top+at[s.a].y,u:uu*1000}]);
+  const band=S.map(([s,o])=>{const q=geo(s),m=o.u/1000;return[o.y+q.y0*m,o.y+q.y1*m]});for(const c of el.querySelectorAll('p>span,.katex,img,svg,h2'))for(const r of c.getClientRects())band.push([r.top-Q.top+top,r.bottom-Q.top+top]);
+  return{host,el,W,H,x:l,y:top,u:fs,S,band,cut,name}}
+ catch(x){host.remove();throw x}}
 /* 이 계정이 이 기기에 필기한 문제들, 문제 순서대로 */
 async function inked(){flush();const pre=me+':',m=new Map();try{const s=(await DB()).transaction('ink').objectStore('ink'),R=IDBKeyRange.bound(pre,pre+'\uffff'),g=q=>new Promise((ok,no)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}),[K,V]=await Promise.all([g(s.getAllKeys(R)),g(s.getAll(R))]);K.forEach((k,i)=>m.set(k,V[i]))}catch{}
  for(const k in mem)if(k.startsWith(pre))m.set(k,mem[k]);return DATA.map(d=>[d.id,m.get(pre+d.id)]).filter(([,v])=>v&&(v.s?.length||v.o?.length))}
@@ -683,7 +709,7 @@ function conf(){const e=$('pset');if(!e.firstChild)e.innerHTML='<button role="sw
  e.querySelector('[data-pw]').setAttribute('aria-checked',C.on);e.querySelector('.ex').hidden=!C.on;e.querySelector('[data-pz]').setAttribute('aria-checked',!!C.pz);e.querySelector('.plc div').innerHTML=places().map(([k,t])=>`<button data-o="lay" data-v="${k}" aria-pressed="${k===C.lay}">${pict(k)}${t}</button>`).join('')}
 $('pset').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('ex'in b.dataset){$('set').close();ask(false);return}if('pz'in b.dataset){C.pz=!C.pz;if(!C.pz)flat();keep();conf();return}if('pw'in b.dataset){C.on=!C.on;C.show=true;keep()}else{C.lay=b.dataset.v;keep()}lay();conf()};
 bar();
-return{C,on,fix,flat,sheet,lay,load,conf,flush,split,D:()=>D}})();
+return{C,on,fix,flat,inked,block,put,vec,sheet,lay,load,conf,flush,split,D:()=>D}})();
 
 /* 사이트 이동. 세 사이트가 같은 주소라 로그인도 함께 씀 */
 const nav=(on,back)=>{$('navl').hidden=!on;$('navb').setAttribute('aria-expanded',on);if(back)$('navb').focus()};
@@ -731,8 +757,8 @@ $('pk').onclick=e=>{const b=e.target.closest('button');if(!b){if(e.target===$('p
 addEventListener('popstate',()=>$('pk').open&&$('pk').close());
 
 /* ── 문제지 내보내기 ── 고른 단원의 문제를 A4 쪽에 풀 자리와 함께 놓고, 원하면 맨 뒤에 답이나 해설을 붙임.
-   n=한 쪽 문제 수, a=뒤에 붙일 것(0 없음, 1 답, 2 답과 해설), f=고를 문제, k=뺄 종류 */
-const WK=SK+'-ws',WO={n:2,a:0,f:'all',k:[],...(read(WK)||{})};let wb=w,wc=new Set(),wbusy=false,wstop=false;
+   n=한 쪽 문제 수, a=뒤에 붙일 것(0 없음, 1 답, 2 답과 해설), f=고를 문제, k=뺄 종류, i=필기 포함 */
+const WK=SK+'-ws',WO={n:2,a:0,i:1,f:'all',k:[],...(read(WK)||{})};let wb=w,wc=new Set(),wbusy=false,wstop=false,wink=new Map();
 const CT=Object.fromEntries(BOOKS.flatMap(b=>b.ch)),WF=[['all','전부',()=>true],['new','안 푼 문제',d=>S.rec[d.id]===undefined],['no','틀린 문제',d=>S.no[d.id]>0||S.rec[d.id]===0],['st','별표',d=>S.star[d.id]>0]],wkd=typeof KD==='undefined'?[]:KD;
 const wnm=d=>{const t=full(d.id),b=BK[d.ch]+' ';return t.startsWith(b)?t.slice(b.length):t};
 const wfit=d=>WF.find(([k])=>k===WO.f)[2](d)&&!WO.k.includes(d.kd),wl=()=>{const o=new Set(WEEKS[wb].ch.filter(c=>wc.has(c)));return DATA.filter(d=>o.has(d.ch)&&d.q.length&&wfit(d))};
@@ -740,29 +766,43 @@ const wchip=(k,l,v)=>`<div class="wc" role="group">${l.map(([a,t])=>`<button dat
 function wdraw(){const cs=WEEKS[wb].ch,all=cs.every(c=>wc.has(c)),y=$('wb2').querySelector('.wch')?.scrollTop||0;
  $('wb2').innerHTML=(WEEKS.length>1?`<section><h3>책</h3>${wchip('wb',WEEKS.map((x,i)=>[i,x.name]),wb)}</section>`:'')+
  `<section><div class="wh"><h3>단원</h3><button data-wa>${all?'전체 해제':'전체 선택'}</button></div><div class="sg wch">${cs.map(c=>`<button role="checkbox" data-ch="${c}" aria-checked="${wc.has(c)}"><span>${BOOKS.length>1&&new Set(cs.map(x=>BK[x])).size>1?BK[c]+' ':''}${CT[c]}</span><em>${DATA.filter(d=>d.ch===c&&d.q.length&&wfit(d)).length}</em></button>`).join('')}</div></section>`+
- `<section><h3>문제</h3>${wchip('wf',WF,WO.f)}${wkd.length?wchip('wk',wkd,WO.k):''}</section><section><h3>한 쪽에</h3>${wchip('wn',[[1,'1문제'],[2,'2문제'],[4,'4문제']],WO.n)}</section><section><h3>맨 뒤에 붙이기</h3>${wchip('wq',[[0,'없음'],[1,'답'],[2,'답과 해설']],WO.a)}</section>`;
+ `<section><h3>문제</h3>${wchip('wf',WF,WO.f)}${wkd.length?wchip('wk',wkd,WO.k):''}</section><section><h3>한 쪽에</h3>${wchip('wn',[[1,'1문제'],[2,'2문제'],[4,'4문제']],WO.n)}</section><section><h3>맨 뒤에 붙이기</h3>${wchip('wq',[[0,'없음'],[1,'답'],[2,'답과 해설']],WO.a)}</section>`+(k=>k?`<section><h3>필기</h3><div class="sg"><button role="switch" data-wi aria-checked="${!!WO.i}"><span>필기 포함하기<small>${k}문제에 필기 있음</small></span></button></div></section>`:'')(wl().filter(d=>wink.has(d.id)).length);
  const q=$('wb2').querySelector('.wch');q.scrollTop=y;wfoot()}
 function wfoot(t){const n=wl().length;$('wm').textContent=t||(n?`${n}문제`+(/; wv\)/.test(navigator.userAgent)?', 앱에서는 저장 안 될 수 있음':''):wc.size?'해당하는 문제 없음':'단원을 고르기');for(const b of $('we').children)b.disabled=wbusy||!n;$('wb2').inert=wbusy}
-$('wso').onclick=()=>{$('set').close();wb=w;if(!WEEKS[wb].ch.some(c=>wc.has(c)))wc.clear();wdraw();$('ws').showModal();$('ws').scrollTop=0};
+$('wso').onclick=()=>{$('set').close();wb=w;if(!WEEKS[wb].ch.some(c=>wc.has(c)))wc.clear();wdraw();$('ws').showModal();$('ws').scrollTop=0;pen.inked().then(l=>{wink=new Map(l);if(wink.size&&!wbusy)wdraw()})};
 $('wsx').onclick=()=>{wstop=true;$('ws').close()};$('ws').addEventListener('close',()=>{wstop=true});$('ws').onclick=e=>{if(e.target===$('ws')&&!wbusy)$('ws').close()};$('ws').addEventListener('cancel',e=>wbusy&&e.preventDefault());
 $('wb2').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.wb)wb=+d.wb;else if('wa'in d){const cs=WEEKS[wb].ch,on=!cs.every(c=>wc.has(c));for(const c of cs)on?wc.add(c):wc.delete(c)}else if(d.ch)wc.has(d.ch)?wc.delete(d.ch):wc.add(d.ch);
- else if(d.wf)WO.f=d.wf;else if(d.wk){const k=WO.k.includes(d.wk)?WO.k.filter(x=>x!==d.wk):[...WO.k,d.wk];if(k.length<wkd.length)WO.k=k}else if(d.wn)WO.n=+d.wn;else if(d.wq)WO.a=+d.wq;ls(WK,JSON.stringify(WO));
- const key=[...b.attributes].find(a=>a.name.startsWith('data-'));wdraw();$('wb2').querySelector(`[${key.name}="${key.value}"]`)?.focus({preventScroll:true})};
+ else if(d.wf)WO.f=d.wf;else if(d.wk){const k=WO.k.includes(d.wk)?WO.k.filter(x=>x!==d.wk):[...WO.k,d.wk];if(k.length<wkd.length)WO.k=k}else if(d.wn)WO.n=+d.wn;else if(d.wq)WO.a=+d.wq;else if('wi'in d)WO.i=+!WO.i;ls(WK,JSON.stringify(WO));
+ const key=[...b.attributes].find(a=>a.name.startsWith('data-'));wdraw();$('wb2').querySelector(key.name==='data-wi'?'[data-wi]':`[${key.name}="${key.value}"]`)?.focus({preventScroll:true})};
 /* 화면 밖에 내용을 놓고 그림까지 불러옴 */
 async function wput(html){const h=document.createElement('div');h.style.cssText='position:absolute;left:-9999px;top:0;width:3000px;pointer-events:none';h.setAttribute('aria-hidden','true');h.inert=true;h.innerHTML=html;document.body.append(h);
  for(const m of h.querySelectorAll('.sf')){const z=DIM[m.dataset.f];if(z)[m.width,m.height]=z;m.style.maxWidth=sfw(m)||'';m.src=await pic(m.dataset.f)}return h}
 const wready=async h=>{await Promise.all([...h.querySelectorAll('img')].map(m=>m.decode().catch(()=>{})));await fonts(h)};
 const A4=[1440,2036],WM=78;
-async function wmake(list,tell){const N=Note,z=1.5,[PW,PH]=A4,pages=[];let cv=null,X,head='',col=0,y=0,cols=1,cw=0;const top=150,bot=PH-90;
- const close=async()=>{if(!cv)return;const p={w:PW,h:PH,jw:cv.width,jh:cv.height,jpg:await N.jpeg(cv,.88),s:[]};if(!pages.length){const t=document.createElement('canvas');t.width=300;t.height=424;t.getContext('2d').drawImage(cv,0,0,300,424);p.th=await N.jpeg(t,.7)}pages.push(p);cv.width=0;cv=null};
+async function wmake(list,tell){const N=Note,z=1.5,[PW,PH]=A4,pages=[];let cv=null,X,ink=[],head='',col=0,y=0,cols=1,cw=0;const top=150,bot=PH-90;
+ const close=async()=>{if(!cv)return;const p={w:PW,h:PH,jw:cv.width,jh:cv.height,jpg:await N.jpeg(cv,.88),s:[]};if(!pages.length){const t=document.createElement('canvas');t.width=300;t.height=424;t.getContext('2d').drawImage(cv,0,0,300,424);p.th=await N.jpeg(t,.7)}if(ink.length){p.s=ink.map(([s,o])=>pen.vec(s,o));for(const [s,o] of ink)pen.put(X,s,o,0,0,z);p.ink=await N.jpeg(cv,.88);ink=[]}pages.push(p);cv.width=0;cv=null};
  const open=async()=>{await close();await document.fonts?.load('600 24px Pretendard',head+'0123456789').catch(()=>{});cv=document.createElement('canvas');cv.width=PW*z;cv.height=PH*z;X=cv.getContext('2d');X.fillStyle='#fff';X.fillRect(0,0,cv.width,cv.height);X.fillStyle='#777';X.textBaseline='alphabetic';X.font=`600 ${24*z}px Pretendard,"Noto Sans KR",sans-serif`;X.fillText(head,WM*z,84*z);const t=String(pages.length+1);X.fillText(t,(PW-WM)*z-X.measureText(t).width,84*z);X.fillStyle='#ddd';X.fillRect(WM*z,106*z,(PW-2*WM)*z,1.5*z);
   if(cols>1)X.fillRect(PW/2*z,130*z,1.5*z,(PH-190)*z);col=0;y=top};
  const setCols=n=>{cols=n;cw=(PW-2*WM-(n-1)*64)/n};const cx=()=>WM+col*(cw+64);
  const room=async h=>{if(y+h>bot+1&&y>top){if(++col>=cols)await open();else y=top}};
+ /* 필기 한 덩어리를 k배로 놓음. 한 쪽보다 길면 글이나 획이 없는 곳에서 나눠 이어 붙임 */
+ const lay=async(b,k,step,gap)=>{try{const H=b.H*k,full=bot-top,need=H>full?full:Math.min(full,Math.max(step,Math.ceil((H+gap)/(step||1))*(step||1)));let a=0;
+  for(;;){let to=H;if(H-a>full+1){to=a+full;for(let c=to-4;c>a+full*.55;c-=6)if(!b.band.some(([p,q])=>p*k<c+2&&q*k>c-2)){to=c;break}}
+   if(a)y=bot;await room(a?Math.min(full,to-a+gap):need);const x0=cx(),yy=y-a;X.save();X.beginPath();X.rect((x0-WM)*z,(y-(a?0:30))*z,(cw+2*WM)*z,(to-a+(a?0:30))*z);X.clip();
+   if(!a&&b.name){X.fillStyle='#000';X.font=`700 ${b.u*k*z}px Pretendard,"Noto Sans KR",sans-serif`;X.fillText(b.name,x0*z,(y+b.u*k*1.05)*z)}
+   if(b.cut){X.fillStyle='#ddd';X.fillRect(x0*z,(yy+b.cut*k)*z,cw*z,1.5*z)}
+   N.shot(b.el,X,k*z,(x0+b.x*k)*z,(yy+b.y*k)*z);X.restore();
+   for(const [s,o] of b.S){const g=pen.vec(s,o).p,c=(Math.min(...g.map(p=>p[1]))+Math.max(...g.map(p=>p[1])))/2*k;if((c>=a||!a)&&(c<to||to===H))ink.push([s,{x:x0+o.x*k,y:yy+o.y*k,u:o.u*k}])}
+   if(to===H){y+=a||H>full?to-a+gap:need;break}a=to}}finally{b.host.remove()}};
+ const inkd=d=>WO.i?wink.get(d.id):null;
  /* 문제. 칸 높이는 한 쪽 문제 수대로, 긴 문제는 풀 자리가 남게 더 줌 */
- let ch=null,done=0;setCols(WO.n===4?2:1);const rows=WO.n===1?1:2,slot=(bot-top)/rows,fs=WO.n===4?27:32,u=20,k0=fs/u;
+ let ch=null,done=0;setCols(WO.n===4?2:1);const rows=WO.n===1?1:2,slot=(bot-top)/rows,u=20;let fs=WO.n===4?27:32;
+ /* 글자 크기는 모든 문제가 같게. 넓게 쓴 필기가 있으면 그것까지 들어가는 크기로 다 같이 줄임 */
+ {const m=fs*.65;let done=0;const l=list.filter(inkd);for(const d of l){if(wstop)throw Error('stop');tell(++done,l.length,0,'필기 ');const b=await pen.block(d.id,inkd(d),'q',wnm(d));if(b){fs=Math.max(m,Math.min(fs,cw*b.u/b.W));b.host.remove()}}}
+ const k0=fs/u;
  for(const d of list){if(wstop)throw Error('stop');tell(++done,list.length);if(d.ch!==ch){ch=d.ch;head=`${BK[ch]} ${CT[ch]}`;await open()}
+  {const v=inkd(d),b=v&&await pen.block(d.id,v,'q',wnm(d));if(b){await lay(b,Math.min(fs/b.u,cw/b.W),slot,40);if(y<bot-5&&WO.n>1){X.fillStyle='#e4e4e4';X.fillRect(cx()*z,(y-22)*z,cw*z,1.5*z)}await new Promise(r=>setTimeout(r));continue}}
   const f=d.q.find(l=>l[0]==='!')?.slice(1),wide=f&&DIM[f]&&DIM[f][0]>720&&DIM[f][0]>DIM[f][1]*1.35,v=cols>1||wide,h=await wput(`<div id="q" class="${v?'v':''}" style="width:${cw/k0}px;font-size:${u}px;padding:0;min-height:0;${v?'justify-content:flex-start;align-items:stretch':'align-items:flex-start'}">${paper(d,f)}</div>`);
   try{const q=h.firstChild,tq=q.querySelector('#tq'),im=q.querySelector('.fig img'),fg=q.querySelector('.fig');if(!tq.querySelector('.n'))tq.insertAdjacentHTML('afterbegin',`<p class="n">${wnm(d)}</p>`);
    if(im&&f){im.src=await pic(f);if(fg.style.getPropertyValue('--w'))fg.style.width='min(100%,calc(var(--w)*1em))'}await wready(h);
@@ -771,9 +811,10 @@ async function wmake(list,tell){const N=Note,z=1.5,[PW,PH]=A4,pages=[];let cv=nu
    if(y<bot-5&&(WO.n>1)){X.fillStyle='#e4e4e4';X.fillRect(cx()*z,(y-22)*z,cw*z,1.5*z)}}
   finally{h.remove()}await new Promise(r=>setTimeout(r))}
  /* 답과 해설은 두 단. 문단마다 이어 붙여 쪽을 넘김 */
- if(WO.a){await close();setCols(2);head=WO.a===2?'답과 해설':'답';await open();done=0;const k=1.36,W2=cw/k;ch=null;
+ if(WO.a){await close();setCols(WO.a===2&&list.some(d=>{const v=inkd(d);return v&&(v.s?.length?v.s:v.o||[]).some(s=>s.a==='s')})?1:2);head=WO.a===2?'답과 해설':'답';await open();done=0;const k=1.36,W2=cw/k;ch=null;
   for(const d of list){if(wstop)throw Error('stop');tell(++done,list.length,true);if(WO.a===1&&!d.a.length)continue;
    const t=wnm(d),many=d.ch!==ch;ch=d.ch;
+   if(WO.a===2){const v=inkd(d),b=v&&await pen.block(d.id,v,'s',many?`${BK[ch]} ${CT[ch]} ${t}`:t);if(b){await lay(b,Math.min(15*k/b.u,cw/b.W),0,40);continue}}
    const h=await wput(`<section id="sol" style="width:${W2}px;padding:0;border:0;font-size:17px">${many?`<p style="margin:0 0 10px;font-weight:700;font-size:19px">${BK[ch]} ${CT[ch]}</p>`:''}<div class="wa"><b style="font-size:17px">${t}</b><div id="a" style="font-size:17px;margin:2px 0 8px;line-height:1.5">${body(d.a)}</div></div>${WO.a===2?`<div id="sx" style="font-size:15px;line-height:1.7">${solu(d).replace(/^.*?<h2>해설<\/h2>/s,'').replace(/^<div id="sx">([\s\S]*)<\/div>$/,'$1')}</div>`:''}</section>`);
    try{await wready(h);const s=h.firstChild,sx=s.querySelector('#sx');for(const p of s.querySelectorAll('.d,#a p')){const r=p.clientWidth/p.scrollWidth;if(r<1)p.style.fontSize=Math.max(.5,r*.98)+'em'}for(const m of s.querySelectorAll('.sf')){m.style.width='auto';m.style.height='auto';m.style.margin='4px 0';m.style.maxWidth=`min(100%,${m.style.maxWidth&&m.style.maxWidth!=='none'?m.style.maxWidth:'420px'})`}
     const it=[...s.children].filter(e=>e!==sx).concat(sx?[...sx.children]:[]),R=it.map(e=>e.getBoundingClientRect());
@@ -782,8 +823,8 @@ async function wmake(list,tell){const N=Note,z=1.5,[PW,PH]=A4,pages=[];let cv=nu
  await close();return pages}
 $('we').onclick=async e=>{const f=e.target.closest('button')?.dataset.f;if(!f||wbusy)return;const l=wl(),cs=WEEKS[wb].ch.filter(c=>wc.has(c));wbusy=true;wstop=false;let end='';wfoot('준비 중');
  try{if(!window.Note)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='note.js?v=1';s.onload=ok;s.onerror=()=>{s.remove();no(Error('note'))};document.head.append(s)});
-  const pg=await wmake(l,(i,n,a)=>wfoot(`${a?'답 ':''}${i}/${n}`));wfoot('파일로 묶는 중');await new Promise(r=>setTimeout(r,30));
-  const name=`${document.title} ${WEEKS[wb].name} ${cs.length===1?CT[cs[0]]:cs.length===WEEKS[wb].ch.length?'전체':`${CT[cs[0]]} 외 ${cs.length-1}단원`}`.replace(/[\\/:*?"<>|]/g,'.'),b=f==='pdf'?Note.pdf(pg):f==='sdocx'?await Note.sdocx(name,pg):await Note.goodnotes(name,pg,pg[0].th);if(wstop)throw Error('stop');
+  const pg=await wmake(l,(i,n,a,t)=>wfoot(`${t||(a?'답 ':'')}${i}/${n}`));wfoot('파일로 묶는 중');await new Promise(r=>setTimeout(r,30));
+  const name=`${document.title} ${WEEKS[wb].name} ${cs.length===1?CT[cs[0]]:cs.length===WEEKS[wb].ch.length?'전체':`${CT[cs[0]]} 외 ${cs.length-1}단원`}`.replace(/[\\/:*?"<>|]/g,'.'),b=f==='pdf'?Note.pdf(pg.map(p=>p.ink?{...p,jpg:p.ink}:p)):f==='sdocx'?await Note.sdocx(name,pg):await Note.goodnotes(name,pg,pg[0].th);if(wstop)throw Error('stop');
   const a=document.createElement('a'),u=URL.createObjectURL(new Blob([b],{type:f==='pdf'?'application/pdf':'application/octet-stream'}));a.href=u;a.download=`${name}.${f}`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);end=`저장함, ${pg.length}쪽`}
  catch(x){end=x.message==='stop'?'':'파일을 만들지 못함'}finally{wbusy=false;wfoot(end)}};
 

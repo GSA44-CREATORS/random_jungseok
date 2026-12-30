@@ -114,3 +114,17 @@ do $$ declare f text; begin
   foreach f in array array['gc_join_ask(text,text)','gc_joins(text)','gc_join_set(text,uuid,boolean)','gc_view_open(text,uuid)','gc_person(text,uuid)','gc_keys(text)','gc_over(text)'] loop
     execute 'revoke all on function ' || f || ' from public'; execute 'grant execute on function ' || f || ' to anon, authenticated';
   end loop; end $$;
+
+-- 관리자: only_names 가 있는 앱의 허용 계정 보기와 바꾸기
+create or replace function gc_allow(p_admin text, p_app text, p_uid uuid default null, p_on boolean default null) returns json language plpgsql security definer set search_path to 'public' as $$
+declare n text;
+begin
+  if gc_is_admin(p_admin) is not true then return null; end if;
+  if p_uid is not null and p_on is not null then
+    select name into n from gc_user where id = p_uid;
+    if n is not null then
+      update gc_app set only_names = array_remove(only_names, n) || case when p_on then array[n] else '{}'::text[] end where app = p_app and only_names is not null;
+    end if;
+  end if;
+  return (select coalesce(json_agg(u.id), '[]'::json) from gc_user u join gc_app a on a.app = p_app where u.name = any(a.only_names));
+end $$;

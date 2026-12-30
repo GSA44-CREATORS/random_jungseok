@@ -62,8 +62,10 @@ begin
 end $$;
 
 -- 읽기 토큰은 여기서만 통함. gc_save, gc_mark, gc_ping은 gc_uid만 보므로 거절됨
+-- only_names 가 있는 앱은 그 아이디만 열 수 있음 (bio)
+alter table gc_app add column if not exists only_names text[];
 create or replace function gc_open(p_token text, p_app text) returns json language plpgsql security definer set search_path to 'public', 'extensions' as $$
-declare u uuid := gc_uid(p_token);
+declare u uuid := gc_uid(p_token); n text;
 begin
   if u is null then
     select uid into u from gc_view where token_hash = encode(digest(coalesce(p_token, ''), 'sha256'), 'hex') and expires_at > now();
@@ -71,7 +73,10 @@ begin
   else
     update gc_user set last_at = now() where id = u;
   end if;
-  return (select json_build_object('k', a.k, 'name', (select name from gc_user where id = u), 'data', d.data, 'rev', coalesce(d.rev, 0))
+  select name into n from gc_user where id = u;
+  if exists (select 1 from gc_app where app = p_app and only_names is not null and not (n = any(only_names))) then return json_build_object('no', true); end if;
+  return (select json_build_object('k', a.k, 'name', n, 'data', d.data, 'rev', coalesce(d.rev, 0),
+            'bio', exists (select 1 from gc_app where app = 'bio' and n = any(only_names)))
           from gc_app a left join gc_data d on d.app = a.app and d.uid = u where a.app = p_app);
 end $$;
 

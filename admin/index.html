@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
-:root{color-scheme:light;--s0:#257de0;--s1:#f47230;--s2:#00b894}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+:root{color-scheme:light;--s0:#257de0;--s1:#f47230;--s2:#00b894;--s3:#8b5cf6}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:#fff;color:#000;font:500 17px/1.5 Pretendard,"Noto Sans KR",sans-serif;word-break:keep-all}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}:focus-visible{outline:2px solid #000;outline-offset:3px}
 #login{min-height:100dvh;display:grid;place-content:center;padding:24px clamp(20px,5vw,96px)}
@@ -57,7 +57,7 @@ const esc=x=>String(x).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`),num=n=>Numb
 const none='<div class="none">아직 기록 없음</div>',pct=(a,n)=>n?Math.round(a/n*100)+'%':'';
 const dur=s=>s<60?`${Math.round(s)}초`:s<3600?`${s/60|0}분${s<600&&s%60?` ${Math.round(s%60)}초`:''}`:`${s/3600|0}시간 ${s%3600/60|0}분`;
 /* 사이트마다 색이 정해져 있음 */
-const APPS=[['jungseok','실력정석','/random_math/'],['physics','일반물리학','/random_physics/'],['math','수학 시험 연습','/random_jungseok/']],SC=['var(--s0)','var(--s1)','var(--s2)'],AN=Object.fromEntries(APPS.map(a=>[a[0],a[1]]));
+const APPS=[['jungseok','실력정석','/random_math/'],['physics','일반물리학','/random_physics/'],['math','수학 시험 연습','/random_jungseok/'],['bio','생명과학','/random_bio/']],SC=['var(--s0)','var(--s1)','var(--s2)','var(--s3)'],AN=Object.fromEntries(APPS.map(a=>[a[0],a[1]]));
 
 /* 문제 이름과 단원. 암호화된 문제 파일을 열쇠로 풀어 목록만 씀 */
 const EX={p10:6,p11:4,p12:7},KN={e:'필수 예제',y:'유제',x:'연습문제'},BOOK={};
@@ -65,7 +65,7 @@ const chOf=(a,id)=>a==='jungseok'?id.match(/^[a-z]?\d+/)?.[0]:a==='physics'?id.s
 const nameOf=(a,id)=>{const B=BOOK[a],c=chOf(a,id),b=B?.bk[c]||'';if(a==='jungseok'){const m=id.match(/^[a-z]?(\d+)([beyx])-(\d+)$/);if(!m)return id;return `${b} `+(m[2]==='b'?`보기 ${m[1]}.${m[3]/100|0}-${m[3]%100}`:`${KN[m[2]]} ${m[1]}-${m[3]}`)}
  if(a==='physics'){const [k,n]=id.split('-'),q=k.replace(/\D/g,'');return k[0]!=='p'?`${b} ${id}`:k.endsWith('e')?`${b} 예제 ${q}-${n}`:`${b} ${+n<=EX[k]?'유제':'연습문제'} ${q}-${n}`}
  return `${b} ${id.replace(/^\D+/,'')}`.trim()};
-let KP;const books=()=>KP||=(async()=>{const ks=await adm('gc_keys');await Promise.all(APPS.map(async([a,,u])=>{const r=await fetch(u+'problems.enc',{cache:'no-cache'}),b=await r.arrayBuffer(),k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(ks[a]),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+let KP;const books=()=>KP||=(async()=>{const ks=await adm('gc_keys');await Promise.allSettled(APPS.map(async([a,,u])=>{const r=await fetch(u+'problems.enc',{cache:'no-cache'}),b=await r.arrayBuffer(),k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(ks[a]),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
   const o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)))),B={bk:{},ti:{},ch:[],n:{},has:new Set()};
   for(const x of o.books)for(const [c,n] of x.ch){B.bk[c]=x.name;B.ti[c]=n;B.ch.push(c)}for(const m of('\n'+o.text).matchAll(/\n#(\S+)/g)){B.has.add(m[1]);const c=chOf(a,m[1]);B.n[c]=(B.n[c]||0)+1}BOOK[a]=B}))})().catch(e=>{KP=null;if(e.message==='gone')throw e});
 
@@ -101,7 +101,7 @@ const range=(today,n)=>Array.from({length:n},(_,i)=>new Date(Date.parse(today)-(
 let N=14,G=null,prev='',site='jungseok',tab='g',heatA='all';
 function over(){const d=G;if(!d)return;const D=range(d.today,N),x=D.map(md),in_=new Set(D),at=(l,k,f)=>D.map(q=>sum(l.filter(r=>r.d===q&&(!k||r.app===k)),f)),T=d.ans.filter(r=>r.d===d.today),tk=sum(T,r=>r.ok),tn=tk+sum(T,r=>r.no);
  CH=[];const okv=at(d.ans,'',r=>r.ok),nov=at(d.ans,'',r=>r.no);
- const P=new Map();for(const r of d.people){const p=P.get(r.id)||P.set(r.id,{id:r.id,name:r.name,n:0,ok:0,m:[0,0,0]}).get(r.id);p.n+=r.n;p.ok+=r.ok;p.m[APPS.findIndex(a=>a[0]===r.app)]+=+r.min}
+ const P=new Map();for(const r of d.people){const p=P.get(r.id)||P.set(r.id,{id:r.id,name:r.name,n:0,ok:0,m:APPS.map(()=>0)}).get(r.id);p.n+=r.n;p.ok+=r.ok;p.m[APPS.findIndex(a=>a[0]===r.app)]+=+r.min}
  const pn=[...P.values()].filter(p=>p.n).sort((a,b)=>b.n-a.n).slice(0,15),pm=[...P.values()].map(p=>({...p,s:p.m[0]+p.m[1]+p.m[2]})).filter(p=>p.s).sort((a,b)=>b.s-a.s).slice(0,15),who=p=>`<button data-u="${p.id}">${esc(p.name)}</button>`;
  const Q=d.probs.filter(q=>q.app===site),ch={};for(const q of Q){const c=chOf(site,q.p);ch[c]||=[0,0];ch[c][0]+=q.ok;ch[c][1]+=q.no}const B=BOOK[site],cs=(B?B.ch:Object.keys(ch)).filter(c=>ch[c]);
  const bad=Q.filter(q=>q.no).sort((a,b)=>b.no-a.no||a.ok-b.ok).slice(0,10),bm=Math.max(1,...bad.map(q=>q.ok+q.no));

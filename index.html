@@ -690,7 +690,7 @@ let IL=[],es='',busy=false;
 const pick2=()=>es==='1'?IL.filter(([x])=>x===now()):es==='w'?(s=>IL.filter(([x])=>s.has(x)))(new Set(pool(WEEKS[w]))):IL;
 function draw2(){const n=k=>{const o=es;es=k;const r=pick2().length;es=o;return r},l=[...($('play').hidden?[]:[['1','이 문제',n('1')]]),['w',WEEKS[w].name,n('w')],['a','전부',n('a')]];if(!l.find(([k,,c])=>k===es&&c))es=l.find(([,,c])=>c)?.[0]||'';
  $('es').innerHTML=l.map(([k,t,c])=>`<button data-s="${k}" aria-pressed="${k===es}"${c&&!busy?'':' disabled'}>${t}${k==='1'?'':` ${c}문제`}</button>`).join('');for(const b of $('ef').children)b.disabled=busy||!es}
-async function ask(one){es=one?'1':'w';IL=await inked();draw2();$('em').textContent=/; wv\)/.test(navigator.userAgent)?'앱에서는 저장 안 될 수 있음. 브라우저로 열기':IL.length?'':'이 기기에 쓴 필기 없음';$('exp').showModal()}
+async function ask(one){es=one?'1':'w';IL=await inked();draw2();$('em').textContent=/; wv\)(?!.*RandomApp)/.test(navigator.userAgent)?'앱에서는 저장 안 될 수 있음. 브라우저로 열기':IL.length?'':'이 기기에 쓴 필기 없음';$('exp').showModal()}
 $('es').onclick=e=>{const k=e.target.closest('button')?.dataset.s;if(k){es=k;draw2()}};
 $('exp').onclick=e=>{if(e.target===$('exp')&&!busy)$('exp').close()};$('exp').addEventListener('cancel',e=>busy&&e.preventDefault());
 $('ef').onclick=async e=>{const f=e.target.closest('button')?.dataset.f;if(!f||busy)return;const l=pick2(),site=document.title,m=$('em');busy=true;draw2();
@@ -768,7 +768,7 @@ function wdraw(){const cs=WEEKS[wb].ch,all=cs.every(c=>wc.has(c)),y=$('wb2').que
  `<section><div class="wh"><h3>단원</h3><button data-wa>${all?'전체 해제':'전체 선택'}</button></div><div class="sg wch">${cs.map(c=>`<button role="checkbox" data-ch="${c}" aria-checked="${wc.has(c)}"><span>${BOOKS.length>1&&new Set(cs.map(x=>BK[x])).size>1?BK[c]+' ':''}${CT[c]}</span><em>${DATA.filter(d=>d.ch===c&&d.q.length&&wfit(d)).length}</em></button>`).join('')}</div></section>`+
  `<section><h3>문제</h3>${wchip('wf',WF,WO.f)}${wkd.length?wchip('wk',wkd,WO.k):''}</section><section><h3>한 쪽에</h3>${wchip('wn',[[1,'1문제'],[2,'2문제'],[4,'4문제']],WO.n)}</section><section><h3>맨 뒤에 붙이기</h3>${wchip('wq',[[0,'없음'],[1,'답'],[2,'답과 해설']],WO.a)}</section>`+(k=>k?`<section><h3>필기</h3><div class="sg"><button role="switch" data-wi aria-checked="${!!WO.i}"><span>필기 포함하기<small>${k}문제에 필기 있음</small></span></button></div></section>`:'')(wl().filter(d=>wink.has(d.id)).length);
  const q=$('wb2').querySelector('.wch');q.scrollTop=y;wfoot()}
-function wfoot(t){const n=wl().length;$('wm').textContent=t||(n?`${n}문제`+(/; wv\)/.test(navigator.userAgent)?', 앱에서는 저장 안 될 수 있음':''):wc.size?'해당하는 문제 없음':'단원을 고르기');for(const b of $('we').children)b.disabled=wbusy||!n;$('wb2').inert=wbusy}
+function wfoot(t){const n=wl().length;$('wm').textContent=t||(n?`${n}문제`+(/; wv\)(?!.*RandomApp)/.test(navigator.userAgent)?', 앱에서는 저장 안 될 수 있음':''):wc.size?'해당하는 문제 없음':'단원을 고르기');for(const b of $('we').children)b.disabled=wbusy||!n;$('wb2').inert=wbusy}
 $('wso').onclick=()=>{$('set').close();wb=w;if(!WEEKS[wb].ch.some(c=>wc.has(c)))wc.clear();wdraw();$('ws').showModal();$('ws').scrollTop=0;pen.inked().then(l=>{wink=new Map(l);if(wink.size&&!wbusy)wdraw()})};
 $('wsx').onclick=()=>{wstop=true;$('ws').close()};$('ws').addEventListener('close',()=>{wstop=true});$('ws').onclick=e=>{if(e.target===$('ws')&&!wbusy)$('ws').close()};$('ws').addEventListener('cancel',e=>wbusy&&e.preventDefault());
 $('wb2').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;

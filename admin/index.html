@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
-:root{color-scheme:light;--s0:#257de0;--s1:#f47230;--s2:#00b894;--s3:#8b5cf6}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+:root{color-scheme:light;--s0:#257de0;--s1:#f47230;--s2:#00b894;--s3:#8b5cf6;--s4:#d9368b}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:#fff;color:#000;font:500 17px/1.5 Pretendard,"Noto Sans KR",sans-serif;word-break:keep-all}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}:focus-visible{outline:2px solid #000;outline-offset:3px}
 #login{min-height:100dvh;display:grid;place-content:center;padding:24px clamp(20px,5vw,96px)}
@@ -58,13 +58,14 @@ const esc=x=>String(x).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`),num=n=>Numb
 const none='<div class="none">아직 기록 없음</div>',pct=(a,n)=>n?Math.round(a/n*100)+'%':'';
 const dur=s=>s<60?`${Math.round(s)}초`:s<3600?`${s/60|0}분${s<600&&s%60?` ${Math.round(s%60)}초`:''}`:`${s/3600|0}시간 ${s%3600/60|0}분`;
 /* 사이트마다 색이 정해져 있음 */
-const APPS=[['jungseok','실력정석','/random_math/'],['physics','일반물리학','/random_physics/'],['math','수학 시험 연습','/random_jungseok/'],['bio','생명과학','/random_bio/']],SC=['var(--s0)','var(--s1)','var(--s2)','var(--s3)'],AN=Object.fromEntries(APPS.map(a=>[a[0],a[1]]));
+const APPS=[['jungseok','실력정석','/random_math/'],['physics','일반물리학','/random_physics/'],['math','수학 시험 연습','/random_jungseok/'],['bio','생명과학','/random_bio/'],['chem','화학','/random_jungseok/chem/']],SC=['var(--s0)','var(--s1)','var(--s2)','var(--s3)','var(--s4)'],AN=Object.fromEntries(APPS.map(a=>[a[0],a[1]]));
 
 /* 문제 이름과 단원. 암호화된 문제 파일을 열쇠로 풀어 목록만 씀 */
 const EX={p10:6,p11:4,p12:7},KN={e:'필수 예제',y:'유제',x:'연습문제'},BOOK={};
 const chOf=(a,id)=>a==='jungseok'?id.match(/^[a-z]?\d+/)?.[0]:a==='physics'?id.split('-')[0].replace(/e$/,''):id.split('-')[0];
 const nameOf=(a,id)=>{const B=BOOK[a],c=chOf(a,id),b=B?.bk[c]||'';if(a==='jungseok'){const m=id.match(/^[a-z]?(\d+)([beyx])-(\d+)$/);if(!m)return id;return `${b} `+(m[2]==='b'?`보기 ${m[1]}.${m[3]/100|0}-${m[3]%100}`:`${KN[m[2]]} ${m[1]}-${m[3]}`)}
  if(a==='physics'){const [k,n]=id.split('-'),q=k.replace(/\D/g,'');return k[0]!=='p'?`${b} ${id}`:k.endsWith('e')?`${b} 예제 ${q}-${n}`:`${b} ${+n<=EX[k]?'유제':'연습문제'} ${q}-${n}`}
+ if(a==='chem'&&/[a-d]$/.test(c))return `${B?.ti[c]||c} ${id.split('-')[1]}번`;
  return `${b} ${id.replace(/^\D+/,'')}`.trim()};
 let KP;const books=()=>KP||=(async()=>{const ks=await adm('gc_keys');await Promise.allSettled(APPS.map(async([a,,u])=>{const r=await fetch(u+'problems.enc',{cache:'no-cache'}),b=await r.arrayBuffer(),k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(ks[a]),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
   const o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)))),B={bk:{},ti:{},ch:[],n:{},has:new Set()};
@@ -103,7 +104,7 @@ let N=14,G=null,prev='',site='jungseok',tab='g',heatA='all';
 function over(){const d=G;if(!d)return;const D=range(d.today,N),x=D.map(md),in_=new Set(D),at=(l,k,f)=>D.map(q=>sum(l.filter(r=>r.d===q&&(!k||r.app===k)),f)),T=d.ans.filter(r=>r.d===d.today),tk=sum(T,r=>r.ok),tn=tk+sum(T,r=>r.no);
  CH=[];const okv=at(d.ans,'',r=>r.ok),nov=at(d.ans,'',r=>r.no);
  const P=new Map();for(const r of d.people){const p=P.get(r.id)||P.set(r.id,{id:r.id,name:r.name,n:0,ok:0,m:APPS.map(()=>0)}).get(r.id);p.n+=r.n;p.ok+=r.ok;p.m[APPS.findIndex(a=>a[0]===r.app)]+=+r.min}
- const pn=[...P.values()].filter(p=>p.n).sort((a,b)=>b.n-a.n).slice(0,15),pm=[...P.values()].map(p=>({...p,s:p.m[0]+p.m[1]+p.m[2]})).filter(p=>p.s).sort((a,b)=>b.s-a.s).slice(0,15),who=p=>`<button data-u="${p.id}">${esc(p.name)}</button>`;
+ const pn=[...P.values()].filter(p=>p.n).sort((a,b)=>b.n-a.n).slice(0,15),pm=[...P.values()].map(p=>({...p,s:sum(p.m,x=>x)})).filter(p=>p.s).sort((a,b)=>b.s-a.s).slice(0,15),who=p=>`<button data-u="${p.id}">${esc(p.name)}</button>`;
  const Q=d.probs.filter(q=>q.app===site),ch={};for(const q of Q){const c=chOf(site,q.p);ch[c]||=[0,0];ch[c][0]+=q.ok;ch[c][1]+=q.no}const B=BOOK[site],cs=(B?B.ch:Object.keys(ch)).filter(c=>ch[c]);
  const bad=Q.filter(q=>q.no).sort((a,b)=>b.no-a.no||a.ok-b.ok).slice(0,10),bm=Math.max(1,...bad.map(q=>q.ok+q.no));
  const H={};let hm=0;for(const r of d.heat)if(heatA==='all'||r.app===heatA){const k=r.w+'-'+r.h;H[k]=(H[k]||0)+ +r.min;hm=Math.max(hm,H[k])}
@@ -128,10 +129,10 @@ async function load(force){if(!t||busy||document.hidden)return;busy=true;
 /* ── 계정 ── */
 const when=x=>{if(!x)return'아직 안 들어옴';const d=new Date(x),m=(Date.now()-d)/6e4;return m<2?'방금':d.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})};
 const go=v=>{tab=v;$('gg').hidden=v!=='g';$('us').hidden=v!=='u';$('pp').hidden=v!=='p';$('days').hidden=v==='u';for(const b of document.querySelectorAll('nav [data-v]'))b.setAttribute('aria-pressed',b.dataset.v===v||v==='p'&&b.dataset.v==='u')};
-async function users(){try{const [j,l,al]=await Promise.all([adm('gc_joins'),adm('gc_users'),adm('gc_allow',{p_app:'bio'})]);
+async function users(){try{const [j,l,al,ac]=await Promise.all([adm('gc_joins'),adm('gc_users'),adm('gc_allow',{p_app:'bio'}),adm('gc_allow',{p_app:'chem'})]);
   $('jl').innerHTML=j.map(u=>`<li><b>${esc(u.name)}</b><span>${when(u.at)}</span><button class="b" data-n="${u.id}">거절</button><button class="b k" data-y="${u.id}">수락</button></li>`).join('')||'<li><span>신청 없음</span></li>';
   $('wc').hidden=!j.length;$('wc').textContent=j.length;
-  $('ul').innerHTML=l.map(u=>`<li class="${u.active?'':'off'}"><button class="nm" data-u="${u.id}">${esc(u.name)}</button><span>${when(u.last)}</span><button class="b" data-al="${u.id}" aria-pressed="${al.includes(u.id)}" aria-label="${esc(u.name)} 생명과학 허용">생명과학</button><button class="b" data-u="${u.id}">기록</button></li>`).join('')}catch(e){if(e.message!=='gone')$('off').textContent='연결 끊김'}}
+  $('ul').innerHTML=l.map(u=>`<li class="${u.active?'':'off'}"><button class="nm" data-u="${u.id}">${esc(u.name)}</button><span>${when(u.last)}</span><button class="b" data-al="${u.id}" aria-pressed="${al.includes(u.id)}" aria-label="${esc(u.name)} 생명과학 허용">생명과학</button><button class="b" data-al="${u.id}" data-ap="chem" aria-pressed="${ac.includes(u.id)}" aria-label="${esc(u.name)} 화학 허용">화학</button><button class="b" data-u="${u.id}">기록</button></li>`).join('')}catch(e){if(e.message!=='gone')$('off').textContent='연결 끊김'}}
 /* ── 한 사람 ── */
 let U=null,uid=null,pf='all',more=60;
 async function who(id){uid=id;more=60;try{U=await adm('gc_person',{p_uid:id})}catch(e){if(e.message!=='gone')$('off').textContent='연결 끊김';return}go('p');person();scrollTo(0,0);books().then(()=>uid===id&&tab==='p'&&person()).catch(()=>{})}
@@ -165,7 +166,7 @@ $('stat').onclick=async e=>{const b=e.target.closest('button');if(!b||$('pd').co
   else if(d.y||d.n){b.disabled=true;const v=await adm('gc_join_set',{p_id:d.y||d.n,p_ok:!!d.y});if(v==='dup')$('off').textContent='이미 있는 아이디';users()}
   else if(d.o){const w=open('','_blank');try{const k=await adm('gc_view_open',{p_uid:uid});localStorage.setItem('gc-view',k);const u=APPS[d.o][2]+'#v';w?w.location=u:location.href=u}catch(x){w?.close();throw x}}
   else if('pw'in d){$('pt').textContent=`${U.name} 비번 변경`;$('pn').value=$('pm').textContent='';$('pd').showModal()}
-  else if(d.al){b.disabled=true;try{const l=await adm('gc_allow',{p_app:'bio',p_uid:d.al,p_on:b.getAttribute('aria-pressed')!=='true'});b.setAttribute('aria-pressed',l.includes(d.al))}finally{b.disabled=false}}
+  else if(d.al){b.disabled=true;try{const l=await adm('gc_allow',{p_app:d.ap||'bio',p_uid:d.al,p_on:b.getAttribute('aria-pressed')!=='true'});b.setAttribute('aria-pressed',l.includes(d.al))}finally{b.disabled=false}}
   else if('ac'in d){await adm('gc_user_set',{p_id:uid,p_pw:null,p_active:!U.active});U.active=!U.active;person()}}
  catch(x){if(x.message!=='gone')$('off').textContent='연결하지 못함'}};
 $('pc').onclick=()=>$('pd').close();

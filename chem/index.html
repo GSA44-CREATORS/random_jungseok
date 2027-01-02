@@ -78,7 +78,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;justify-items:start;align
 .fig text{font:500 15px KaTeX_Main,serif;fill:#000}.fig path{fill:none;stroke:#000;stroke-width:1.5;stroke-linejoin:round}.fig .ds{stroke-dasharray:4 4}.fig .f{fill:#000;stroke:none}
 #sol{padding:clamp(20px,4vh,44px) var(--x) 48px;border-top:1px solid #000}
 #sol h2{font-size:15px;font-weight:600;color:#666;margin:0 0 8px}
-#a{font-size:clamp(24px,2vw + 6px,38px);font-weight:600;line-height:1.55;margin-bottom:36px}#a p{margin:0 0 .2em;overflow-x:auto;overflow-y:hidden;padding:.12em 0}
+#a{font-size:clamp(24px,2vw + 6px,38px);font-weight:600;line-height:1.55;margin-bottom:36px}#a.lg{font-size:clamp(17px,.7vw + 12px,23px);font-weight:500;line-height:1.7}#a p{margin:0 0 .2em;overflow-x:auto;overflow-y:hidden;padding:.12em 0}
 #sx{font-size:clamp(18px,1vw + 7px,24px);line-height:1.75;max-width:46em}#sx p{margin:0 0 .5em}#sx .nb{white-space:normal}#sx .ch{white-space:nowrap}#sx .sq{margin-top:1.1em}#sx .d{margin:.7em 0;overflow-x:auto;overflow-y:hidden;padding:.15em 0;text-align:center}#sx .fx{margin-top:1.4em;padding-top:.8em;border-top:1px solid #ddd;color:#666;font-size:.86em}.sf{display:block;width:100%;max-width:380px;height:auto;margin:1em auto}#map h2{display:none}
 footer{display:flex;gap:10px;padding:12px var(--x) max(18px,env(safe-area-inset-bottom));justify-content:center}
 footer button{height:clamp(56px,7vh,68px);flex:1;max-width:300px;border:1px solid #000;border-radius:999px;font-size:clamp(17px,1.2vw,21px);font-weight:600}
@@ -199,7 +199,7 @@ async function enter(){let d,k;
  if(d){k=d.k;ls(KK,k);setT(tok,d.name)}
  if(V&&!$('vb')){document.body.classList.add('vw');const b=document.createElement('div');b.id='vb';b.textContent=`${me} 기록 보는 중`;document.body.prepend(b);for(const a of $('navl').children)a.href+='#v'}
  key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
- main(JSON.parse(new TextDecoder().decode(await openFile('problems.enc?v=1'))),d)}
+ main(JSON.parse(new TextDecoder().decode(await openFile('problems.enc?v=2'))),d)}
 const fail=()=>{show('login');msg('불러오지 못함. 인터넷 연결을 확인하고 새로고침')};
 /* 회원가입은 신청만. 관리자가 수락하면 로그인됨 */
 let join=false;const JM={name:'아이디는 한글, 영어, 숫자 2~20자',pw:'비밀번호는 4자 이상',dup:'이미 있는 아이디',full:'신청이 너무 많음. 나중에 다시 시도'};
@@ -334,7 +334,7 @@ const last=()=>S.cur.i>=S.cur.l.length-1&&(S.cur.mode!=='r'||rnd()==='new'&&!fre
 /* 문제, 힌트, 해설의 내용. 화면과 필기 내보내기가 같이 씀 */
 const paper=(d,f)=>`<div class="txt"><div id="tq">${d.q.length?`<p class="n">${no(d.id)}${LV(d.id)}</p>`:''}${d.q.length?body(d.q):`<p class="d">${d.ch}단원 ${d.id.split('-')[1]}번</p>`}</div><div id="ht"></div></div>`+(f?`<div class="fig${ex(d.id)?' ex':''}" style="--w:${(DIM[f][0]*(ex(d.id)?.038:.0258)).toFixed(2)}${ex(d.id)?`;--f:${(DIM[f][0]*.038).toFixed(2)}`:''}"><img width="${DIM[f][0]}" height="${DIM[f][1]}" alt="문제 그림"></div>`:'');
 const hint1=(t,i)=>`<div><b>힌트 ${i+1}</b>${i?'':'<button data-x>힌트 닫기</button>'}${t.split(/(?<=\.) (?=\([\da-z]\))/).map(x=>`<p>${line(x)}</p>`).join('')}</div>`;
-const solu=d=>`${d.a.length?`<div id="aw"><h2>답</h2><div id="a">${body(d.a)}</div></div>`:''}${ex(d.id)?'':'<h2>해설</h2>'}<div id="sx">${body(d.x,true)}</div>`,sfw=()=>'',full=id=>`${ex(id)?TT[P[id].ch]:BK[P[id].ch]} ${no(id)}`;
+const lg=d=>d.a.length>3||d.a.join('').length>70,solu=d=>`${d.a.length?`<div id="aw"><h2>답</h2><div id="a"${lg(d)?' class="lg"':''}>${body(d.a)}</div></div>`:''}${na(d.id)?'':'<h2>해설</h2>'}<div id="sx">${body(d.x,true)}</div>`,sfw=()=>'',na=id=>ex(id)&&!P[id].a.length,full=id=>`${ex(id)?TT[P[id].ch]:BK[P[id].ch]} ${no(id)}`;
 function draw(){rs=0;const d=P[now()],f=d.q.find(l=>l[0]==='!')?.slice(1);open=false;
  $('star').setAttribute('aria-pressed',S.star[d.id]>0);$('back').textContent=WEEKS[w].name;$('no').innerHTML=`<i>${full(d.id)}</i>`+(/[ew]/.test(S.cur.mode)?` (${S.cur.i+1}/${S.cur.l.length})`:'');
  $('q').innerHTML=paper(d,f);if(f)pic(f).then(u=>{if(now()===d.id)$('q').querySelector('.fig img').src=u}).catch(()=>{});$('q').dataset.f=f||'';
@@ -354,9 +354,9 @@ function reveal(go){const d=P[now()];if(!d.x.length){sync();return}open=true;pen
 $('q').addEventListener('click',e=>choose(e.target.closest('.op')?.dataset.c));
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'||e.code==='Space'){const o=e.target.closest('.op');if(o){e.preventDefault();e.stopPropagation();choose(o.dataset.c)}}});
 const ahead=()=>got()&&last()?ending():go(1);
-function sync(){const m=mc();paint();$('show').hidden=m&&!!got();$('show').disabled=m&&!sel1();$('hint').hidden=open||!P[now()].h.length;$('sol').hidden=!open;$('play').classList.toggle('on',open);$('sh').hidden=ex(now());$('show').textContent=ex(now())?open?'닫기':'채점':m?'제출':open?'답 가리기':'답 보기';$('prev').hidden=open&&!m||!S.cur.i;$('next').hidden=open&&!m||last()&&!got();$('next').textContent=last()?'마치기':'다음';$('no0').hidden=$('ok1').hidden=!open||m;fit()}
+function sync(){const m=mc();paint();$('show').hidden=m&&!!got();$('show').disabled=m&&!sel1();$('hint').hidden=open||!P[now()].h.length;$('sol').hidden=!open;$('play').classList.toggle('on',open);$('sh').hidden=na(now());$('show').textContent=na(now())?open?'닫기':'채점':m?'제출':open?'답 가리기':'답 보기';$('prev').hidden=open&&!m||!S.cur.i;$('next').hidden=open&&!m||last()&&!got();$('next').textContent=last()?'마치기':'다음';$('no0').hidden=$('ok1').hidden=!open||m;fit()}
 function toggle(){if(mc())return submit();open=!open;pen?.flat();const d=P[now()];
- if(open){$('aw').hidden=!d.a.length;$('a').innerHTML=body(d.a);$('sx').innerHTML=body(d.x,true);
+ if(open){$('aw').hidden=!d.a.length;$('a').className=lg(d)?'lg':'';$('a').innerHTML=body(d.a);$('sx').innerHTML=body(d.x,true);
  for(const m of $('sx').querySelectorAll('.sf')){[m.width,m.height]=DIM[m.dataset.f];pic(m.dataset.f).then(u=>m.src=u).catch(()=>{m.alt='그림을 불러오지 못함'})}}
  sync();slim();$('sol').scrollTop=0;
  $('view').scrollTo({top:open?Math.max(0,$('sol').offsetTop):0,behavior:'smooth'})}
